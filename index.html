@@ -14,7 +14,6 @@
       --white: #FFFFFF;
       --nav-border: rgba(24, 34, 45, 0.06);
       --dash-idle: rgba(24, 34, 45, 0.22);
-      --scroller-track: rgba(24, 34, 45, 0.10);
       --u: min(calc(100vw / 1440), calc(100vh / 900));
     }
 
@@ -91,9 +90,9 @@
     }
 
     .empty-card {
-      background: rgba(245, 247, 248, 0.85);
+      background: rgba(245, 247, 248, 0.88);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(24, 34, 45, 0.1);
+      border: 1px solid rgba(24, 34, 45, 0.12);
       padding: 32px 28px;
       border-radius: 16px;
       max-width: 420px;
@@ -486,7 +485,7 @@
       }
     }
 
-    /* ==================== DRAWERS & ADMIN MODAL ==================== */
+    /* ==================== DRAWERS, PASSWORD GATE & ADMIN MODAL ==================== */
     .overlay-backdrop {
       position: fixed;
       inset: 0;
@@ -522,6 +521,35 @@
 
     .side-drawer.open {
       transform: translateX(0);
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      direction: rtl;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .auth-modal.open {
+      display: flex;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 390px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 18px;
+      padding: 24px;
+      color: #f4f4f5;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
     }
 
     .admin-modal {
@@ -599,22 +627,22 @@
     <!-- Top Navigation Bar -->
     <header class="hero-nav">
       <div class="nav-left">
-        <button type="button" class="nav-collections-btn" onclick="openAdminModal()">
-          <span>لوحة التحكم ⚙️</span>
+        <button type="button" class="nav-collections-btn" onclick="openAdminGate()">
+          <span>لوحة الإدارة 🔒</span>
         </button>
       </div>
 
       <div class="nav-wordmark">MATANA • متانة</div>
 
       <div class="nav-right">
-        <button type="button" class="icon-btn" aria-label="لوحة التحكم" onclick="openAdminModal()">
+        <button type="button" class="icon-btn" aria-label="لوحة الإدارة" onclick="openAdminGate()">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4.5 20.5 c1.2-3.8 4-5.5 7.5-5.5 s6.3 1.7 7.5 5.5 z" />
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
         </button>
 
-        <button type="button" class="icon-btn" aria-label="السلة وتتبّع الشحن" onclick="openCartDrawer()">
+        <button type="button" class="icon-btn" aria-label="السلة وتتبع الشحن" onclick="openCartDrawer()">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 8 h14 l-1 12.5 H6 z" />
             <path d="M8.5 10 V6.8 a3.5 3.5 0 0 1 7 0 V10" />
@@ -630,10 +658,10 @@
         <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">متجر متانة — MATANA</div>
         <h1 style="font-size:24px; font-weight:900; margin-bottom:8px;">المتجر جاهز لإضافة منتجاتك</h1>
         <p style="font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:18px;">
-          لا توجد أي منتجات جاهزة حالياً. افتح لوحة التحكم وارفع صور ملابسك الشبابية مباشرة من جهازك ليتم عرضها هنا فوراً.
+          إضافة المنتجات وإدارة المتجر متاحة لك فقط عبر كلمة السر الخاصة بالمالك.
         </p>
-        <button type="button" onclick="openAdminModal()" style="background:var(--ink); color:var(--white); border:none; padding:12px 24px; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:700; font-size:14px; cursor:pointer;">
-          + أضف أول منتج من ملفاتك
+        <button type="button" onclick="openAdminGate()" style="background:var(--ink); color:var(--white); border:none; padding:12px 24px; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:700; font-size:14px; cursor:pointer;">
+          دخول لوحة الإدارة 🔒
         </button>
       </div>
     </div>
@@ -694,6 +722,25 @@
     </div>
   </section>
 
+  <!-- ==================== PASSWORD GATE MODAL (متانة 4444) ==================== -->
+  <div class="auth-modal" id="adminAuthModal" role="dialog" aria-modal="true" aria-label="تأكيد كلمة سر الإدارة">
+    <div class="auth-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <div style="font-size:11px; color:#d9f99d; font-weight:700;">صلاحية المالك فقط</div>
+          <h3 style="font-size:18px; font-weight:900;">دخول لوحة متانة</h3>
+        </div>
+        <button type="button" onclick="closeAdminGate()" style="background:none; border:1px solid #3f3f46; color:#f4f4f5; padding:4px 10px; border-radius:8px; cursor:pointer; font-size:12px;">✕</button>
+      </div>
+      <p style="font-size:12px; color:#a1a1aa; margin-bottom:12px;">أدخل كلمة السر الخاصة بإضافة المنتجات وإدارة الطلبات والشحن:</p>
+      <form onsubmit="verifyAdminPassword(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <input type="password" id="adminPassInput" class="dark-input" required placeholder="أدخل كلمة السر" autocomplete="off" />
+        <div id="adminPassError" style="display:none; font-size:12px; color:#fca5a5;">كلمة السر غير صحيحة. حاول مرة أخرى.</div>
+        <button type="submit" style="background:#d9f99d; color:#09090b; border:none; padding:11px; border-radius:10px; font-weight:900; font-size:13px; cursor:pointer;">فتح لوحة التحكم ✓</button>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== CART, TRACKING & DUAL CHECKOUT DRAWER ==================== -->
   <div class="overlay-backdrop" id="drawerBackdrop" onclick="closeCartDrawer()"></div>
   <aside class="side-drawer" id="cartDrawer" aria-label="سلة متانة وتتبع الشحن">
@@ -715,9 +762,9 @@
       <div id="trackResultBox" style="margin-top:10px; font-size:12px; color:var(--muted);">أدخل رقم الطلب أو الموبايل لمعرفة حالة الشحن الحالية.</div>
     </div>
 
-    <!-- منتجاتك المضافة المتاحة للإضافة للسلة -->
+    <!-- منتجات متانة المتاحة للإضافة للسلة -->
     <div style="margin-top:14px;">
-      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">👕 منتجاتك المتاحة</div>
+      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">👕 منتجات متانة</div>
       <div id="drawerCustomProducts" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
 
@@ -776,9 +823,10 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid #27272a; margin-bottom:24px;">
         <div>
           <h2 style="font-size:22px; font-weight:900;">لوحة تحكم متجر <span style="color:#d9f99d;">متانة (MATANA)</span></h2>
-          <p style="font-size:12px; color:#a1a1aa;">ارفع صور منتجاتك من ملفاتك مباشرة، أدر الطلبات وحالات الشحن، واحفظ بياناتك</p>
+          <p style="font-size:12px; color:#a1a1aa;">وضع المالك مفعّل — إضافة المنتجات من ملفاتك، إدارة الطلبات وحالات الشحن</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" onclick="lockAdminSession()" style="background:#3f1d1d; color:#fca5a5; border:1px solid #7f1d1d; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">قفل اللوحة 🔒</button>
           <button type="button" onclick="exportMatanaDB()" style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">📥 تصدير JSON</button>
           <label style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">
             📤 استيراد JSON
@@ -850,7 +898,10 @@
 
   <script>
     (function () {
+      const ADMIN_SECRET = 'متانة 4444';
       const SHIPPING_STAGES = ['قيد التجهيز', 'تم الشحن', 'خرج للتوصيل', 'تم التسليم'];
+
+      let isAdminUnlocked = sessionStorage.getItem('matana_admin_auth') === '1';
 
       // قاعدة بيانات فارغة تماماً — تبدأ بـ 0 منتجات حتى تضيف منتجاتك من جهازك
       let matanaDB = {
@@ -867,6 +918,52 @@
         return `${Number(num || 0)} ج.م`;
       }
 
+      // ==================== PASSWORD PROTECTION FOR ADMIN ====================
+      window.openAdminGate = function () {
+        if (isAdminUnlocked) {
+          document.getElementById('adminModal').classList.add('open');
+          renderAdminDashboard();
+          return;
+        }
+        document.getElementById('adminPassInput').value = '';
+        document.getElementById('adminPassError').style.display = 'none';
+        document.getElementById('adminAuthModal').classList.add('open');
+        setTimeout(() => document.getElementById('adminPassInput').focus(), 60);
+      };
+
+      window.closeAdminGate = function () {
+        document.getElementById('adminAuthModal').classList.remove('open');
+      };
+
+      window.verifyAdminPassword = function (e) {
+        e.preventDefault();
+        const entered = document.getElementById('adminPassInput').value.trim();
+        if (entered === ADMIN_SECRET) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem('matana_admin_auth', '1');
+          closeAdminGate();
+          document.getElementById('adminModal').classList.add('open');
+          renderAdminDashboard();
+        } else {
+          document.getElementById('adminPassError').style.display = 'block';
+        }
+      };
+
+      window.lockAdminSession = function () {
+        isAdminUnlocked = false;
+        sessionStorage.removeItem('matana_admin_auth');
+        document.getElementById('adminModal').classList.remove('open');
+        alert('تم قفل لوحة الإدارة بنجاح.');
+      };
+
+      function ensureAdminAccess() {
+        if (!isAdminUnlocked) {
+          openAdminGate();
+          return false;
+        }
+        return true;
+      }
+
       function saveMatanaState() {
         try {
           localStorage.setItem('matana_products_v2', JSON.stringify(matanaDB.products));
@@ -879,7 +976,7 @@
         refreshBagBadge();
         renderDrawerCustomProducts();
         renderDrawerItems();
-        renderAdminDashboard();
+        if (isAdminUnlocked) renderAdminDashboard();
       }
 
       // ضغط الصورة المرفوعة من الملفات تلقائياً للحفاظ على سرعة المتجر
@@ -952,7 +1049,6 @@
         document.getElementById('pillSub').textContent = current.sub;
         document.getElementById('pillPrice').textContent = formatEGP(current.price);
 
-        // Pagination dashes
         const pagRow = document.getElementById('paginationRow');
         pagRow.innerHTML = list
           .map(
@@ -962,7 +1058,6 @@
           )
           .join('');
 
-        // Right rail preview of next products
         const railLayer = document.getElementById('railLayer');
         railLayer.innerHTML = '';
         if (list.length > 1 && window.innerWidth >= 820) {
@@ -993,7 +1088,6 @@
         renderHeroStage();
       };
 
-      // Swipe / Scroll navigation when products exist
       let startX = 0;
       const heroEl = document.getElementById('hero');
       heroEl.addEventListener('pointerdown', (e) => {
@@ -1010,7 +1104,13 @@
       });
 
       window.addEventListener('keydown', (e) => {
-        if (document.getElementById('adminModal').classList.contains('open') || !matanaDB.products.length) return;
+        if (
+          document.getElementById('adminModal').classList.contains('open') ||
+          document.getElementById('adminAuthModal').classList.contains('open') ||
+          !matanaDB.products.length
+        ) {
+          return;
+        }
         if (e.key === 'ArrowRight') selectStageProduct(activeIndex + 1);
         if (e.key === 'ArrowLeft') selectStageProduct(activeIndex - 1);
       });
@@ -1058,7 +1158,7 @@
       function renderDrawerCustomProducts() {
         const box = document.getElementById('drawerCustomProducts');
         if (!matanaDB.products.length) {
-          box.innerHTML = `<div style="font-size:11px; color:var(--muted); background:var(--white); padding:10px; border-radius:8px; border:1px dashed rgba(24,34,45,0.2);">لم تضف أي منتجات بعد. افتح لوحة التحكم لإضافة منتجاتك من ملفاتك.</div>`;
+          box.innerHTML = `<div style="font-size:11px; color:var(--muted); background:var(--white); padding:10px; border-radius:8px; border:1px dashed rgba(24,34,45,0.2);">لا توجد منتجات معروضة حالياً.</div>`;
           return;
         }
         box.innerHTML = matanaDB.products
@@ -1189,7 +1289,7 @@
         const q = document.getElementById('trackQueryInput').value.trim().toLowerCase();
         const box = document.getElementById('trackResultBox');
         if (!q) {
-          box.innerHTML = 'أدخل رقم الطلب أو رقم الموبايل لمعرفة حالة الشحن الحالية.';
+          box.innerHTML = 'أدخل رقم الطلب أو الموبايل لمعرفة حالة الشحن الحالية.';
           return;
         }
         const match = matanaDB.orders.find(
@@ -1203,6 +1303,7 @@
       };
 
       window.updateOrderShippingStatus = function (idx, newStatus) {
+        if (!ensureAdminAccess()) return;
         if (!matanaDB.orders[idx]) return;
         matanaDB.orders[idx].shippingStatus = newStatus;
         matanaDB.orders[idx].updatedAt = new Date().toLocaleString('ar-EG');
@@ -1213,17 +1314,13 @@
         }
       };
 
-      window.openAdminModal = function () {
-        renderAdminDashboard();
-        document.getElementById('adminModal').classList.add('open');
-      };
-
       window.closeAdminModal = function () {
         document.getElementById('adminModal').classList.remove('open');
       };
 
       window.addCustomProduct = function (e) {
         e.preventDefault();
+        if (!ensureAdminAccess()) return;
         if (!pickedImageDataUrl) {
           alert('من فضلك اختر صورة المنتج من ملفاتك أولاً.');
           return;
@@ -1247,17 +1344,20 @@
       };
 
       window.deleteCustomProduct = function (id) {
+        if (!ensureAdminAccess()) return;
         matanaDB.products = matanaDB.products.filter((p) => p.id !== id);
         if (activeIndex >= matanaDB.products.length) activeIndex = 0;
         saveMatanaState();
       };
 
       window.saveCloudSettings = function () {
+        if (!ensureAdminAccess()) return;
         localStorage.setItem('matana_cloud_cfg', document.getElementById('cloudConfigArea').value);
         alert('تم حفظ إعدادات الربط السحابي!');
       };
 
       window.exportMatanaDB = function () {
+        if (!ensureAdminAccess()) return;
         const blob = new Blob([JSON.stringify(matanaDB, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1266,6 +1366,7 @@
       };
 
       window.importMatanaDB = function (e) {
+        if (!ensureAdminAccess()) return;
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -1282,6 +1383,7 @@
       };
 
       function renderAdminDashboard() {
+        if (!isAdminUnlocked) return;
         document.getElementById('adminProdCount').textContent = String(matanaDB.products.length);
         document.getElementById('adminOrderCount').textContent = String(matanaDB.orders.length);
         const sales = matanaDB.orders.reduce((s, o) => s + (o.total || 0), 0);
@@ -1332,8 +1434,11 @@
       refreshBagBadge();
       renderDrawerCustomProducts();
       renderDrawerItems();
-      renderAdminDashboard();
+      if (isAdminUnlocked) {
+        document.getElementById('adminModal').classList.add('open');
+        renderAdminDashboard();
+      }
     })();
   </script>
 </body>
-  </html>
+</html>
