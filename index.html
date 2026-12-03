@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>متانة | MATANA — Virtual Try-On Outerwear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #DEE4E8;
+      --nav: #F5F7F8;
+      --ink: #18222D;
+      --muted: #56616A;
+      --white: #FFFFFF;
+      --nav-border: rgba(24, 34, 45, 0.06);
+      --dash-idle: rgba(24, 34, 45, 0.22);
+      --scroller-track: rgba(24, 34, 45, 0.10);
+      --u: min(calc(100vw / 1440), calc(100vh / 900));
+    }
+
+    @media (max-width: 819px) {
+      :root {
+        --u: calc(100vw / 390);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Cairo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.hero-locked {
+      overflow: hidden;
+    }
+
+    /* ==================== HERO STAGE (100vw x 100vh fixed) ==================== */
+    #hero {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      touch-action: none;
+      background-color: var(--bg);
+      z-index: 1;
+      direction: ltr;
+    }
+
+    #platesContainer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2048px;
+      height: 1360px;
+      transform-origin: top left;
+      will-change: transform;
+    }
+
+    .plate-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2048px;
+      height: 1360px;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .plate-wear {
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .plate-wear.on {
+      opacity: 1;
+    }
+
+    /* ==================== TOP NAV ==================== */
+    .hero-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: max(calc(44 * var(--u)), 40px);
+      background-color: var(--nav);
+      border-bottom: 1px solid var(--nav-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(calc(19 * var(--u)), 14px);
+      z-index: 5;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: max(calc(8 * var(--u)), 6px);
+    }
+
+    .nav-collections-btn {
+      background: none;
+      border: none;
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: max(calc(14.5 * var(--u)), 13px);
+      letter-spacing: -0.005em;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: max(calc(8 * var(--u)), 6px);
+    }
+
+    .nav-wordmark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-stretch: 125%;
+      font-size: max(calc(19.5 * var(--u)), 17px);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: var(--ink);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: max(calc(26 * var(--u)), 18px);
+    }
+
+    .icon-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: max(calc(22 * var(--u)), 20px);
+      height: max(calc(22 * var(--u)), 20px);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: calc(-8 * var(--u));
+      right: calc(-9 * var(--u));
+      width: max(calc(15 * var(--u)), 14px);
+      height: max(calc(15 * var(--u)), 14px);
+      border-radius: 9999px;
+      background-color: var(--ink);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: max(calc(9.5 * var(--u)), 9px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--nav);
+      line-height: 1;
+    }
+
+    /* ==================== LEFT COPY COLUMN ==================== */
+    .copy-col {
+      position: absolute;
+      left: calc(42 * var(--u));
+      top: calc(50vh - 183 * var(--u));
+      z-index: 3;
+      max-width: calc(520 * var(--u));
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: calc(11.4 * var(--u));
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .mask-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title-mask {
+      margin-top: calc(16 * var(--u));
+      height: calc(55.7 * var(--u) * 1.12);
+    }
+
+    .hero-title {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: calc(55.7 * var(--u));
+      letter-spacing: -0.022em;
+      line-height: 1.12;
+      white-space: nowrap;
+      color: var(--ink);
+      display: inline-block;
+    }
+
+    .price-mask {
+      margin-top: calc(12 * var(--u));
+      height: calc(26.5 * var(--u) * 1.2);
+    }
+
+    .hero-price {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: calc(26.5 * var(--u));
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: var(--ink);
+      display: inline-block;
+    }
+
+    .anim-clone {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      pointer-events: none;
+    }
+
+    .shop-now-btn {
+      margin-top: calc(26 * var(--u));
+      height: calc(42 * var(--u));
+      padding: 0 calc(20 * var(--u));
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background-color: transparent;
+      color: var(--ink);
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: calc(14.5 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(12 * var(--u));
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .shop-now-btn:hover {
+      background-color: var(--ink);
+      color: var(--white);
+    }
+
+    /* ==================== PRODUCT RAIL & FLYERS ==================== */
+    #railLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .packshot-item {
+      position: absolute;
+      background-repeat: no-repeat;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform-origin: center center;
+    }
+
+    #flyerLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* ==================== PAGINATION & RIGHT INDICATOR ==================== */
+    .pagination-row {
+      position: absolute;
+      left: calc(100vw - 393 * var(--u));
+      top: calc(50vh + 190 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(5 * var(--u));
+      z-index: 3;
+    }
+
+    .dash-btn {
+      height: calc(2 * var(--u));
+      width: calc(5 * var(--u));
+      border-radius: 2px;
+      border: none;
+      padding: 0;
+      background-color: var(--dash-idle);
+      cursor: pointer;
+      transition: width 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .dash-btn.active {
+      width: calc(20 * var(--u));
+      background-color: var(--ink);
+    }
+
+    .right-indicator {
+      position: absolute;
+      right: calc(17 * var(--u));
+      top: calc(50vh - 234 * var(--u));
+      width: calc(3 * var(--u));
+      height: calc(69 * var(--u));
+      border-radius: 3px;
+      background-color: var(--scroller-track);
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .right-indicator-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background-color: var(--ink);
+      border-radius: 3px;
+    }
+
+    .drag-hint {
+      position: absolute;
+      right: calc(44 * var(--u));
+      bottom: calc(66 * var(--u));
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: calc(14.5 * var(--u));
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: calc(12 * var(--u));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ==================== BOTTOM CART PILL ==================== */
+    .cart-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(52 * var(--u));
+      width: calc(474 * var(--u));
+      height: calc(60 * var(--u));
+      background-color: var(--white);
+      border-radius: calc(10 * var(--u));
+      box-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(24, 34, 45, 0.08), 0 1px 2px rgba(24, 34, 45, 0.05);
+      display: flex;
+      align-items: center;
+      padding: 0 calc(10 * var(--u)) 0 calc(12 * var(--u));
+      z-index: 5;
+    }
+
+    .pill-thumb-box {
+      width: calc(42 * var(--u));
+      height: calc(42 * var(--u));
+      border-radius: calc(4 * var(--u));
+      background-color: var(--nav);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .pill-thumb-crop {
+      background-repeat: no-repeat;
+    }
+
+    .pill-meta {
+      margin-left: calc(15 * var(--u));
+      flex: 1;
+      min-width: 0;
+      line-height: 1.25;
+    }
+
+    .pill-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: calc(13 * var(--u));
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-sub {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: calc(11.5 * var(--u));
+      color: var(--muted);
+      margin-top: calc(3 * var(--u));
+    }
+
+    .pill-price {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: calc(14 * var(--u));
+      color: var(--ink);
+      margin-right: calc(25 * var(--u));
+      white-space: nowrap;
+    }
+
+    .pill-add-btn {
+      height: calc(40 * var(--u));
+      padding: 0 calc(15 * var(--u)) 0 calc(13 * var(--u));
+      border: none;
+      border-radius: calc(6 * var(--u));
+      background-color: var(--ink);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: calc(14 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(9 * var(--u));
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ==================== REVEAL TILES OVERLAY ==================== */
+    #revealOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      pointer-events: none;
+    }
+
+    .reveal-tile {
+      background-color: var(--nav);
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==================== PHONE LAYOUT (< 820px) ==================== */
+    @media (max-width: 819px) {
+      .hero-nav {
+        height: 52px;
+        padding: 0 16px;
+      }
+
+      .nav-collections-btn {
+        font-size: 14px;
+      }
+
+      .nav-wordmark {
+        font-size: 19px;
+      }
+
+      .nav-right {
+        gap: 20px;
+      }
+
+      .icon-btn {
+        width: 21px;
+        height: 21px;
+      }
+
+      .cart-badge {
+        width: 15px;
+        height: 15px;
+        top: -7px;
+        right: -8px;
+      }
+
+      .copy-col {
+        left: 20px;
+        right: 20px;
+        top: 76px;
+        max-width: none;
+      }
+
+      .eyebrow {
+        font-size: 10.5px;
+      }
+
+      .title-mask {
+        margin-top: 12px;
+        height: calc(clamp(34px, 10vw, 44px) * 1.12);
+      }
+
+      .hero-title {
+        font-size: clamp(34px, 10vw, 44px);
+      }
+
+      .price-mask {
+        margin-top: 8px;
+        height: calc(19px * 1.2);
+      }
+
+      .hero-price {
+        font-size: 19px;
+      }
+
+      .shop-now-btn {
+        height: 38px;
+        padding: 0 16px;
+        font-size: 13.5px;
+      }
+
+      #platesContainer.phone-masked {
+        -webkit-mask-image:
+          linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%),
+          linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%),
+          linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+        mask-composite: intersect;
+      }
+
+      .pagination-row {
+        gap: 4px;
+      }
+
+      .dash-btn {
+        height: 2px;
+        width: 5px;
+      }
+
+      .dash-btn.active {
+        width: 18px;
+      }
+
+      .right-indicator,
+      .drag-hint {
+        display: none;
+      }
+
+      .cart-pill {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        transform: none;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        height: 58px;
+        border-radius: 12px;
+        padding: 0 10px 0 12px;
+      }
+
+      .pill-thumb-box {
+        width: 40px;
+        height: 40px;
+      }
+
+      .pill-name {
+        font-size: 12px;
+      }
+
+      .pill-sub {
+        font-size: 11px;
+      }
+
+      .pill-price {
+        font-size: 13px;
+        margin-right: 12px;
+      }
+
+      .pill-add-btn {
+        height: 40px;
+        padding: 0 13px;
+        font-size: 13px;
+        border-radius: 8px;
+      }
+
+      #revealOverlay {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(9, 1fr);
+      }
+    }
+
+    @media (max-width: 819px) and (max-height: 519px) {
+      .copy-col {
+        top: 64px;
+      }
+
+      .title-mask {
+        height: calc(28px * 1.12);
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .price-mask {
+        height: calc(16px * 1.2);
+      }
+
+      .hero-price {
+        font-size: 16px;
+      }
+
+      .shop-now-btn {
+        height: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #revealOverlay {
+        display: none !important;
+      }
+    }
+
+    /* ==================== DRAWERS & ADMIN MODAL ==================== */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 45, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+    }
+
+    .overlay-backdrop.open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      max-width: 450px;
+      background: var(--nav);
+      color: var(--ink);
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 24px;
+      direction: rtl;
+      box-shadow: -8px 0 32px rgba(24, 34, 45, 0.14);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: #09090b;
+      color: #f4f4f5;
+      display: none;
+      overflow-y: auto;
+      direction: rtl;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .admin-modal.open {
+      display: block;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 34, 45, 0.18);
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 13px;
+    }
+
+    .dark-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+      background: #18181b;
+      color: #f4f4f5;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 13px;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(24, 34, 45, 0.08);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body class="hero-locked">
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" aria-label="VESTRA Virtual Try-On Outerwear Hero">
+    <div id="platesContainer">
+      <img id="plateBase" class="plate-img" alt="Model in black tee and charcoal trousers" />
+      <img id="plate0" class="plate-img plate-wear on" alt="Alpine Puffer" />
+      <img id="plate1" class="plate-img plate-wear" alt="Ridge Fleece" />
+      <img id="plate2" class="plate-img plate-wear" alt="Drift Shell" />
+      <img id="plate3" class="plate-img plate-wear" alt="Harbor Parka" />
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="hero-nav">
+      <div class="nav-left">
+        <button type="button" class="nav-collections-btn" id="collectionsBtn" onclick="openAdminModal()">
+          <span>Collections</span>
+          <svg id="chevronSvg" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3.5 l3 3 3-3" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-wordmark">VESTRA</div>
+
+      <div class="nav-right">
+        <button type="button" class="icon-btn" aria-label="Account and Admin Dashboard" onclick="openAdminModal()">
+          <svg id="accountSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 20.5 c1.2-3.8 4-5.5 7.5-5.5 s6.3 1.7 7.5 5.5 z" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="bagBtn" aria-label="Shopping Bag" onclick="openCartDrawer()">
+          <svg id="bagSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8 h14 l-1 12.5 H6 z" />
+            <path d="M8.5 10 V6.8 a3.5 3.5 0 0 1 7 0 V10" />
+          </svg>
+          <span class="cart-badge" id="navBagBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Left Copy Column -->
+    <div class="copy-col">
+      <div class="eyebrow">NEW SEASON</div>
+
+      <div class="mask-wrap title-mask" id="titleMask">
+        <span class="hero-title" id="titleSpan">Alpine Puffer</span>
+      </div>
+
+      <div class="mask-wrap price-mask" id="priceMask">
+        <span class="hero-price" id="priceSpan">2380 ج.م</span>
+      </div>
+
+      <button type="button" class="shop-now-btn" id="shopNowBtn" onclick="openCartDrawer()">
+        <span>Shop Now</span>
+        <svg id="shopArrowSvg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 8 h11" />
+          <path d="M9 4 l4 4-4 4" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Product Rail & Flying Packshot Layer -->
+    <div id="railLayer"></div>
+    <div id="flyerLayer"></div>
+
+    <!-- Pagination Dashes -->
+    <div class="pagination-row" id="paginationRow">
+      <button type="button" class="dash-btn active" data-index="0" aria-label="Alpine Puffer"></button>
+      <button type="button" class="dash-btn" data-index="1" aria-label="Ridge Fleece"></button>
+      <button type="button" class="dash-btn" data-index="2" aria-label="Drift Shell"></button>
+      <button type="button" class="dash-btn" data-index="3" aria-label="Harbor Parka"></button>
+    </div>
+
+    <!-- Right-Edge Indicator -->
+    <div class="right-indicator" aria-hidden="true">
+      <div class="right-indicator-thumb"></div>
+    </div>
+
+    <!-- Drag to explore -->
+    <div class="drag-hint">
+      <span>Drag to explore</span>
+      <svg id="dragArrowSvg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8 h11" />
+        <path d="M9 4 l4 4-4 4" />
+      </svg>
+    </div>
+
+    <!-- Bottom Cart Pill -->
+    <div class="cart-pill" id="cartPill">
+      <div class="pill-thumb-box">
+        <div class="pill-thumb-crop" id="pillThumb"></div>
+      </div>
+
+      <div class="pill-meta">
+        <div class="pill-name" id="pillName">ALPINE PUFFER JACKET</div>
+        <div class="pill-sub" id="pillSub">Ice Grey</div>
+      </div>
+
+      <div class="pill-price" id="pillPrice">2380 ج.م</div>
+
+      <button type="button" class="pill-add-btn" id="pillAddBtn" onclick="addActiveJacketToBag()">
+        <svg id="pillBagSvg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 5.5 h9 l-.7 8 h-7.6 z" />
+          <path d="M6 7 V4.6 a2 2 0 0 1 4 0 V7" />
+        </svg>
+        <span>Add to cart</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Loading Reveal Overlay -->
+  <div id="revealOverlay" aria-hidden="true"></div>
+
+  <!-- ==================== CART, TRACKING & DUAL CHECKOUT DRAWER ==================== -->
+  <div class="overlay-backdrop" id="drawerBackdrop" onclick="closeCartDrawer()"></div>
+  <aside class="side-drawer" id="cartDrawer" aria-label="سلة متانة وتتبع الشحن">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid rgba(24,34,45,0.12);">
+      <div>
+        <h2 style="font-size:18px; font-weight:700;">متجر متانة — MATANA</h2>
+        <p style="font-size:12px; color:var(--muted);">السلة، الدفع (ج.م)، ولوحة تتبع الشحن</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" style="background:none; border:1px solid var(--ink); padding:4px 10px; cursor:pointer; font-size:13px;">✕</button>
+    </div>
+
+    <!-- لوحة تتبع حالة الشحن -->
+    <div style="margin-top:14px; background:var(--white); padding:12px; border-radius:10px; border:1px solid rgba(24,34,45,0.12);">
+      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">🚚 تتبع حالة الشحن</div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="trackQueryInput" class="field-input" placeholder="رقم الطلب (MTN-1234) أو رقم الموبايل" />
+        <button type="button" onclick="trackShipment()" style="background:var(--ink); color:var(--white); border:none; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; white-space:nowrap;">تتبع</button>
+      </div>
+      <div id="trackResultBox" style="margin-top:10px; font-size:12px; color:var(--muted);">أدخل رقم الطلب أو الموبايل لمعرفة حالة الشحن الحالية.</div>
+    </div>
+
+    <!-- منتجاتك المضافة المتاحة للإضافة للسلة -->
+    <div style="margin-top:14px;">
+      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">👕 منتجاتك المضافة</div>
+      <div id="drawerCustomProducts" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+
+    <!-- عناصر السلة الحالية -->
+    <div style="margin-top:14px;">
+      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">🛒 محتويات السلة</div>
+      <div id="drawerItems" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+    <!-- كوبون الخصم -->
+    <div style="display:flex; gap:8px; margin:14px 0;">
+      <input type="text" id="couponCodeInput" class="field-input" placeholder="كود الخصم (جرب MATANA10)" />
+      <button type="button" onclick="applyCouponCode()" style="background:var(--ink); color:var(--white); border:none; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12px; white-space:nowrap;">تطبيق</button>
+    </div>
+
+    <!-- نموذج إتمام الدفع المزدوج -->
+    <form id="matanaCheckoutForm" onsubmit="handleOrderSubmit(event)" style="display:flex; flex-direction:column; gap:10px; border-top:1px solid rgba(24,34,45,0.12); padding-top:14px;">
+      <input type="text" id="buyerName" class="field-input" required placeholder="الاسم بالكامل" />
+      <input type="tel" id="buyerPhone" class="field-input" required placeholder="رقم الموبايل / واتساب" />
+      <input type="text" id="buyerAddress" class="field-input" required placeholder="المحافظة والعنوان بالتفصيل" />
+
+      <label style="font-size:12px; font-weight:600; margin-top:4px;">اختر طريقة الدفع:</label>
+      <label style="display:flex; align-items:center; gap:8px; padding:10px; background:var(--white); border-radius:8px; border:1px solid rgba(24,34,45,0.14); font-size:12px; cursor:pointer;">
+        <input type="radio" name="payMode" value="الدفع عند الاستلام (COD)" checked onchange="togglePayDetails(false)" />
+        <span>🚚 الدفع عند الاستلام (كاش عند الاستلام)</span>
+      </label>
+      <label style="display:flex; align-items:center; gap:8px; padding:10px; background:var(--white); border-radius:8px; border:1px solid rgba(24,34,45,0.14); font-size:12px; cursor:pointer;">
+        <input type="radio" name="payMode" value="دفع إلكتروني" onchange="togglePayDetails(true)" />
+        <span>💳 الدفع الإلكتروني (بطاقة بنكية / فودافون كاش / إنستاباي)</span>
+      </label>
+
+      <div id="payDetailsBox" style="display:none; background:var(--white); padding:10px; border-radius:8px; border:1px solid var(--ink); flex-direction:column; gap:8px;">
+        <select id="payChannel" class="field-input">
+          <option value="بطاقة بنكية (Visa / Mastercard / Meeza)">بطاقة بنكية (Visa / Mastercard / Meeza)</option>
+          <option value="محفظة إلكترونية (Vodafone Cash)">محفظة إلكترونية (Vodafone Cash)</option>
+          <option value="تحويل فوري (InstaPay)">تحويل فوري (InstaPay)</option>
+        </select>
+        <input type="text" id="payReference" class="field-input" placeholder="رقم البطاقة أو رقم المحفظة المحول منها" />
+      </div>
+
+      <div style="background:var(--white); padding:12px; border-radius:8px; border:1px solid rgba(24,34,45,0.1); font-size:12px; display:flex; flex-direction:column; gap:6px;">
+        <div style="display:flex; justify-content:space-between;"><span>المجموع الفرعي:</span><span id="sumSubtotal">0 ج.م</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>الخصم:</span><span id="sumDiscount" style="color:#15803d;">-0 ج.م</span></div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px; border-top:1px solid rgba(24,34,45,0.08); padding-top:6px;">
+          <span>الإجمالي النهائي:</span><span id="sumTotal">0 ج.م</span>
+        </div>
+      </div>
+
+      <button type="submit" style="background:var(--ink); color:var(--white); border:none; padding:12px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer;">تأكيد الطلب ✓</button>
+    </form>
+  </aside>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <div class="admin-modal" id="adminModal">
+    <div style="max-width:1200px; margin:0 auto; padding:24px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid #27272a; margin-bottom:24px;">
+        <div>
+          <h2 style="font-size:22px; font-weight:900;">لوحة تحكم متجر <span style="color:#d9f99d;">متانة (MATANA)</span></h2>
+          <p style="font-size:12px; color:#a1a1aa;">إضافة منتجاتك الخاصة، إرسالها للسلة، إدارة حالات الشحن، وقاعدة البيانات</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" onclick="exportMatanaDB()" style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">📥 تصدير JSON</button>
+          <label style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">
+            📤 استيراد JSON
+            <input type="file" accept=".json" onchange="importMatanaDB(event)" style="display:none;" />
+          </label>
+          <button type="button" onclick="closeAdminModal()" style="background:#d9f99d; color:#09090b; border:none; padding:8px 16px; border-radius:10px; font-size:12px; font-weight:900; cursor:pointer;">العودة للواجهة ←</button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:24px;">
+        <div style="background:#18181b; border:1px solid #27272a; padding:16px; border-radius:14px;">
+          <div style="font-size:12px; color:#a1a1aa;">المنتجات المضافة</div>
+          <div id="adminProdCount" style="font-size:24px; font-weight:900; margin-top:4px;">0</div>
+        </div>
+        <div style="background:#18181b; border:1px solid #27272a; padding:16px; border-radius:14px;">
+          <div style="font-size:12px; color:#a1a1aa;">الطلبات الواردة</div>
+          <div id="adminOrderCount" style="font-size:24px; font-weight:900; color:#d9f99d; margin-top:4px;">0</div>
+        </div>
+        <div style="background:#18181b; border:1px solid #27272a; padding:16px; border-radius:14px;">
+          <div style="font-size:12px; color:#a1a1aa;">إجمالي المبيعات</div>
+          <div id="adminSalesTotal" style="font-size:24px; font-weight:900; margin-top:4px;">0 ج.م</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
+        <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
+          <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">➕ إضافة منتج شبابي جديد</h3>
+          <form onsubmit="addCustomProduct(event)" style="display:flex; flex-direction:column; gap:10px;">
+            <input type="text" id="newProdName" class="dark-input" required placeholder="اسم المنتج" />
+            <input type="text" id="newProdSub" class="dark-input" required placeholder="الوصف أو اللون (مثال: Oversized Black)" />
+            <input type="number" step="1" id="newProdPrice" class="dark-input" required placeholder="السعر (ج.م)" />
+            <input type="url" id="newProdImg" class="dark-input" required placeholder="رابط صورة المنتج (URL)" />
+            <button type="submit" style="background:#d9f99d; color:#09090b; border:none; padding:11px; border-radius:10px; font-weight:900; font-size:13px; cursor:pointer;">حفظ المنتج في قاعدة البيانات</button>
+          </form>
+
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid #27272a;">
+            <h4 style="font-size:13px; font-weight:700; color:#d9f99d; margin-bottom:8px;">☁️ إعدادات الربط السحابي (Firebase)</h4>
+            <textarea id="cloudConfigArea" rows="3" class="dark-input" placeholder='{"apiKey": "...", "projectId": "matana-store"}'></textarea>
+            <button type="button" onclick="saveCloudSettings()" style="margin-top:8px; width:100%; background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">حفظ الربط السحابي</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
+            <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">📦 الطلبات وإدارة حالة الشحن</h3>
+            <div id="adminOrdersBox" style="display:flex; flex-direction:column; gap:10px; font-size:12px;"></div>
+          </div>
+
+          <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
+            <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">👕 منتجاتك المضافة</h3>
+            <div id="adminProductsBox" style="display:flex; flex-direction:column; gap:10px; font-size:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CLOUDFRONT = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+      const FILES = {
+        base: 'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png',
+        wear0: 'hf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png',
+        wear1: 'hf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png',
+        wear2: 'hf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png',
+        wear3: 'hf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png',
+        sheet: 'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png'
+      };
+
+      function buildProxyUrl(fileName, width) {
+        const original = CLOUDFRONT + fileName;
+        return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(original)}&w=${width}&q=85`;
+      }
+
+      const PRODUCTS = [
+        {
+          id: 0,
+          title: 'Alpine Puffer',
+          price: '2380 ج.م',
+          priceNum: 2380,
+          pillName: 'ALPINE PUFFER JACKET',
+          pillSub: 'Ice Grey',
+          box: { x: 134, y: 79, w: 760, h: 863 }
+        },
+        {
+          id: 1,
+          title: 'Ridge Fleece',
+          price: '1480 ج.م',
+          priceNum: 1480,
+          pillName: 'RIDGE FLEECE JACKET',
+          pillSub: 'Sage',
+          box: { x: 1138, y: 79, w: 790, h: 863 }
+        },
+        {
+          id: 2,
+          title: 'Drift Shell',
+          price: '1960 ج.م',
+          priceNum: 1960,
+          pillName: 'DRIFT SHELL JACKET',
+          pillSub: 'Light Grey',
+          box: { x: 137, y: 1024, w: 748, h: 901 }
+        },
+        {
+          id: 3,
+          title: 'Harbor Parka',
+          price: '2840 ج.م',
+          priceNum: 2840,
+          pillName: 'HARBOR PARKA',
+          pillSub: 'Navy',
+          box: { x: 1146, y: 1011, w: 776, h: 966 }
+        }
+      ];
+
+      let activeIndex = 0;
+      let isSwapping = false;
+      let queuedTarget = null;
+      let autoplayTimer = null;
+      let userHoldUntil = 0;
+      let isHoverPaused = false;
+      let isPointerDown = false;
+      let isTabHidden = false;
+
+      let wheelAccumulator = 0;
+      let wheelDir = 0;
+      let wheelResetTimer = null;
+      let lastWheelStepTime = 0;
+
+      let pointerStartX = 0;
+      let pointerStartY = 0;
+      let pointerMovedDist = 0;
+      let didDrag = false;
+
+      const heroEl = document.getElementById('hero');
+      const platesContainer = document.getElementById('platesContainer');
+      const railLayer = document.getElementById('railLayer');
+      const flyerLayer = document.getElementById('flyerLayer');
+      const titleSpan = document.getElementById('titleSpan');
+      const priceSpan = document.getElementById('priceSpan');
+      const titleMask = document.getElementById('titleMask');
+      const priceMask = document.getElementById('priceMask');
+      const pillThumb = document.getElementById('pillThumb');
+      const pillName = document.getElementById('pillName');
+      const pillSub = document.getElementById('pillSub');
+      const pillPrice = document.getElementById('pillPrice');
+      const revealOverlay = document.getElementById('revealOverlay');
+      const dashBtns = Array.from(document.querySelectorAll('.dash-btn'));
+
+      const wearPlates = [
+        document.getElementById('plate0'),
+        document.getElementById('plate1'),
+        document.getElementById('plate2'),
+        document.getElementById('plate3')
+      ];
+      const basePlate = document.getElementById('plateBase');
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function getViewportMetrics() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isPhone = vw < 820;
+        const u = isPhone ? (vw / 390) : Math.min(vw / 1440, vh / 900);
+        return { vw, vh, isPhone, u };
+      }
+
+      function applyAssetUrls() {
+        const { vw } = getViewportMetrics();
+        const isNarrow = vw < 820;
+        const plateW = isNarrow ? 1280 : 2048;
+        const sheetW = isNarrow ? 1024 : 2048;
+
+        basePlate.src = buildProxyUrl(FILES.base, plateW);
+        wearPlates[0].src = buildProxyUrl(FILES.wear0, plateW);
+        wearPlates[1].src = buildProxyUrl(FILES.wear1, plateW);
+        wearPlates[2].src = buildProxyUrl(FILES.wear2, plateW);
+        wearPlates[3].src = buildProxyUrl(FILES.wear3, plateW);
+
+        window.__VESTRA_SHEET_URL__ = buildProxyUrl(FILES.sheet, sheetW);
+      }
+
+      function computeLayout() {
+        const { vw, vh, isPhone, u } = getViewportMetrics();
+
+        const chev = document.getElementById('chevronSvg');
+        chev.style.width = `${10 * u}px`;
+        chev.style.height = `${10 * u}px`;
+
+        const acc = document.getElementById('accountSvg');
+        const bag = document.getElementById('bagSvg');
+        const iconSize = isPhone ? 21 : Math.max(22 * u, 20);
+        acc.style.width = `${iconSize}px`;
+        acc.style.height = `${iconSize}px`;
+        bag.style.width = `${iconSize}px`;
+        bag.style.height = `${iconSize}px`;
+
+        const shopArrow = document.getElementById('shopArrowSvg');
+        const dragArrow = document.getElementById('dragArrowSvg');
+        shopArrow.style.width = `${15 * u}px`;
+        shopArrow.style.height = `${15 * u}px`;
+        dragArrow.style.width = `${15 * u}px`;
+        dragArrow.style.height = `${15 * u}px`;
+
+        const pillBag = document.getElementById('pillBagSvg');
+        pillBag.style.width = `${14 * u}px`;
+        pillBag.style.height = `${14 * u}px`;
+
+        if (!isPhone) {
+          platesContainer.classList.remove('phone-masked');
+          const ps = Math.max(vw / 2048, vh / 1360);
+          const ox = (vw - 2048 * ps) / 2;
+          const navHeight = Math.max(44 * u, 40);
+          let oy = (vh - 1360 * ps) / 2;
+          oy = Math.min(0, Math.max(oy, navHeight + 18 * u - 150 * ps));
+
+          platesContainer.style.transform = `translate(${ox}px, ${oy}px) scale(${ps})`;
+
+          const s = 0.335 * u;
+          const cy = vh / 2 - 13 * u;
+          const slot0Left = vw - 393 * u;
+          const slot1Left = vw - 120 * u;
+
+          return { isPhone, vw, vh, u, ps, ox, oy, s, cy, slot0Left, slot1Left };
+        } else {
+          platesContainer.classList.add('phone-masked');
+          const shopRect = document.getElementById('shopNowBtn').getBoundingClientRect();
+          const stageTop = shopRect.bottom + 8;
+          const stageBottom = vh - 82;
+          const stageHeight = Math.max(120, stageBottom - stageTop);
+
+          const ps = Math.min(stageHeight / 1080, (0.64 * vw) / 600);
+          const ox = 0.39 * vw - 1012 * ps;
+          const oy = stageTop - 120 * ps;
+
+          platesContainer.style.transform = `translate(${ox}px, ${oy}px) scale(${ps})`;
+
+          const s = 0.29 * ps;
+          const cy = stageTop + 0.40 * stageHeight;
+          const slot0Left = vw - 102 * u;
+          const slot1Left = vw - 10 * u;
+
+          const dashRow = document.getElementById('paginationRow');
+          dashRow.style.left = `${slot0Left}px`;
+          dashRow.style.top = `${cy + 500 * s}px`;
+
+          return { isPhone, vw, vh, u, ps, ox, oy, s, cy, slot0Left, slot1Left };
+        }
+      }
+
+      function createPackshotElement(productIndex, scale, left, top, opacity = 1) {
+        const prod = PRODUCTS[productIndex];
+        const { w, h, x, y } = prod.box;
+        const el = document.createElement('div');
+        el.className = 'packshot-item';
+        el.dataset.prodIndex = String(productIndex);
+        el.style.width = `${w * scale}px`;
+        el.style.height = `${h * scale}px`;
+        el.style.left = `${left}px`;
+        el.style.top = `${top}px`;
+        el.style.opacity = String(opacity);
+        el.style.backgroundImage = `url("${window.__VESTRA_SHEET_URL__}")`;
+        el.style.backgroundSize = `${2048 * scale}px ${2048 * scale}px`;
+        el.style.backgroundPosition = `${-x * scale}px ${-y * scale}px`;
+
+        el.addEventListener('pointerenter', () => {
+          isHoverPaused = true;
+          stopAutoplay();
+        });
+        el.addEventListener('pointerleave', () => {
+          isHoverPaused = false;
+          scheduleAutoplay();
+        });
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (didDrag) return;
+          markUserInteraction();
+          requestSwap(productIndex);
+        });
+
+        return el;
+      }
+
+      function renderRail(layout) {
+        railLayer.innerHTML = '';
+        const idx0 = (activeIndex + 1) % 4;
+        const idx1 = (activeIndex + 2) % 4;
+
+        const p0 = PRODUCTS[idx0];
+        const top0 = layout.cy - (p0.box.h * layout.s) / 2;
+        const el0 = createPackshotElement(idx0, layout.s, layout.slot0Left, top0, 1);
+
+        const p1 = PRODUCTS[idx1];
+        const top1 = layout.cy - (p1.box.h * layout.s) / 2;
+        const el1 = createPackshotElement(idx1, layout.s, layout.slot1Left, top1, 1);
+
+        railLayer.appendChild(el0);
+        railLayer.appendChild(el1);
+      }
+
+      function updatePagination() {
+        dashBtns.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeIndex);
+        });
+      }
+
+      function updateCartPillContent(productIndex, animateFade = false) {
+        const prod = PRODUCTS[productIndex];
+        const { isPhone, u } = getViewportMetrics();
+        const boxSize = isPhone ? 40 : 42 * u;
+        const maxDim = Math.max(prod.box.w, prod.box.h);
+        const fitScale = (boxSize * 0.92) / maxDim;
+
+        const applyValues = () => {
+          pillThumb.style.width = `${prod.box.w * fitScale}px`;
+          pillThumb.style.height = `${prod.box.h * fitScale}px`;
+          pillThumb.style.backgroundImage = `url("${window.__VESTRA_SHEET_URL__}")`;
+          pillThumb.style.backgroundSize = `${2048 * fitScale}px ${2048 * fitScale}px`;
+          pillThumb.style.backgroundPosition = `${-prod.box.x * fitScale}px ${-prod.box.y * fitScale}px`;
+
+          pillName.textContent = prod.pillName;
+          pillSub.textContent = prod.pillSub;
+          pillPrice.textContent = prod.price;
+        };
+
+        if (!animateFade || prefersReducedMotion) {
+          applyValues();
+          return;
+        }
+
+        const targets = [pillThumb, pillName, pillSub, pillPrice];
+        targets.forEach((node) => {
+          const anim = node.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 150,
+            easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+            fill: 'forwards'
+          });
+          anim.onfinish = () => {
+            applyValues();
+            node.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 150,
+              easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+              fill: 'forwards'
+            }).onfinish = () => anim.cancel();
+          };
+        });
+      }
+
+      function requestSwap(targetIndex) {
+        const normTarget = ((targetIndex % 4) + 4) % 4;
+        if (isSwapping) {
+          queuedTarget = (normTarget === activeIndex) ? null : normTarget;
+          return;
+        }
+        if (normTarget === activeIndex) return;
+        runSwap(normTarget);
+      }
+
+      function runSwap(targetIndex) {
+        const currentIndex = activeIndex;
+        const layout = computeLayout();
+
+        if (prefersReducedMotion) {
+          wearPlates.forEach((p, idx) => p.classList.toggle('on', idx === targetIndex));
+          titleSpan.textContent = PRODUCTS[targetIndex].title;
+          priceSpan.textContent = PRODUCTS[targetIndex].price;
+          activeIndex = targetIndex;
+          renderRail(layout);
+          updatePagination();
+          updateCartPillContent(targetIndex, false);
+          return;
+        }
+
+        isSwapping = true;
+        stopAutoplay();
+
+        const plateA = wearPlates[currentIndex];
+        const plateT = wearPlates[targetIndex];
+
+        wearPlates.forEach((p) => {
+          p.style.zIndex = '0';
+        });
+        plateA.style.zIndex = '1';
+        plateA.style.opacity = '1';
+        plateA.classList.add('on');
+
+        plateT.style.zIndex = '2';
+        plateT.style.opacity = '0';
+        plateT.classList.add('on');
+
+        const oldTitleClone = titleSpan.cloneNode(true);
+        oldTitleClone.classList.add('anim-clone');
+        titleMask.appendChild(oldTitleClone);
+
+        const oldPriceClone = priceSpan.cloneNode(true);
+        oldPriceClone.classList.add('anim-clone');
+        priceMask.appendChild(oldPriceClone);
+
+        titleSpan.style.opacity = '0';
+        priceSpan.style.opacity = '0';
+
+        const outAnimTitle = oldTitleClone.animate(
+          [
+            { transform: 'translateY(0%)', opacity: 1 },
+            { transform: 'translateY(-105%)', opacity: 1 }
+          ],
+          {
+            delay: 100,
+            duration: 250,
+            easing: 'cubic-bezier(0.55, 0, 0.8, 0.3)',
+            fill: 'forwards'
+          }
+        );
+
+        const outAnimPrice = oldPriceClone.animate(
+          [
+            { transform: 'translateY(0%)', opacity: 1 },
+            { transform: 'translateY(-105%)', opacity: 1 }
+          ],
+          {
+            delay: 100,
+            duration: 250,
+            easing: 'cubic-bezier(0.55, 0, 0.8, 0.3)',
+            fill: 'forwards'
+          }
+        );
+
+        outAnimTitle.onfinish = () => oldTitleClone.remove();
+        outAnimPrice.onfinish = () => oldPriceClone.remove();
+
+        const railItems = Array.from(railLayer.querySelectorAll('.packshot-item'));
+        let wasInRail = false;
+        let flyerStartLeft = layout.slot0Left;
+        let flyerStartTop = layout.cy - (PRODUCTS[targetIndex].box.h * layout.s) / 2;
+
+        railItems.forEach((item) => {
+          const idx = Number(item.dataset.prodIndex);
+          if (idx === targetIndex) {
+            wasInRail = true;
+            flyerStartLeft = parseFloat(item.style.left);
+            flyerStartTop = parseFloat(item.style.top);
+          }
+          item.animate([{ opacity: parseFloat(item.style.opacity) || 1 }, { opacity: 0 }], {
+            delay: 100,
+            duration: 200,
+            easing: 'linear',
+            fill: 'forwards'
+          });
+        });
+
+        const prodT = PRODUCTS[targetIndex];
+        const flyerW = prodT.box.w * layout.s;
+        const flyerH = prodT.box.h * layout.s;
+        const flyerEl = createPackshotElement(targetIndex, layout.s, flyerStartLeft, flyerStartTop, wasInRail ? 1 : 0);
+        flyerEl.style.pointerEvents = 'none';
+        flyerLayer.appendChild(flyerEl);
+
+        const startCenterX = flyerStartLeft + flyerW / 2;
+        const startCenterY = flyerStartTop + flyerH / 2;
+        const targetCenterX = layout.ox + 1012 * layout.ps;
+        const targetCenterY = layout.oy + 710 * layout.ps;
+        const dx = targetCenterX - startCenterX;
+        const dy = targetCenterY - startCenterY;
+        const k = (0.86 * 600 * layout.ps) / (760 * layout.s);
+
+        flyerEl.animate(
+          [
+            { transform: 'translate(0px, 0px) scale(1)' },
+            { transform: `translate(${dx}px, ${dy}px) scale(${k})` }
+          ],
+          {
+            delay: 60,
+            duration: 950,
+            easing: 'cubic-bezier(0.22, 0.9, 0.3, 1)',
+            fill: 'forwards'
+          }
+        );
+
+        const opacityKeyframes = wasInRail
+          ? [
+              { opacity: 1, offset: 0 },
+              { opacity: 1, offset: 0.45 },
+              { opacity: 0.6, offset: 0.72 },
+              { opacity: 0, offset: 1 }
+            ]
+          : [
+              { opacity: 0, offset: 0 },
+              { opacity: 1, offset: 0.18 },
+              { opacity: 1, offset: 0.45 },
+              { opacity: 0.6, offset: 0.72 },
+              { opacity: 0, offset: 1 }
+            ];
+
+        const flyerOpacityAnim = flyerEl.animate(opacityKeyframes, {
+          delay: 60,
+          duration: 1010,
+          easing: 'ease-in-out',
+          fill: 'forwards'
+        });
+
+        flyerOpacityAnim.onfinish = () => flyerEl.remove();
+
+        setTimeout(() => {
+          titleSpan.textContent = prodT.title;
+          priceSpan.textContent = prodT.price;
+          titleSpan.style.opacity = '1';
+          priceSpan.style.opacity = '1';
+
+          titleSpan.animate(
+            [
+              { transform: 'translateY(105%)' },
+              { transform: 'translateY(0%)' }
+            ],
+            {
+              duration: 450,
+              easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+              fill: 'forwards'
+            }
+          );
+
+          priceSpan.animate(
+            [
+              { transform: 'translateY(105%)' },
+              { transform: 'translateY(0%)' }
+            ],
+            {
+              duration: 450,
+              easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+              fill: 'forwards'
+            }
+          );
+        }, 350);
+
+        setTimeout(() => {
+          const wearFadeAnim = plateT.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 760,
+            easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
+            fill: 'forwards'
+          });
+
+          wearFadeAnim.onfinish = () => {
+            plateT.style.opacity = '1';
+            plateA.classList.remove('on');
+            plateA.style.opacity = '0';
+          };
+        }, 420);
+
+        setTimeout(() => {
+          activeIndex = targetIndex;
+          updatePagination();
+          updateCartPillContent(targetIndex, true);
+
+          railLayer.innerHTML = '';
+          const next0 = (targetIndex + 1) % 4;
+          const next1 = (targetIndex + 2) % 4;
+          const freshLayout = computeLayout();
+
+          const p0 = PRODUCTS[next0];
+          const top0 = freshLayout.cy - (p0.box.h * freshLayout.s) / 2;
+          const el0 = createPackshotElement(next0, freshLayout.s, freshLayout.slot0Left, top0, 0);
+
+          const p1 = PRODUCTS[next1];
+          const top1 = freshLayout.cy - (p1.box.h * freshLayout.s) / 2;
+          const el1 = createPackshotElement(next1, freshLayout.s, freshLayout.slot1Left, top1, 0);
+
+          railLayer.appendChild(el0);
+          railLayer.appendChild(el1);
+
+          const enterOffset = 45 * freshLayout.u;
+          [el0, el1].forEach((el) => {
+            el.animate(
+              [
+                { transform: `translateX(${enterOffset}px)`, opacity: 0 },
+                { transform: 'translateX(0px)', opacity: 1 }
+              ],
+              {
+                duration: 350,
+                easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+                fill: 'forwards'
+              }
+            );
+          });
+        }, 600);
+
+        setTimeout(() => {
+          isSwapping = false;
+          if (queuedTarget !== null) {
+            const nextQueued = queuedTarget;
+            queuedTarget = null;
+            runSwap(nextQueued);
+          } else {
+            scheduleAutoplay();
+          }
+        }, 1200);
+      }
+
+      function step(dir) {
+        const baseIdx = isSwapping && queuedTarget !== null ? queuedTarget : activeIndex;
+        requestSwap(baseIdx + dir);
+      }
+
+      function markUserInteraction() {
+        userHoldUntil = Date.now() + 6000;
+        scheduleAutoplay();
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearTimeout(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function scheduleAutoplay() {
+        stopAutoplay();
+        if (prefersReducedMotion || isHoverPaused || isPointerDown || isTabHidden || isSwapping) return;
+
+        const now = Date.now();
+        const holdRemaining = Math.max(2000, userHoldUntil - now);
+
+        autoplayTimer = setTimeout(() => {
+          if (Date.now() < userHoldUntil) {
+            scheduleAutoplay();
+            return;
+          }
+          if (!isHoverPaused && !isPointerDown && !isTabHidden && !isSwapping) {
+            step(1);
+          }
+        }, holdRemaining);
+      }
+
+      window.addEventListener(
+        'wheel',
+        (e) => {
+          if (document.getElementById('adminModal').classList.contains('open') || document.getElementById('cartDrawer').classList.contains('open')) {
+            return;
+          }
+          e.preventDefault();
+          markUserInteraction();
+
+          let pxDelta = e.deltaY;
+          if (e.deltaMode === 1) pxDelta *= 16;
+          else if (e.deltaMode === 2) pxDelta *= window.innerHeight;
+
+          if (Math.abs(pxDelta) < 0.01) return;
+          const dir = pxDelta > 0 ? 1 : -1;
+
+          if (wheelDir !== 0 && dir !== wheelDir) {
+            wheelAccumulator = 0;
+          }
+          wheelDir = dir;
+          wheelAccumulator += pxDelta;
+
+          if (wheelResetTimer) clearTimeout(wheelResetTimer);
+          wheelResetTimer = setTimeout(() => {
+            wheelAccumulator = 0;
+            wheelDir = 0;
+          }, 250);
+
+          const now = Date.now();
+          if (Math.abs(wheelAccumulator) >= 50 && now - lastWheelStepTime >= 140) {
+            const stepDir = wheelAccumulator > 0 ? 1 : -1;
+            wheelAccumulator = 0;
+            lastWheelStepTime = now;
+            step(stepDir);
+          }
+        },
+        { passive: false }
+      );
+
+      heroEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.target.closest('.cart-pill')) return;
+        isPointerDown = true;
+        stopAutoplay();
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+        pointerMovedDist = 0;
+        didDrag = false;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - pointerStartX;
+        const dy = e.clientY - pointerStartY;
+        pointerMovedDist = Math.hypot(dx, dy);
+        if (pointerMovedDist > 8) {
+          didDrag = true;
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        const dx = e.clientX - pointerStartX;
+        const dy = e.clientY - pointerStartY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 40) {
+          markUserInteraction();
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            step(dx < 0 ? 1 : -1);
+          } else {
+            step(dy < 0 ? 1 : -1);
+          }
+        }
+        scheduleAutoplay();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (document.getElementById('adminModal').classList.contains('open')) return;
+        if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) {
+          e.preventDefault();
+          markUserInteraction();
+          step(1);
+        } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+          e.preventDefault();
+          markUserInteraction();
+          step(-1);
+        }
+      });
+
+      dashBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          markUserInteraction();
+          requestSwap(Number(btn.dataset.index));
+        });
+      });
+
+      ['shopNowBtn', 'cartPill'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('pointerenter', () => {
+          isHoverPaused = true;
+          stopAutoplay();
+        });
+        el.addEventListener('pointerleave', () => {
+          isHoverPaused = false;
+          scheduleAutoplay();
+        });
+      });
+
+      window.addEventListener('blur', () => {
+        isHoverPaused = false;
+        scheduleAutoplay();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        isTabHidden = document.hidden;
+        if (isTabHidden) stopAutoplay();
+        else scheduleAutoplay();
+      });
+
+      window.addEventListener('resize', () => {
+        applyAssetUrls();
+        const layout = computeLayout();
+        renderRail(layout);
+        updateCartPillContent(activeIndex, false);
+      });
+
+      function startRevealOverlay() {
+        if (prefersReducedMotion) {
+          revealOverlay.remove();
+          scheduleAutoplay();
+          return;
+        }
+
+        const { vw } = getViewportMetrics();
+        const isPhone = vw < 820;
+        const cols = isPhone ? 5 : 10;
+        const rows = isPhone ? 9 : 6;
+        const total = cols * rows;
+
+        revealOverlay.innerHTML = '';
+        const tiles = [];
+        for (let i = 0; i < total; i++) {
+          const tile = document.createElement('div');
+          tile.className = 'reveal-tile';
+          revealOverlay.appendChild(tile);
+          tiles.push(tile);
+        }
+
+        const order = Array.from({ length: total }, (_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+
+        const startTime = performance.now();
+        const duration = 600;
+        let finished = false;
+
+        const cleanup = () => {
+          if (finished) return;
+          finished = true;
+          revealOverlay.remove();
+          scheduleAutoplay();
+        };
+
+        const safetyTimer = setTimeout(cleanup, 1000);
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const countToHide = Math.floor(progress * total);
+
+          for (let n = 0; n < countToHide; n++) {
+            const tileIdx = order[n];
+            if (tiles[tileIdx]) tiles[tileIdx].style.visibility = 'hidden';
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            tiles.forEach((t) => (t.style.visibility = 'hidden'));
+            clearTimeout(safetyTimer);
+            cleanup();
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      applyAssetUrls();
+      const initialLayout = computeLayout();
+      renderRail(initialLayout);
+      updateCartPillContent(0, false);
+
+      let revealStarted = false;
+      const triggerRevealOnce = () => {
+        if (revealStarted) return;
+        revealStarted = true;
+        startRevealOverlay();
+      };
+
+      const failsafeRevealTimer = setTimeout(triggerRevealOnce, 1800);
+
+      Promise.all([
+        basePlate.decode ? basePlate.decode().catch(() => {}) : Promise.resolve(),
+        wearPlates[0].decode ? wearPlates[0].decode().catch(() => {}) : Promise.resolve()
+      ]).then(() => {
+        clearTimeout(failsafeRevealTimer);
+        triggerRevealOnce();
+      });
+
+      // ==================== MATANA EMPTY-START CART, TRACKING & ADMIN LOGIC ====================
+      const SHIPPING_STAGES = ['قيد التجهيز', 'تم الشحن', 'خرج للتوصيل', 'تم التسليم'];
+
+      let matanaDB = {
+        customProducts: JSON.parse(localStorage.getItem('matana_custom_products') || '[]'),
+        orders: JSON.parse(localStorage.getItem('matana_orders') || '[]'),
+        bag: JSON.parse(localStorage.getItem('matana_bag') || '[]')
+      };
+      let couponDiscount = 0;
+
+      function formatEGP(num) {
+        return `${Number(num || 0)} ج.م`;
+      }
+
+      function saveMatanaState() {
+        localStorage.setItem('matana_custom_products', JSON.stringify(matanaDB.customProducts));
+        localStorage.setItem('matana_orders', JSON.stringify(matanaDB.orders));
+        localStorage.setItem('matana_bag', JSON.stringify(matanaDB.bag));
+        refreshBagBadge();
+        renderDrawerCustomProducts();
+        renderDrawerItems();
+        renderAdminDashboard();
+      }
+
+      function refreshBagBadge() {
+        const totalQty = matanaDB.bag.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('navBagBadge').textContent = String(totalQty);
+      }
+
+      window.addActiveJacketToBag = function () {
+        markUserInteraction();
+        const prod = PRODUCTS[activeIndex];
+        addItemToBag({ name: prod.pillName, sub: prod.pillSub, price: prod.priceNum });
+        openCartDrawer();
+      };
+
+      window.addCustomProductToBag = function (prodId) {
+        const found = matanaDB.customProducts.find((p) => p.id === prodId);
+        if (!found) return;
+        addItemToBag({ name: found.name, sub: found.sub, price: found.price });
+        openCartDrawer();
+      };
+
+      function addItemToBag({ name, sub, price }) {
+        const existing = matanaDB.bag.find((i) => i.name === name && i.sub === sub);
+        if (existing) existing.qty += 1;
+        else matanaDB.bag.push({ name, sub, price: Number(price || 0), qty: 1 });
+        saveMatanaState();
+      }
+
+      window.openCartDrawer = function () {
+        isHoverPaused = true;
+        stopAutoplay();
+        renderDrawerCustomProducts();
+        renderDrawerItems();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('cartDrawer').classList.add('open');
+      };
+
+      window.closeCartDrawer = function () {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('cartDrawer').classList.remove('open');
+        isHoverPaused = false;
+        scheduleAutoplay();
+      };
+
+      function renderDrawerCustomProducts() {
+        const box = document.getElementById('drawerCustomProducts');
+        if (!matanaDB.customProducts.length) {
+          box.innerHTML = `<div style="font-size:11px; color:var(--muted); background:var(--white); padding:10px; border-radius:8px; border:1px dashed rgba(24,34,45,0.2);">لم تضف منتجات خاصة بعد. افتح لوحة التحكم لإضافة منتجاتك وإرسالها للسلة.</div>`;
+          return;
+        }
+        box.innerHTML = matanaDB.customProducts
+          .map(
+            (p) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--white); padding:8px 10px; border-radius:8px; border:1px solid rgba(24,34,45,0.1);">
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+              <div style="font-size:11px; color:var(--muted);">${p.sub} — ${formatEGP(p.price)}</div>
+            </div>
+            <button type="button" onclick="addCustomProductToBag(${p.id})" style="background:var(--ink); color:var(--white); border:none; padding:6px 10px; border-radius:6px; font-size:11px; cursor:pointer; white-space:nowrap;">+ أضف للسلة</button>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      function renderDrawerItems() {
+        const box = document.getElementById('drawerItems');
+        if (!matanaDB.bag.length) {
+          box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center; padding:14px; background:var(--white); border-radius:8px;">السلة فارغة — أضف من منتجاتك أو اضغط Add to cart</div>`;
+        } else {
+          box.innerHTML = matanaDB.bag
+            .map(
+              (item, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--white); padding:10px 12px; border-radius:8px; border:1px solid rgba(24,34,45,0.1);">
+              <div>
+                <div style="font-size:12px; font-weight:600;">${item.name}</div>
+                <div style="font-size:11px; color:var(--muted);">${item.sub} — ${formatEGP(item.price)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" onclick="changeBagQty(${idx}, -1)" style="width:22px; height:22px; border:1px solid var(--ink); background:none; cursor:pointer;">-</button>
+                <span style="font-size:12px; font-weight:600;">${item.qty}</span>
+                <button type="button" onclick="changeBagQty(${idx}, 1)" style="width:22px; height:22px; border:1px solid var(--ink); background:none; cursor:pointer;">+</button>
+              </div>
+            </div>
+          `
+            )
+            .join('');
+        }
+
+        const sub = matanaDB.bag.reduce((s, i) => s + i.price * i.qty, 0);
+        const disc = Math.round(sub * couponDiscount);
+        document.getElementById('sumSubtotal').textContent = formatEGP(sub);
+        document.getElementById('sumDiscount').textContent = `-${formatEGP(disc)}`;
+        document.getElementById('sumTotal').textContent = formatEGP(Math.max(0, sub - disc));
+      }
+
+      window.changeBagQty = function (idx, delta) {
+        matanaDB.bag[idx].qty += delta;
+        if (matanaDB.bag[idx].qty <= 0) matanaDB.bag.splice(idx, 1);
+        saveMatanaState();
+      };
+
+      window.applyCouponCode = function () {
+        const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+        if (code === 'MATANA10') {
+          couponDiscount = 0.1;
+          alert('تم تطبيق خصم 10% على طلبك من متانة!');
+        } else {
+          couponDiscount = 0;
+          alert('كود الخصم غير صحيح. استخدم MATANA10');
+        }
+        renderDrawerItems();
+      };
+
+      window.togglePayDetails = function (show) {
+        document.getElementById('payDetailsBox').style.display = show ? 'flex' : 'none';
+      };
+
+      window.handleOrderSubmit = function (e) {
+        e.preventDefault();
+        if (!matanaDB.bag.length) return alert('السلة فارغة!');
+        const mode = document.querySelector('input[name="payMode"]:checked').value;
+        const channel = document.getElementById('payChannel').value;
+        const sub = matanaDB.bag.reduce((s, i) => s + i.price * i.qty, 0);
+        const finalAmt = Math.max(0, Math.round(sub * (1 - couponDiscount)));
+
+        const order = {
+          id: 'MTN-' + Math.floor(1000 + Math.random() * 9000),
+          customer: document.getElementById('buyerName').value.trim(),
+          phone: document.getElementById('buyerPhone').value.trim(),
+          address: document.getElementById('buyerAddress').value.trim(),
+          payment: mode === 'دفع إلكتروني' ? `${mode} (${channel})` : mode,
+          shippingStatus: SHIPPING_STAGES[0],
+          updatedAt: new Date().toLocaleString('ar-EG'),
+          total: finalAmt,
+          itemsCount: matanaDB.bag.reduce((s, i) => s + i.qty, 0)
+        };
+
+        matanaDB.orders.unshift(order);
+        matanaDB.bag = [];
+        couponDiscount = 0;
+        document.getElementById('trackQueryInput').value = order.id;
+        e.target.reset();
+        togglePayDetails(false);
+        saveMatanaState();
+        renderShipmentCard(order);
+        alert(`تم تسجيل طلبك في متانة بنجاح! رقم التتبع: ${order.id}`);
+      };
+
+      function renderShipmentCard(order) {
+        const box = document.getElementById('trackResultBox');
+        const stageIdx = Math.max(0, SHIPPING_STAGES.indexOf(order.shippingStatus || SHIPPING_STAGES[0]));
+        const progressPct = Math.round(((stageIdx + 1) / SHIPPING_STAGES.length) * 100);
+
+        box.innerHTML = `
+          <div style="background:var(--nav); padding:10px; border-radius:8px; border:1px solid rgba(24,34,45,0.12); color:var(--ink);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>رقم الطلب: ${order.id}</strong>
+              <span class="stage-pill">${order.shippingStatus}</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">العميل: ${order.customer} • ${order.phone} • ${formatEGP(order.total)}</div>
+            <div style="height:6px; width:100%; background:rgba(24,34,45,0.12); border-radius:999px; overflow:hidden; margin-bottom:6px;">
+              <div style="height:100%; width:${progressPct}%; background:var(--ink); transition:width 0.3s ease;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--muted);">
+              ${SHIPPING_STAGES.map((st, idx) => `<span style="${idx <= stageIdx ? 'color:var(--ink); font-weight:700;' : ''}">${st}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      window.trackShipment = function () {
+        const q = document.getElementById('trackQueryInput').value.trim().toLowerCase();
+        const box = document.getElementById('trackResultBox');
+        if (!q) {
+          box.innerHTML = 'أدخل رقم الطلب أو رقم الموبايل لمعرفة حالة الشحن الحالية.';
+          return;
+        }
+        const match = matanaDB.orders.find(
+          (o) => o.id.toLowerCase() === q || o.phone.toLowerCase().includes(q)
+        );
+        if (!match) {
+          box.innerHTML = `<span style="color:#b91c1c;">لم يتم العثور على شحنة مطابقة لـ "${q}".</span>`;
+          return;
+        }
+        renderShipmentCard(match);
+      };
+
+      window.updateOrderShippingStatus = function (idx, newStatus) {
+        if (!matanaDB.orders[idx]) return;
+        matanaDB.orders[idx].shippingStatus = newStatus;
+        matanaDB.orders[idx].updatedAt = new Date().toLocaleString('ar-EG');
+        saveMatanaState();
+        const currentTrack = document.getElementById('trackQueryInput').value.trim().toLowerCase();
+        if (currentTrack && matanaDB.orders[idx].id.toLowerCase() === currentTrack) {
+          renderShipmentCard(matanaDB.orders[idx]);
+        }
+      };
+
+      window.openAdminModal = function () {
+        isHoverPaused = true;
+        stopAutoplay();
+        renderAdminDashboard();
+        document.getElementById('adminModal').classList.add('open');
+      };
+
+      window.closeAdminModal = function () {
+        document.getElementById('adminModal').classList.remove('open');
+        isHoverPaused = false;
+        scheduleAutoplay();
+      };
+
+      window.addCustomProduct = function (e) {
+        e.preventDefault();
+        matanaDB.customProducts.unshift({
+          id: Date.now(),
+          name: document.getElementById('newProdName').value.trim(),
+          sub: document.getElementById('newProdSub').value.trim(),
+          price: Number(document.getElementById('newProdPrice').value),
+          img: document.getElementById('newProdImg').value.trim()
+        });
+        e.target.reset();
+        saveMatanaState();
+        alert('تم حفظ المنتج في قاعدة بيانات متانة وإتاحته للإضافة للسلة!');
+      };
+
+      window.deleteCustomProduct = function (id) {
+        matanaDB.customProducts = matanaDB.customProducts.filter((p) => p.id !== id);
+        saveMatanaState();
+      };
+
+      window.saveCloudSettings = function () {
+        localStorage.setItem('matana_cloud_cfg', document.getElementById('cloudConfigArea').value);
+        alert('تم حفظ إعدادات الربط السحابي!');
+      };
+
+      window.exportMatanaDB = function () {
+        const blob = new Blob([JSON.stringify(matanaDB, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'matana-db.json';
+        a.click();
+      };
+
+      window.importMatanaDB = function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          matanaDB = JSON.parse(ev.target.result);
+          saveMatanaState();
+          alert('تم استيراد قاعدة البيانات بنجاح!');
+        };
+        reader.readAsText(file);
+      };
+
+      function renderAdminDashboard() {
+        document.getElementById('adminProdCount').textContent = String(matanaDB.customProducts.length);
+        document.getElementById('adminOrderCount').textContent = String(matanaDB.orders.length);
+        const sales = matanaDB.orders.reduce((s, o) => s + (o.total || 0), 0);
+        document.getElementById('adminSalesTotal').textContent = formatEGP(sales);
+
+        document.getElementById('adminProductsBox').innerHTML = matanaDB.customProducts.length
+          ? matanaDB.customProducts
+              .map(
+                (p) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#09090b; padding:10px; border-radius:10px; border:1px solid #27272a;">
+              <div><strong>${p.name}</strong> — <span style="color:#d9f99d;">${formatEGP(p.price)}</span> (${p.sub})</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" onclick="addCustomProductToBag(${p.id})" style="background:#d9f99d; color:#09090b; border:none; padding:4px 10px; border-radius:6px; font-weight:700; cursor:pointer;">+ أضف للسلة</button>
+                <button type="button" onclick="deleteCustomProduct(${p.id})" style="background:#450a0a; color:#fca5a5; border:none; padding:4px 10px; border-radius:6px; cursor:pointer;">حذف</button>
+              </div>
+            </div>
+          `
+              )
+              .join('')
+          : `<div style="color:#a1a1aa;">لا توجد منتجات إضافية مسجلة بعد — أضف منتجاتك من النموذج المجاور.</div>`;
+
+        document.getElementById('adminOrdersBox').innerHTML = matanaDB.orders.length
+          ? matanaDB.orders
+              .map(
+                (o, idx) => `
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:#09090b; padding:10px; border-radius:10px; border:1px solid #27272a;">
+              <div>
+                <div style="font-weight:700; color:#d9f99d;">${o.id} — ${o.customer} (${o.phone})</div>
+                <div style="color:#a1a1aa; margin-top:2px;">${o.address} | الدفع: ${o.payment} | الإجمالي: ${formatEGP(o.total)}</div>
+              </div>
+              <select onchange="updateOrderShippingStatus(${idx}, this.value)" style="background:#18181b; color:#f4f4f5; border:1px solid #3f3f46; border-radius:8px; padding:6px 10px; font-size:12px;">
+                ${SHIPPING_STAGES.map((st) => `<option value="${st}" ${(o.shippingStatus || SHIPPING_STAGES[0]) === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+          `
+              )
+              .join('')
+          : `<div style="color:#a1a1aa;">لا توجد طلبات واردة بعد.</div>`;
+      }
+
+      const savedCloud = localStorage.getItem('matana_cloud_cfg');
+      if (savedCloud) document.getElementById('cloudConfigArea').value = savedCloud;
+
+      refreshBagBadge();
+      renderDrawerCustomProducts();
+      renderDrawerItems();
+      renderAdminDashboard();
+    })();
+  </script>
+</body>
+  </html>
