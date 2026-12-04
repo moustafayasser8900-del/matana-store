@@ -42,7 +42,6 @@
       overflow: hidden;
     }
 
-    /* ==================== HERO STAGE ==================== */
     #hero {
       position: fixed;
       inset: 0;
@@ -54,135 +53,26 @@
       z-index: 1;
     }
 
-    /* ==================== MODEL & TRY-ON STAGE ==================== */
-    #tryOnStage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-top: 56px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .model-canvas {
-      position: relative;
-      height: calc(100vh - 64px);
-      width: min(560px, 92vw);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .model-base-img {
-      height: 94%;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      object-position: bottom center;
-      filter: drop-shadow(0 18px 28px rgba(24, 34, 45, 0.14));
-      user-select: none;
-    }
-
-    .garment-overlay-img {
-      position: absolute;
-      top: 39%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 34%;
-      max-height: 29%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      filter: drop-shadow(0 6px 14px rgba(24, 34, 45, 0.18));
-      transition: all 0.25s ease;
-    }
-
-    .garment-overlay-img.full-piece-mode {
-      top: 44%;
-      width: 48%;
-      max-height: 44%;
-      mix-blend-mode: normal;
-      border-radius: 10px;
-    }
-
-    .tryon-mode-bar {
-      position: absolute;
-      bottom: calc(114 * var(--u));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      display: inline-flex;
-      gap: 6px;
-      background: rgba(245, 247, 248, 0.85);
-      backdrop-filter: blur(8px);
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid rgba(24, 34, 45, 0.1);
-      pointer-events: auto;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-family: 'Cairo', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    /* ==================== EMPTY STATE ==================== */
-    #emptyStage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      z-index: 2;
-    }
-
-    .empty-card {
-      background: rgba(245, 247, 248, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(24, 34, 45, 0.12);
-      padding: 32px 28px;
-      border-radius: 16px;
-      max-width: 440px;
-      box-shadow: 0 12px 32px rgba(24, 34, 45, 0.06);
-    }
-
     /* ==================== TOP NAV ==================== */
     .hero-nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: max(calc(46 * var(--u)), 42px);
+      height: 48px;
       background-color: var(--nav);
       border-bottom: 1px solid var(--nav-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 max(calc(19 * var(--u)), 14px);
+      padding: 0 16px;
       z-index: 25;
     }
 
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .nav-btn {
@@ -190,12 +80,12 @@
       border: none;
       font-family: 'Cairo', 'Inter', sans-serif;
       font-weight: 700;
-      font-size: max(calc(13 * var(--u)), 12px);
+      font-size: 12px;
       color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .nav-wordmark {
@@ -205,7 +95,7 @@
       transform: translate(-50%, -50%);
       font-family: 'Archivo', 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: max(calc(19 * var(--u)), 16.5px);
+      font-size: 18px;
       letter-spacing: 0.02em;
       line-height: 1;
       color: var(--ink);
@@ -247,59 +137,194 @@
       line-height: 1;
     }
 
-    /* ==================== COPY & VARIANTS ==================== */
-    .copy-col {
+    /* ==================== EMPTY STAGE ==================== */
+    #emptyStage {
       position: absolute;
-      right: calc(42 * var(--u));
-      top: calc(50vh - 205 * var(--u));
-      z-index: 3;
-      max-width: calc(440 * var(--u));
-      text-align: right;
-      background: rgba(222, 228, 232, 0.72);
-      backdrop-filter: blur(6px);
-      padding: 12px 14px;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 2;
+    }
+
+    .empty-card {
+      background: rgba(245, 247, 248, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(24, 34, 45, 0.12);
+      padding: 32px 28px;
+      border-radius: 16px;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(24, 34, 45, 0.06);
+    }
+
+    /* ==================== MAIN SHOWCASE LAYOUT ==================== */
+    .showcase-grid {
+      position: absolute;
+      top: 54px;
+      bottom: 68px;
+      left: 16px;
+      right: 16px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .center-stage {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(24, 34, 45, 0.08);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .model-wear-box {
+      position: relative;
+      height: calc(100% - 46px);
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .model-person-img {
+      max-height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 14px 24px rgba(24, 34, 45, 0.16));
+      user-select: none;
+    }
+
+    .hoodie-on-model {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 48%;
+      max-height: 44%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 8px 16px rgba(24, 34, 45, 0.2));
+      pointer-events: none;
+      transition: transform 0.2s ease, top 0.2s ease;
+    }
+
+    .standalone-piece-img {
+      max-height: calc(100% - 54px);
+      max-width: 88%;
+      object-fit: contain;
       border-radius: 12px;
+      box-shadow: 0 12px 24px rgba(24, 34, 45, 0.14);
+    }
+
+    .stage-toolbar {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(245, 247, 248, 0.92);
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(24, 34, 45, 0.1);
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 4;
+    }
+
+    .mode-btn {
+      border: 1px solid rgba(24, 34, 45, 0.2);
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    .mini-slider {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-slider input {
+      width: 60px;
+      accent-color: var(--ink);
+    }
+
+    /* ==================== INFO PANEL ==================== */
+    .info-panel {
+      background: rgba(245, 247, 248, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(24, 34, 45, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 100%;
+      overflow-y: auto;
     }
 
     .eyebrow {
+      font-size: 11px;
       font-weight: 700;
-      font-size: calc(11.5 * var(--u));
       color: var(--muted);
     }
 
     .hero-title {
+      font-size: 26px;
       font-weight: 900;
-      font-size: calc(36 * var(--u));
-      line-height: 1.15;
+      line-height: 1.2;
       color: var(--ink);
-      margin-top: calc(6 * var(--u));
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      margin-top: calc(6 * var(--u));
+      gap: 8px;
     }
 
     .hero-price {
+      font-size: 20px;
       font-weight: 800;
-      font-size: calc(22 * var(--u));
       color: var(--ink);
     }
 
     .was-price {
-      font-size: calc(14 * var(--u));
+      font-size: 13px;
       color: var(--muted);
       text-decoration: line-through;
     }
 
-    .variants-box {
-      margin-top: calc(10 * var(--u));
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      pointer-events: auto;
+    .stock-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
     }
 
     .variant-group {
@@ -310,20 +335,20 @@
     }
 
     .variant-label {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
-      min-width: 42px;
+      min-width: 44px;
     }
 
     .chip-btn {
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid rgba(24, 34, 45, 0.22);
-      background: rgba(255, 255, 255, 0.8);
+      background: var(--white);
       color: var(--ink);
       font-family: 'Cairo', sans-serif;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -334,75 +359,81 @@
       border-color: var(--ink);
     }
 
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     .shop-now-btn {
-      margin-top: calc(12 * var(--u));
-      height: calc(38 * var(--u));
-      padding: 0 calc(16 * var(--u));
+      flex: 1;
+      height: 38px;
       border: 1px solid var(--ink);
-      background-color: transparent;
+      background-color: var(--ink);
+      color: var(--white);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .guide-btn {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid rgba(24, 34, 45, 0.25);
+      background-color: var(--white);
       color: var(--ink);
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: calc(13 * var(--u));
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 11.5px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .shop-now-btn:hover {
-      background-color: var(--ink);
-      color: var(--white);
-    }
-
-    /* ==================== PAGINATION ==================== */
     .pagination-row {
-      position: absolute;
-      left: calc(42 * var(--u));
-      bottom: calc(120 * var(--u));
       display: flex;
       align-items: center;
       gap: 5px;
-      z-index: 3;
+      margin-top: 4px;
     }
 
     .dash-btn {
-      height: 3px;
-      width: 6px;
+      height: 4px;
+      width: 8px;
       border-radius: 2px;
       border: none;
       padding: 0;
       background-color: var(--dash-idle);
       cursor: pointer;
-      transition: width 0.3s ease, background-color 0.3s ease;
+      transition: width 0.25s ease, background-color 0.25s ease;
     }
 
     .dash-btn.active {
-      width: 22px;
+      width: 24px;
       background-color: var(--ink);
     }
 
     /* ==================== BOTTOM CART PILL ==================== */
     .cart-pill {
-      position: absolute;
+      position: fixed;
       left: 50%;
       transform: translateX(-50%);
-      bottom: calc(44 * var(--u));
-      width: calc(490 * var(--u));
-      height: calc(60 * var(--u));
+      bottom: 10px;
+      width: min(490px, calc(100vw - 24px));
+      height: 52px;
       background-color: var(--white);
-      border-radius: calc(10 * var(--u));
+      border-radius: 10px;
       box-shadow: 0 6px 24px rgba(24, 34, 45, 0.08);
       display: flex;
       align-items: center;
       padding: 0 10px 0 12px;
-      z-index: 5;
+      z-index: 15;
     }
 
     .pill-thumb-box {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 6px;
       background-color: var(--nav);
       display: flex;
@@ -419,7 +450,7 @@
     }
 
     .pill-meta {
-      margin-right: 12px;
+      margin-right: 10px;
       flex: 1;
       min-width: 0;
       line-height: 1.25;
@@ -427,7 +458,7 @@
 
     .pill-name {
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
@@ -435,80 +466,64 @@
     }
 
     .pill-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
     }
 
     .pill-price {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink);
-      margin-left: 12px;
+      margin-left: 10px;
       white-space: nowrap;
     }
 
     .pill-add-btn {
-      height: 40px;
-      padding: 0 14px;
+      height: 36px;
+      padding: 0 12px;
       border: none;
       border-radius: 6px;
       background-color: var(--ink);
       color: var(--white);
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* ==================== PHONE LAYOUT (< 820px) ==================== */
+    /* ==================== MOBILE RESPONSIVE ==================== */
     @media (max-width: 819px) {
-      .hero-nav {
-        height: 50px;
-        padding: 0 12px;
+      .showcase-grid {
+        top: 52px;
+        bottom: 68px;
+        left: 10px;
+        right: 10px;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 8px;
       }
 
-      .copy-col {
-        right: 12px;
-        left: 12px;
-        top: 58px;
-        max-width: none;
+      .info-panel {
         padding: 10px 12px;
+        gap: 6px;
+        max-height: 215px;
       }
 
       .hero-title {
-        font-size: 22px;
+        font-size: 18px;
       }
 
       .hero-price {
         font-size: 16px;
       }
 
-      .model-canvas {
-        height: calc(100vh - 54px);
-      }
-
-      .tryon-mode-bar {
-        bottom: 78px;
-      }
-
-      .pagination-row {
-        left: 16px;
-        bottom: 82px;
-      }
-
-      .cart-pill {
-        left: 10px;
-        right: 10px;
-        width: auto;
-        transform: none;
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-        height: 56px;
-        border-radius: 12px;
+      .mini-slider input {
+        width: 46px;
       }
     }
 
-    /* ==================== DRAWERS, POLICY MODAL, AUTH & ADMIN ==================== */
+    /* ==================== DRAWERS, MODALS, AUTH & ADMIN ==================== */
     .overlay-backdrop {
       position: fixed;
       inset: 0;
@@ -563,7 +578,7 @@
 
     .auth-box {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: #18181b;
       border: 1px solid #27272a;
       border-radius: 18px;
@@ -644,13 +659,29 @@
       background: rgba(24, 34, 45, 0.08);
       color: var(--ink);
     }
+
+    table.size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    table.size-table th, table.size-table td {
+      border: 1px solid #3f3f46;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    table.size-table th {
+      background: #27272a;
+      color: #d9f99d;
+    }
   </style>
 </head>
 <body class="hero-locked">
 
-  <!-- ==================== HERO SECTION ==================== -->
   <section id="hero" aria-label="متانة للأزياء الشبابية">
-    <!-- Top Navigation Bar -->
     <header class="hero-nav">
       <div class="nav-group">
         <button type="button" class="nav-btn" onclick="openAdminGate()">
@@ -674,13 +705,13 @@
       </div>
     </header>
 
-    <!-- Empty Stage (Shown when 0 products exist) -->
+    <!-- Empty Stage -->
     <div id="emptyStage">
       <div class="empty-card">
         <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">متجر متانة — MATANA</div>
         <h1 style="font-size:23px; font-weight:900; margin-bottom:8px;">متجر متانة جاهز لإضافة منتجاتك</h1>
         <p style="font-size:12.5px; color:var(--muted); line-height:1.65; margin-bottom:16px;">
-          أزياء شبابية بخامات تعيش، تجربة عرض على الموديل، شحن حسب المحافظة، ومعاينة وقت وجود المندوب بدفع مصاريف الشحن فقط إذا لم يناسبك المنتج، مع إمكانية الاستبدال وليس الاسترجاع بعد انصراف المندوب.
+          أزياء شبابية بخامات تعيش، تجربة تركيب الهودي على الموديل، شحن حسب المحافظة، ومعاينة وقت وجود المندوب بدفع مصاريف الشحن فقط إذا لم يناسبك المنتج، مع إمكانية الاستبدال وليس الاسترجاع بعد انصراف المندوب.
         </p>
         <button type="button" onclick="openAdminGate()" style="background:var(--ink); color:var(--white); border:none; padding:11px 22px; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:700; font-size:13.5px; cursor:pointer;">
           دخول لوحة الإدارة 🔒
@@ -688,69 +719,93 @@
       </div>
     </div>
 
-    <!-- Active Stage (Shown once you add products) -->
+    <!-- Active Stage -->
     <div id="activeStage" style="display:none;">
-      <div id="tryOnStage">
-        <div class="model-canvas">
-          <img
-            id="modelBaseImg"
-            class="model-base-img"
-            src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png&w=1280&q=85"
-            alt="موديل متانة"
-          />
-          <img id="mainStageImg" class="garment-overlay-img" alt="القطعة المضافة" />
+      <div class="showcase-grid">
+        <div class="center-stage">
+          <div id="modelWearBox" class="model-wear-box">
+            <img
+              class="model-person-img"
+              src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png&w=1280&q=85"
+              alt="موديل متانة"
+            />
+            <img id="hoodieOnModelImg" class="hoodie-on-model" alt="هودي مركب على الموديل" />
+          </div>
+
+          <img id="standalonePieceImg" class="standalone-piece-img" style="display:none;" alt="صورة القطعة" />
+
+          <div class="stage-toolbar">
+            <button type="button" class="mode-btn active" id="btnWearMode" onclick="setViewMode('wear')">مركّب على الموديل</button>
+            <button type="button" class="mode-btn" id="btnPieceMode" onclick="setViewMode('piece')">صورة القطعة</button>
+            <label class="mini-slider">
+              <span>حجم:</span>
+              <input type="range" id="fitScaleRange" min="60" max="160" value="100" oninput="liveAdjustFit()" />
+            </label>
+            <label class="mini-slider">
+              <span>ارتفاع:</span>
+              <input type="range" id="fitTopRange" min="25" max="62" value="47" oninput="liveAdjustFit()" />
+            </label>
+            <button type="button" class="mode-btn" onclick="saveCurrentFitToProduct()">حفظ</button>
+          </div>
         </div>
-      </div>
 
-      <!-- أزرار تبديل طريقة عرض القطعة على الشخص -->
-      <div class="tryon-mode-bar">
-        <button type="button" class="mode-btn active" id="modeOverlayBtn" onclick="setDisplayMode('overlay')">تجربة على التيشرت/الجسم</button>
-        <button type="button" class="mode-btn" id="modeFullBtn" onclick="setDisplayMode('full')">عرض القطعة كاملة</button>
-      </div>
+        <div class="info-panel">
+          <div class="eyebrow" id="stageCategory">كولكشن متانة</div>
+          <div class="hero-title" id="titleSpan"></div>
+          <div class="price-row">
+            <span class="hero-price" id="priceSpan">0 ج.م</span>
+            <span class="was-price" id="wasPriceSpan" style="display:none;"></span>
+          </div>
+          <div class="stock-tag" id="stockSpan"></div>
 
-      <!-- Copy & Variants Column -->
-      <div class="copy-col">
-        <div class="eyebrow" id="stageCategory">كولكشن متانة</div>
-        <div class="hero-title" id="titleSpan"></div>
-
-        <div class="price-row">
-          <span class="hero-price" id="priceSpan">0 ج.م</span>
-          <span class="was-price" id="wasPriceSpan" style="display:none;"></span>
-        </div>
-
-        <div class="variants-box">
           <div class="variant-group" id="sizeChips"></div>
           <div class="variant-group" id="colorChips"></div>
-        </div>
 
-        <button type="button" class="shop-now-btn" onclick="addActiveProductToBag()">
-          <span>+ أضف للسلة</span>
-          <span>←</span>
-        </button>
+          <div class="action-row">
+            <button type="button" class="shop-now-btn" onclick="addActiveProductToBag()">+ أضف للسلة ←</button>
+            <button type="button" class="guide-btn" onclick="openSizeGuideModal()">المقاسات</button>
+          </div>
+
+          <div class="pagination-row" id="paginationRow"></div>
+        </div>
       </div>
 
-      <!-- Pagination Dashes -->
-      <div class="pagination-row" id="paginationRow"></div>
-
-      <!-- Bottom Cart Pill -->
       <div class="cart-pill" id="cartPill">
         <div class="pill-thumb-box">
           <img id="pillThumbImg" alt="" />
         </div>
-
         <div class="pill-meta">
           <div class="pill-name" id="pillName"></div>
           <div class="pill-sub" id="pillSub"></div>
         </div>
-
         <div class="pill-price" id="pillPrice">0 ج.م</div>
-
-        <button type="button" class="pill-add-btn" onclick="openCartDrawer()">
-          <span>السلة والشحن</span>
-        </button>
+        <button type="button" class="pill-add-btn" onclick="openCartDrawer()">السلة والشحن</button>
       </div>
     </div>
   </section>
+
+  <!-- ==================== SIZE GUIDE MODAL ==================== -->
+  <div class="auth-modal" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="دليل المقاسات">
+    <div class="auth-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px; font-weight:900; color:#d9f99d;">دليل المقاسات — متانة (سم)</h3>
+        <button type="button" onclick="closeSizeGuideModal()" style="background:none; border:1px solid #3f3f46; color:#f4f4f5; padding:4px 10px; border-radius:8px; cursor:pointer; font-size:12px;">✕</button>
+      </div>
+      <table class="size-table">
+        <thead>
+          <tr><th>المقاس</th><th>العرض</th><th>الطول</th><th>الوزن</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>52 سم</td><td>68 سم</td><td>55 - 65 كجم</td></tr>
+          <tr><td>M</td><td>55 سم</td><td>71 سم</td><td>65 - 75 كجم</td></tr>
+          <tr><td>L</td><td>58 سم</td><td>74 سم</td><td>75 - 85 كجم</td></tr>
+          <tr><td>XL</td><td>61 سم</td><td>77 سم</td><td>85 - 98 كجم</td></tr>
+          <tr><td>XXL</td><td>64 سم</td><td>80 سم</td><td>98 - 115 كجم</td></tr>
+        </tbody>
+      </table>
+      <button type="button" onclick="closeSizeGuideModal()" style="margin-top:14px; width:100%; background:#d9f99d; color:#09090b; border:none; padding:10px; border-radius:10px; font-weight:900; cursor:pointer;">إغلاق</button>
+    </div>
+  </div>
 
   <!-- ==================== POLICY MODAL ==================== -->
   <div class="auth-modal" id="policyModal" role="dialog" aria-modal="true" aria-label="سياسة الاستبدال والشحن">
@@ -828,7 +883,7 @@
         <option value="الصعيد والبحر الأحمر وسيناء" data-fee="95">الصعيد والبحر الأحمر وسيناء (شحن 95 ج.م)</option>
       </select>
 
-      <input type="text" id="buyerAddress" class="field-input" required placeholder="العنوان بالتفصيل (المنطقة / الشارع / رقم العقار)" />
+      <input type="text" id="buyerAddress" class="field-input" required placeholder="العنوان بالتفصيل" />
 
       <label style="font-size:12px; font-weight:700;">طريقة الدفع:</label>
       <label style="display:flex; align-items:center; gap:8px; padding:9px; background:var(--white); border-radius:8px; border:1px solid rgba(24,34,45,0.14); font-size:12px; cursor:pointer;">
@@ -878,7 +933,7 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid #27272a; margin-bottom:24px;">
         <div>
           <h2 style="font-size:22px; font-weight:900;">لوحة تحكم متجر <span style="color:#d9f99d;">متانة (MATANA)</span></h2>
-          <p style="font-size:12px; color:#a1a1aa;">وضع المالك مفعّل — إضافة المنتجات من ملفاتك، رقم الواتساب، الطلبات، وحالات الشحن</p>
+          <p style="font-size:12px; color:#a1a1aa;">وضع المالك مفعّل — إضافة المنتجات، المخزون، الطلبات، وحالات الشحن</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" onclick="lockAdminSession()" style="background:#3f1d1d; color:#fca5a5; border:1px solid #7f1d1d; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">قفل اللوحة 🔒</button>
@@ -908,21 +963,22 @@
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
         <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
-          <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">➕ إضافة منتج من ملفاتك</h3>
+          <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">➕ إضافة منتج جديد</h3>
           <form onsubmit="addCustomProduct(event)" style="display:flex; flex-direction:column; gap:10px;">
-            <input type="text" id="newProdName" class="dark-input" required placeholder="اسم القطعة (مثال: هودي متانة أوفر سايز)" />
-            <input type="text" id="newProdCat" class="dark-input" placeholder="القسم (مثال: هوديز، جواكت، بناطيل)" />
+            <input type="text" id="newProdName" class="dark-input" required placeholder="اسم القطعة (مثال: هودي متانة)" />
+            <input type="text" id="newProdCat" class="dark-input" placeholder="القسم (مثال: هوديز، تيشيرتات)" />
             <input type="text" id="newProdSizes" class="dark-input" placeholder="المقاسات (مثال: S, M, L, XL)" />
-            <input type="text" id="newProdColors" class="dark-input" placeholder="الألوان (مثال: أسود، رمادي، زيتوني)" />
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <input type="number" step="1" id="newProdPrice" class="dark-input" required placeholder="السعر الحالي (ج.م)" />
-              <input type="number" step="1" id="newProdWasPrice" class="dark-input" placeholder="سعر قبل الخصم (اختياري)" />
+            <input type="text" id="newProdColors" class="dark-input" placeholder="الألوان (مثال: أسود، أبيض)" />
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+              <input type="number" step="1" id="newProdPrice" class="dark-input" required placeholder="السعر (ج.م)" />
+              <input type="number" step="1" id="newProdWasPrice" class="dark-input" placeholder="قبل الخصم" />
+              <input type="number" step="1" id="newProdStock" class="dark-input" placeholder="الكمية (مثال: 20)" />
             </div>
 
             <label class="file-drop-label" for="newProdFile">
               <span style="font-size:22px;">📁</span>
               <span id="filePickText" style="font-size:13px; font-weight:700; color:#d9f99d;">اضغط لاختيار صورة المنتج من جهازك</span>
-              <span style="font-size:11px; color:#a1a1aa;">يدعم JPG, PNG, WEBP</span>
+              <span style="font-size:11px; color:#a1a1aa;">يتم تجهيز الخلفية تلقائياً</span>
               <input type="file" id="newProdFile" accept="image/*" required onchange="handleProductImagePick(event)" style="display:none;" />
             </label>
 
@@ -939,10 +995,6 @@
               <input type="text" id="whatsappPhoneInput" class="dark-input" placeholder="مثال: 2010XXXXXXXX" />
               <button type="button" onclick="saveWhatsAppPhone()" style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:0 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">حفظ</button>
             </div>
-
-            <h4 style="font-size:13px; font-weight:700; color:#d9f99d; margin-top:6px;">☁️ إعدادات الربط السحابي (Firebase)</h4>
-            <textarea id="cloudConfigArea" rows="2" class="dark-input" placeholder='{"apiKey": "...", "projectId": "matana-store"}'></textarea>
-            <button type="button" onclick="saveCloudSettings()" style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">حفظ الربط السحابي</button>
           </div>
         </div>
 
@@ -970,16 +1022,15 @@
       let isAdminUnlocked = sessionStorage.getItem('matana_admin_auth') === '1';
 
       let matanaDB = {
-        products: JSON.parse(localStorage.getItem('matana_products_v4') || '[]'),
-        orders: JSON.parse(localStorage.getItem('matana_orders_v4') || '[]'),
-        bag: JSON.parse(localStorage.getItem('matana_bag_v4') || '[]'),
-        whatsapp: localStorage.getItem('matana_whatsapp_v4') || ''
+        products: JSON.parse(localStorage.getItem('matana_products_v6') || '[]'),
+        orders: JSON.parse(localStorage.getItem('matana_orders_v6') || '[]'),
+        bag: JSON.parse(localStorage.getItem('matana_bag_v6') || '[]'),
+        whatsapp: localStorage.getItem('matana_whatsapp_v6') || ''
       };
 
       let activeIndex = 0;
       let selectedSize = '';
       let selectedColor = '';
-      let displayMode = 'overlay';
       let couponDiscount = 0;
       let pickedImageDataUrl = '';
 
@@ -987,15 +1038,83 @@
         return `${Number(num || 0)} ج.م`;
       }
 
-      window.setDisplayMode = function (mode) {
-        displayMode = mode;
-        document.getElementById('modeOverlayBtn').classList.toggle('active', mode === 'overlay');
-        document.getElementById('modeFullBtn').classList.toggle('active', mode === 'full');
-        const img = document.getElementById('mainStageImg');
+      function processUploadedImage(imgElement) {
+        const maxDim = 900;
+        let w = imgElement.width;
+        let h = imgElement.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgElement, 0, 0, w, h);
+
+        const imageData = ctx.getImageData(0, 0, w, h);
+        const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > 238 && data[i + 1] > 238 && data[i + 2] > 238) {
+            data[i + 3] = 0;
+          }
+        }
+        ctx.putImageData(imageData, 0, 0);
+        return canvas.toDataURL('image/png');
+      }
+
+      window.handleProductImagePick = function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        document.getElementById('filePickText').textContent = `تم اختيار: ${file.name}`;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            pickedImageDataUrl = processUploadedImage(img);
+            document.getElementById('imagePreviewEl').src = pickedImageDataUrl;
+            document.getElementById('imagePreviewWrap').style.display = 'block';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.setViewMode = function (mode) {
+        if (!matanaDB.products.length) return;
+        matanaDB.products[activeIndex].viewMode = mode;
+        saveMatanaState();
+      };
+
+      window.liveAdjustFit = function () {
+        const scaleVal = Number(document.getElementById('fitScaleRange').value || 100) / 100;
+        const topVal = Number(document.getElementById('fitTopRange').value || 47);
+        const img = document.getElementById('hoodieOnModelImg');
         if (img) {
-          img.classList.toggle('full-piece-mode', mode === 'full');
+          img.style.top = `${topVal}%`;
+          img.style.transform = `translate(-50%, -50%) scale(${scaleVal})`;
         }
       };
+
+      window.saveCurrentFitToProduct = function () {
+        if (!matanaDB.products.length) return;
+        const p = matanaDB.products[activeIndex];
+        p.fitScale = Number(document.getElementById('fitScaleRange').value || 100);
+        p.fitTop = Number(document.getElementById('fitTopRange').value || 47);
+        saveMatanaState();
+        alert('تم حفظ التنسيق بنجاح!');
+      };
+
+      window.openSizeGuideModal = () => document.getElementById('sizeGuideModal').classList.add('open');
+      window.closeSizeGuideModal = () => document.getElementById('sizeGuideModal').classList.remove('open');
+      window.openPolicyModal = () => document.getElementById('policyModal').classList.add('open');
+      window.closePolicyModal = () => document.getElementById('policyModal').classList.remove('open');
 
       window.openAdminGate = function () {
         if (isAdminUnlocked) {
@@ -1009,9 +1128,7 @@
         setTimeout(() => document.getElementById('adminPassInput').focus(), 60);
       };
 
-      window.closeAdminGate = function () {
-        document.getElementById('adminAuthModal').classList.remove('open');
-      };
+      window.closeAdminGate = () => document.getElementById('adminAuthModal').classList.remove('open');
 
       window.verifyAdminPassword = function (e) {
         e.preventDefault();
@@ -1042,64 +1159,20 @@
         return true;
       }
 
-      window.openPolicyModal = function () {
-        document.getElementById('policyModal').classList.add('open');
-      };
-
-      window.closePolicyModal = function () {
-        document.getElementById('policyModal').classList.remove('open');
-      };
-
       function saveMatanaState() {
         try {
-          localStorage.setItem('matana_products_v4', JSON.stringify(matanaDB.products));
-          localStorage.setItem('matana_orders_v4', JSON.stringify(matanaDB.orders));
-          localStorage.setItem('matana_bag_v4', JSON.stringify(matanaDB.bag));
-          localStorage.setItem('matana_whatsapp_v4', matanaDB.whatsapp || '');
+          localStorage.setItem('matana_products_v6', JSON.stringify(matanaDB.products));
+          localStorage.setItem('matana_orders_v6', JSON.stringify(matanaDB.orders));
+          localStorage.setItem('matana_bag_v6', JSON.stringify(matanaDB.bag));
+          localStorage.setItem('matana_whatsapp_v6', matanaDB.whatsapp || '');
         } catch (err) {
-          alert('مساحة التخزين المحلية ممتلئة. يُفضل تصدير قاعدة البيانات JSON أو تقليل حجم الصور.');
+          alert('مساحة التخزين المحلية ممتلئة. يُفضل تصدير قاعدة البيانات JSON.');
         }
         renderHeroStage();
         refreshBagBadge();
         renderDrawerItems();
         if (isAdminUnlocked) renderAdminDashboard();
       }
-
-      window.handleProductImagePick = function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        document.getElementById('filePickText').textContent = `تم اختيار: ${file.name}`;
-
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onload = function () {
-            const maxDim = 900;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            pickedImageDataUrl = canvas.toDataURL('image/webp', 0.85);
-
-            document.getElementById('imagePreviewEl').src = pickedImageDataUrl;
-            document.getElementById('imagePreviewWrap').style.display = 'block';
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      };
 
       function syncVariantsForCurrent() {
         const current = matanaDB.products[activeIndex];
@@ -1128,14 +1201,41 @@
         syncVariantsForCurrent();
         const current = list[activeIndex];
 
-        const mainImg = document.getElementById('mainStageImg');
-        mainImg.src = current.img;
-        mainImg.alt = current.name;
-        mainImg.classList.toggle('full-piece-mode', displayMode === 'full');
+        const viewMode = current.viewMode || 'wear';
+        const scalePct = current.fitScale || 100;
+        const topPct = current.fitTop || 47;
+
+        document.getElementById('btnWearMode').classList.toggle('active', viewMode === 'wear');
+        document.getElementById('btnPieceMode').classList.toggle('active', viewMode === 'piece');
+        document.getElementById('fitScaleRange').value = scalePct;
+        document.getElementById('fitTopRange').value = topPct;
+
+        const wearBox = document.getElementById('modelWearBox');
+        const standaloneImg = document.getElementById('standalonePieceImg');
+        const hoodieImg = document.getElementById('hoodieOnModelImg');
+
+        if (viewMode === 'wear') {
+          wearBox.style.display = 'flex';
+          standaloneImg.style.display = 'none';
+          hoodieImg.src = current.img;
+          hoodieImg.alt = current.name;
+          hoodieImg.style.top = `${topPct}%`;
+          hoodieImg.style.transform = `translate(-50%, -50%) scale(${scalePct / 100})`;
+        } else {
+          wearBox.style.display = 'none';
+          standaloneImg.style.display = 'block';
+          standaloneImg.src = current.img;
+          standaloneImg.alt = current.name;
+        }
 
         document.getElementById('stageCategory').textContent = current.category || 'كولكشن متانة';
         document.getElementById('titleSpan').textContent = current.name;
         document.getElementById('priceSpan').textContent = formatEGP(current.price);
+
+        const stockEl = document.getElementById('stockSpan');
+        const stockNum = Number(current.stock ?? 20);
+        stockEl.textContent = stockNum > 0 ? `متوفر في المخزون (${stockNum} قطع)` : 'نفدت الكمية حالياً';
+        stockEl.style.color = stockNum > 0 ? '#15803d' : '#b91c1c';
 
         const wasEl = document.getElementById('wasPriceSpan');
         if (current.wasPrice && Number(current.wasPrice) > Number(current.price)) {
@@ -1170,8 +1270,7 @@
         document.getElementById('pillSub').textContent = `${selectedSize} • ${selectedColor}`;
         document.getElementById('pillPrice').textContent = formatEGP(current.price);
 
-        const pagRow = document.getElementById('paginationRow');
-        pagRow.innerHTML = list
+        document.getElementById('paginationRow').innerHTML = list
           .map(
             (_, idx) =>
               `<button type="button" class="dash-btn ${idx === activeIndex ? 'active' : ''}" onclick="selectStageProduct(${idx})" aria-label="منتج ${idx + 1}"></button>`
@@ -1179,12 +1278,12 @@
           .join('');
       }
 
-      window.pickVariantSize = function (sz) {
+      window.pickVariantSize = (sz) => {
         selectedSize = sz;
         renderHeroStage();
       };
 
-      window.pickVariantColor = function (cl) {
+      window.pickVariantColor = (cl) => {
         selectedColor = cl;
         renderHeroStage();
       };
@@ -1194,21 +1293,6 @@
         activeIndex = ((idx % matanaDB.products.length) + matanaDB.products.length) % matanaDB.products.length;
         renderHeroStage();
       };
-
-      let startX = 0;
-      const heroEl = document.getElementById('hero');
-      heroEl.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button') || e.target.closest('.cart-pill') || e.target.closest('.copy-col') || e.target.closest('.tryon-mode-bar')) return;
-        startX = e.clientX;
-      });
-      heroEl.addEventListener('pointerup', (e) => {
-        if (!matanaDB.products.length || !startX) return;
-        const dx = e.clientX - startX;
-        startX = 0;
-        if (Math.abs(dx) > 45) {
-          selectStageProduct(activeIndex + (dx < 0 ? 1 : -1));
-        }
-      });
 
       function refreshBagBadge() {
         const totalQty = matanaDB.bag.reduce((sum, item) => sum + item.qty, 0);
@@ -1305,7 +1389,7 @@
         renderDrawerItems();
       };
 
-      window.togglePayDetails = function (show) {
+      window.togglePayDetails = (show) => {
         document.getElementById('payDetailsBox').style.display = show ? 'flex' : 'none';
       };
 
@@ -1318,8 +1402,7 @@
 
         const mode = document.querySelector('input[name="payMode"]:checked').value;
         const channel = document.getElementById('payChannel').value;
-        const govSelect = document.getElementById('buyerGovernorate');
-        const govName = govSelect.value;
+        const govName = document.getElementById('buyerGovernorate').value;
         const { total, shipping } = computeTotals();
 
         const order = {
@@ -1419,15 +1502,9 @@
         matanaDB.orders[idx].shippingStatus = newStatus;
         matanaDB.orders[idx].updatedAt = new Date().toLocaleString('ar-EG');
         saveMatanaState();
-        const currentTrack = document.getElementById('trackQueryInput').value.trim().toLowerCase();
-        if (currentTrack && matanaDB.orders[idx].id.toLowerCase() === currentTrack) {
-          renderShipmentCard(matanaDB.orders[idx]);
-        }
       };
 
-      window.closeAdminModal = function () {
-        document.getElementById('adminModal').classList.remove('open');
-      };
+      window.closeAdminModal = () => document.getElementById('adminModal').classList.remove('open');
 
       window.addCustomProduct = function (e) {
         e.preventDefault();
@@ -1445,6 +1522,7 @@
           .map((c) => c.trim())
           .filter(Boolean);
         const wasVal = document.getElementById('newProdWasPrice').value;
+        const stockVal = document.getElementById('newProdStock').value;
 
         matanaDB.products.unshift({
           id: Date.now(),
@@ -1454,6 +1532,10 @@
           colors: colorsRaw.length ? colorsRaw : ['أسود'],
           price: Number(document.getElementById('newProdPrice').value),
           wasPrice: wasVal ? Number(wasVal) : null,
+          stock: stockVal ? Number(stockVal) : 20,
+          viewMode: 'wear',
+          fitScale: 100,
+          fitTop: 47,
           img: pickedImageDataUrl
         });
 
@@ -1464,7 +1546,7 @@
         activeIndex = 0;
 
         saveMatanaState();
-        alert('تم إضافة المنتج وعرضه على الموديل في متجر متانة بنجاح!');
+        alert('تم إضافة المنتج بنجاح!');
       };
 
       window.deleteCustomProduct = function (id) {
@@ -1479,12 +1561,6 @@
         matanaDB.whatsapp = document.getElementById('whatsappPhoneInput').value.trim();
         saveMatanaState();
         alert('تم حفظ رقم واتساب المتجر بنجاح!');
-      };
-
-      window.saveCloudSettings = function () {
-        if (!ensureAdminAccess()) return;
-        localStorage.setItem('matana_cloud_cfg_v4', document.getElementById('cloudConfigArea').value);
-        alert('تم حفظ إعدادات الربط السحابي!');
       };
 
       window.exportMatanaDB = function () {
@@ -1531,7 +1607,7 @@
                 <img src="${p.img}" alt="" style="width:42px; height:42px; border-radius:8px; object-fit:contain; background:#18181b;" />
                 <div>
                   <strong>${p.name}</strong> — <span style="color:#d9f99d;">${formatEGP(p.price)}</span>
-                  <div style="color:#a1a1aa; font-size:11px;">${p.category} • مقاسات: ${(p.sizes || []).join(', ')} • ألوان: ${(p.colors || []).join(', ')}</div>
+                  <div style="color:#a1a1aa; font-size:11px;">مخزون: ${p.stock ?? 20} • مقاسات: ${(p.sizes || []).join(', ')} • ألوان: ${(p.colors || []).join(', ')}</div>
                 </div>
               </div>
               <button type="button" onclick="deleteCustomProduct(${p.id})" style="background:#450a0a; color:#fca5a5; border:none; padding:5px 10px; border-radius:6px; cursor:pointer;">حذف</button>
@@ -1560,9 +1636,6 @@
           : `<div style="color:#a1a1aa;">لا توجد طلبات واردة بعد.</div>`;
       }
 
-      const savedCloud = localStorage.getItem('matana_cloud_cfg_v4');
-      if (savedCloud) document.getElementById('cloudConfigArea').value = savedCloud;
-
       renderHeroStage();
       refreshBagBadge();
       renderDrawerItems();
@@ -1573,4 +1646,4 @@
     })();
   </script>
 </body>
-      </html>
+</html>
