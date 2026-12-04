@@ -1,1649 +1,1120 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>متانة | MATANA — للأزياء الشبابية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #DEE4E8;
-      --nav: #F5F7F8;
-      --ink: #18222D;
-      --muted: #56616A;
-      --white: #FFFFFF;
-      --nav-border: rgba(24, 34, 45, 0.06);
-      --dash-idle: rgba(24, 34, 45, 0.22);
-      --u: min(calc(100vw / 1440), calc(100vh / 900));
-    }
-
-    @media (max-width: 819px) {
-      :root {
-        --u: calc(100vw / 390);
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: 'Cairo', 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body.hero-locked {
-      overflow: hidden;
-    }
-
-    #hero {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      touch-action: pan-y;
-      background-color: var(--bg);
-      z-index: 1;
-    }
-
-    /* ==================== TOP NAV ==================== */
-    .hero-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 48px;
-      background-color: var(--nav);
-      border-bottom: 1px solid var(--nav-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      z-index: 25;
-    }
-
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-wordmark {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Archivo', 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      color: var(--ink);
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    .icon-btn {
-      position: relative;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-    }
-
-    .cart-badge {
-      position: absolute;
-      top: -6px;
-      right: -7px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 3px;
-      border-radius: 9999px;
-      background-color: var(--ink);
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 9.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--nav);
-      line-height: 1;
-    }
-
-    /* ==================== EMPTY STAGE ==================== */
-    #emptyStage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      z-index: 2;
-    }
-
-    .empty-card {
-      background: rgba(245, 247, 248, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(24, 34, 45, 0.12);
-      padding: 32px 28px;
-      border-radius: 16px;
-      max-width: 440px;
-      box-shadow: 0 12px 32px rgba(24, 34, 45, 0.06);
-    }
-
-    /* ==================== MAIN SHOWCASE LAYOUT ==================== */
-    .showcase-grid {
-      position: absolute;
-      top: 54px;
-      bottom: 68px;
-      left: 16px;
-      right: 16px;
-      display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 16px;
-      align-items: center;
-      z-index: 2;
-    }
-
-    .center-stage {
-      position: relative;
-      height: 100%;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.35);
-      border: 1px solid rgba(24, 34, 45, 0.08);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 12px;
-    }
-
-    .model-wear-box {
-      position: relative;
-      height: calc(100% - 46px);
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .model-person-img {
-      max-height: 100%;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      object-position: bottom center;
-      filter: drop-shadow(0 14px 24px rgba(24, 34, 45, 0.16));
-      user-select: none;
-    }
-
-    .hoodie-on-model {
-      position: absolute;
-      top: 47%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(1);
-      width: 48%;
-      max-height: 44%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      filter: drop-shadow(0 8px 16px rgba(24, 34, 45, 0.2));
-      pointer-events: none;
-      transition: transform 0.2s ease, top 0.2s ease;
-    }
-
-    .standalone-piece-img {
-      max-height: calc(100% - 54px);
-      max-width: 88%;
-      object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 12px 24px rgba(24, 34, 45, 0.14);
-    }
-
-    .stage-toolbar {
-      margin-top: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(245, 247, 248, 0.92);
-      padding: 5px 10px;
-      border-radius: 9px;
-      border: 1px solid rgba(24, 34, 45, 0.1);
-      font-size: 11px;
-      font-weight: 700;
-      z-index: 4;
-    }
-
-    .mode-btn {
-      border: 1px solid rgba(24, 34, 45, 0.2);
-      background: var(--white);
-      color: var(--ink);
-      font-family: 'Cairo', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--ink);
-      color: var(--white);
-      border-color: var(--ink);
-    }
-
-    .mini-slider {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .mini-slider input {
-      width: 60px;
-      accent-color: var(--ink);
-    }
-
-    /* ==================== INFO PANEL ==================== */
-    .info-panel {
-      background: rgba(245, 247, 248, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(24, 34, 45, 0.1);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 100%;
-      overflow-y: auto;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .hero-title {
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .hero-price {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .was-price {
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .stock-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #15803d;
-    }
-
-    .variant-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .variant-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      min-width: 44px;
-    }
-
-    .chip-btn {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(24, 34, 45, 0.22);
-      background: var(--white);
-      color: var(--ink);
-      font-family: 'Cairo', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chip-btn.active {
-      background: var(--ink);
-      color: var(--white);
-      border-color: var(--ink);
-    }
-
-    .action-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .shop-now-btn {
-      flex: 1;
-      height: 38px;
-      border: 1px solid var(--ink);
-      background-color: var(--ink);
-      color: var(--white);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .guide-btn {
-      height: 38px;
-      padding: 0 12px;
-      border: 1px solid rgba(24, 34, 45, 0.25);
-      background-color: var(--white);
-      color: var(--ink);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 11.5px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .pagination-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 4px;
-    }
-
-    .dash-btn {
-      height: 4px;
-      width: 8px;
-      border-radius: 2px;
-      border: none;
-      padding: 0;
-      background-color: var(--dash-idle);
-      cursor: pointer;
-      transition: width 0.25s ease, background-color 0.25s ease;
-    }
-
-    .dash-btn.active {
-      width: 24px;
-      background-color: var(--ink);
-    }
-
-    /* ==================== BOTTOM CART PILL ==================== */
-    .cart-pill {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 10px;
-      width: min(490px, calc(100vw - 24px));
-      height: 52px;
-      background-color: var(--white);
-      border-radius: 10px;
-      box-shadow: 0 6px 24px rgba(24, 34, 45, 0.08);
-      display: flex;
-      align-items: center;
-      padding: 0 10px 0 12px;
-      z-index: 15;
-    }
-
-    .pill-thumb-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 6px;
-      background-color: var(--nav);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .pill-thumb-box img {
-      width: 90%;
-      height: 90%;
-      object-fit: contain;
-    }
-
-    .pill-meta {
-      margin-right: 10px;
-      flex: 1;
-      min-width: 0;
-      line-height: 1.25;
-    }
-
-    .pill-name {
-      font-weight: 700;
-      font-size: 12.5px;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pill-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .pill-price {
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--ink);
-      margin-left: 10px;
-      white-space: nowrap;
-    }
-
-    .pill-add-btn {
-      height: 36px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 6px;
-      background-color: var(--ink);
-      color: var(--white);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* ==================== MOBILE RESPONSIVE ==================== */
-    @media (max-width: 819px) {
-      .showcase-grid {
-        top: 52px;
-        bottom: 68px;
-        left: 10px;
-        right: 10px;
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr auto;
-        gap: 8px;
-      }
-
-      .info-panel {
-        padding: 10px 12px;
-        gap: 6px;
-        max-height: 215px;
-      }
-
-      .hero-title {
-        font-size: 18px;
-      }
-
-      .hero-price {
-        font-size: 16px;
-      }
-
-      .mini-slider input {
-        width: 46px;
-      }
-    }
-
-    /* ==================== DRAWERS, MODALS, AUTH & ADMIN ==================== */
-    .overlay-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 34, 45, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 50;
-      display: none;
-    }
-
-    .overlay-backdrop.open {
-      display: block;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      width: 100%;
-      max-width: 465px;
-      background: var(--nav);
-      color: var(--ink);
-      z-index: 60;
-      transform: translateX(100%);
-      transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: -8px 0 32px rgba(24, 34, 45, 0.14);
-    }
-
-    .side-drawer.open {
-      transform: translateX(0);
-    }
-
-    .auth-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(9, 9, 11, 0.84);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .auth-modal.open {
-      display: flex;
-    }
-
-    .auth-box {
-      width: 100%;
-      max-width: 410px;
-      background: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 18px;
-      padding: 24px;
-      color: #f4f4f5;
-    }
-
-    .admin-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: #09090b;
-      color: #f4f4f5;
-      display: none;
-      overflow-y: auto;
-    }
-
-    .admin-modal.open {
-      display: block;
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(24, 34, 45, 0.18);
-      background: var(--white);
-      color: var(--ink);
-      font-family: 'Cairo', 'Inter', sans-serif;
-      font-size: 12.5px;
-    }
-
-    .dark-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #27272a;
-      background: #18181b;
-      color: #f4f4f5;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      font-size: 12.5px;
-    }
-
-    .file-drop-label {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 14px;
-      border: 2px dashed #3f3f46;
-      border-radius: 12px;
-      background: #121215;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .file-drop-label:hover {
-      border-color: #d9f99d;
-    }
-
-    .policy-box {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      line-height: 1.65;
-    }
-
-    .stage-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(24, 34, 45, 0.08);
-      color: var(--ink);
-    }
-
-    table.size-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin-top: 8px;
-    }
-
-    table.size-table th, table.size-table td {
-      border: 1px solid #3f3f46;
-      padding: 7px 8px;
-      text-align: center;
-    }
-
-    table.size-table th {
-      background: #27272a;
-      color: #d9f99d;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MATANA | متانة — Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Archivo:wdth,wght@62..125,100..900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --u:min(calc(100vw / 1440), 1.333px);
+  --paper:#dadada; --ink:#111; --txt:#f4f4f4; --grey:#6f6f6f;
+  --hair:rgba(255,255,255,.14); --hair2:rgba(255,255,255,.28);
+  --ui:'Inter Tight','Cairo',system-ui,sans-serif;
+  --disp:'Archivo','Cairo',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--txt);font-family:var(--ui);font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;color:inherit}
+img{display:block}
+.ar{font-family:'Cairo',var(--ui);letter-spacing:0!important}
+.u{text-transform:uppercase}
+
+/* ---------- shared ---------- */
+.p{position:absolute;left:calc(var(--u)*var(--x,0));top:calc(var(--u)*var(--y,0))}
+.p.r{left:auto;right:calc(var(--u)*var(--x,0))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);height:calc(var(--u)*46);padding:0 calc(var(--u)*24);border:0;border-radius:999px;background:#111;color:#fff;font:600 calc(var(--u)*14)/1 var(--ui);cursor:pointer;transition:transform .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.dot{display:inline-block;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:currentColor;margin-inline-end:calc(var(--u)*8);vertical-align:middle}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:calc(var(--u)*938);background:var(--paper);color:var(--ink);overflow:hidden}
+.art{position:absolute;top:0;left:50%;width:calc(var(--u)*1440);height:100%;transform:translateX(-50%)}
+.toprow{position:absolute;left:0;top:0;width:100%;height:0;z-index:5}
+.nav{position:relative;display:flex;height:calc(var(--u)*48);padding:calc(var(--u)*4);background:#fff;border-radius:999px}
+.nav a{position:relative;z-index:1;display:block;padding:0 calc(var(--u)*20);line-height:calc(var(--u)*40);font-size:calc(var(--u)*13);font-weight:600;color:#111;text-decoration:none;border-radius:999px;transition:color .25s}
+.nav a.under{color:#fff}
+.nav .sl{position:absolute;top:calc(var(--u)*4);height:calc(var(--u)*40);background:#111;border-radius:999px;transition:left .35s cubic-bezier(.4,.1,.2,1),width .35s cubic-bezier(.4,.1,.2,1);left:calc(var(--u)*4);width:calc(var(--u)*70)}
+.datebox{display:flex;flex-direction:column;gap:calc(var(--u)*3);font-size:calc(var(--u)*13);line-height:1.15;font-weight:500}
+.datebox span:first-child{font-weight:700}
+.cta{width:calc(var(--u)*144);padding:0}
+.cta .badge{display:none}
+.titlewrap{z-index:2}
+.title{font-family:var(--disp);font-variation-settings:'wdth' 104;font-weight:640;font-size:calc(var(--u)*90);line-height:.86;letter-spacing:-.06em;color:#111}
+.ln{display:block;overflow:hidden;padding:calc(var(--u)*3) 0}
+.ln>span{display:block}
+.yr{position:absolute;left:calc(var(--u)*282);top:calc(var(--u)*26);font:600 calc(var(--u)*18)/1 var(--disp);letter-spacing:0}
+.about .lab{font-size:calc(var(--u)*12);font-weight:600;letter-spacing:.04em;margin-bottom:calc(var(--u)*22)}
+.about p{font-size:calc(var(--u)*14);line-height:1.5;margin-bottom:calc(var(--u)*48)}
+
+.pill{display:inline-flex;align-items:center;gap:calc(var(--u)*10);height:calc(var(--u)*38);padding:0 calc(var(--u)*16) 0 calc(var(--u)*7);border-radius:999px;background:rgba(255,255,255,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.55);font-size:calc(var(--u)*13);font-weight:600}
+.pill i{display:grid;place-items:center;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;background:#111;color:#fff}
+.pill svg{width:calc(var(--u)*12);height:calc(var(--u)*12)}
+.avail{text-align:right;font-size:calc(var(--u)*22);line-height:1.18;font-weight:500;letter-spacing:-.02em}
+.o1{font-size:calc(var(--u)*13);font-weight:600}
+.o2{font-size:calc(var(--u)*24);font-weight:600;letter-spacing:-.02em;margin:calc(var(--u)*2) 0;max-width:calc(var(--u)*283);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o3{font-size:calc(var(--u)*13);color:#555;margin-bottom:calc(var(--u)*14)}
+.ocard{position:relative;display:block;width:calc(var(--u)*283);height:calc(var(--u)*196);border:0;border-radius:calc(var(--u)*12);overflow:hidden;background:#1b1b1b;cursor:pointer;padding:0}
+.ocard img{width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:62% 45%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ocard.prod{background:#c9c9c9}
+.ocard.prod img{object-fit:contain;transform:scale(.92);transform-origin:50% 50%}
+.ocard:hover img{transform:scale(1.72)}
+.ocard.prod:hover img{transform:scale(1.02)}
+.oarrow{position:absolute;right:calc(var(--u)*12);bottom:calc(var(--u)*24);display:grid;place-items:center;width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:calc(var(--u)*16);transition:transform .35s}
+.ocard:hover .oarrow{transform:rotate(45deg)}
+.oprog{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*10);height:2px;background:rgba(255,255,255,.35)}
+.oprog i{display:block;height:100%;background:#fff;transform-origin:left}
+
+.stats{display:flex;gap:calc(var(--u)*6);width:calc(var(--u)*341);height:calc(var(--u)*208);padding:calc(var(--u)*6);background:#cdcdcd;border-radius:calc(var(--u)*12)}
+.sc{position:relative;flex:1;border-radius:calc(var(--u)*8);overflow:hidden;color:#fff}
+.sc.dark{background:#161616;padding:calc(var(--u)*10);display:flex;flex-direction:column}
+.sc .n{font-size:calc(var(--u)*30);font-weight:600;letter-spacing:-.03em;line-height:1}
+.sc .t{font-size:calc(var(--u)*9.5);color:#aaa;margin-top:calc(var(--u)*3)}
+.marks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--u)*5) calc(var(--u)*3);margin:auto 0 calc(var(--u)*8)}
+.marks span{display:flex;align-items:center;gap:calc(var(--u)*3);font-size:calc(var(--u)*7.5);color:#ddd;white-space:nowrap}
+.g{display:inline-block;width:calc(var(--u)*7);height:calc(var(--u)*7);background:#fff;flex:none}
+.g1{border-radius:50%}.g2{clip-path:polygon(50% 0,100% 100%,0 100%)}.g3{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.g4{background:none;border:1.5px solid #fff;border-radius:50%}.g5{clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}.g6{border-radius:calc(var(--u)*2)}
+.wbar{height:calc(var(--u)*24);border:0;border-radius:calc(var(--u)*6);background:#fff;color:#111;font:700 calc(var(--u)*9.5)/1 var(--ui);cursor:pointer}
+.sc.ph{background:#222 center/cover no-repeat}
+.sc.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.7))}
+.sc.ph>*{position:relative}
+.feed{display:flex;justify-content:space-between;margin:calc(var(--u)*8) calc(var(--u)*8) 0;padding-bottom:calc(var(--u)*5);border-bottom:1px solid rgba(255,255,255,.45);font-size:calc(var(--u)*8.5)}
+.n2{position:absolute!important;right:calc(var(--u)*9);bottom:calc(var(--u)*9);text-align:right;font-size:calc(var(--u)*28);font-weight:600;letter-spacing:-.03em;line-height:1}
+.n2 small{display:block;margin-top:calc(var(--u)*4);font-size:calc(var(--u)*8.5);font-weight:500;letter-spacing:0;max-width:calc(var(--u)*100);margin-left:auto;line-height:1.25;color:#e6e6e6}
+
+.pwrap{position:absolute;left:calc(var(--u)*338);top:0;width:calc(var(--u)*764);height:100%;z-index:1}
+.photo{position:absolute;left:0;top:calc(var(--u)*-86);width:100%;height:calc(var(--u)*1024);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);will-change:transform}
+.photo img{width:100%;height:100%;object-fit:cover}
+.plate{position:absolute;left:calc(var(--u)*194);top:calc(var(--u)*444);width:calc(var(--u)*364);height:calc(var(--u)*73);display:flex;align-items:center;gap:calc(var(--u)*14);padding:0 calc(var(--u)*24);border-radius:calc(var(--u)*14);background:rgba(15,15,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#fff}
+.plate svg.mk{width:calc(var(--u)*34);height:calc(var(--u)*30);flex:none}
+.plate b{font:700 calc(var(--u)*25)/1 var(--disp);font-variation-settings:'wdth' 125;letter-spacing:.06em}
+.plate .mn{margin-left:auto;display:flex;flex-direction:column;gap:calc(var(--u)*6)}
+.plate .mn i{display:block;width:calc(var(--u)*26);height:2px;background:#fff}
+.plate .mn i+i{width:calc(var(--u)*17);margin-left:auto}
+.logos{position:absolute;left:0;right:0;top:calc(var(--u)*864);display:flex;justify-content:center;gap:calc(var(--u)*44);color:#fff;font:700 calc(var(--u)*15)/1 var(--disp);font-variation-settings:'wdth' 118;letter-spacing:.08em;text-shadow:0 1px 12px rgba(0,0,0,.5);white-space:nowrap}
+
+/* ---------- bar ---------- */
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(var(--u)*111);padding:0 calc(var(--u)*57);border-bottom:1px solid var(--hair);font:600 calc(var(--u)*14)/1 var(--disp);font-variation-settings:'wdth' 125;letter-spacing:.04em;text-transform:uppercase}
+.bar i{font-style:normal;color:var(--grey)}
+.bar .rt{text-align:right}
+.bar a{display:flex;align-items:center;gap:calc(var(--u)*14);color:#fff;text-decoration:none}
+.bar a b{display:grid;place-items:center;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:50%;background:#fff;color:#000}
+.bar a b svg{width:calc(var(--u)*14);height:calc(var(--u)*14)}
+
+/* ---------- statement ---------- */
+.stmt{padding:calc(var(--u)*170) calc(var(--u)*24) calc(var(--u)*230);text-align:center}
+.stmt-t{width:min(calc(var(--u)*830),100%);margin:0 auto;font-size:calc(var(--u)*52);line-height:1.4;font-weight:700;direction:rtl}
+.stmt-t span{color:var(--grey)}
+.stmt-s{margin:calc(var(--u)*150) auto 0;font-size:calc(var(--u)*23);line-height:1.6;font-weight:600;direction:rtl;max-width:calc(var(--u)*520)}
+.stmt-s em{font-style:normal;color:var(--grey)}
+
+/* ---------- trust ---------- */
+.trust{padding:0 0 calc(var(--u)*150)}
+.tp{position:relative;width:calc(var(--u)*1302);height:calc(var(--u)*429);margin:0 auto;border:1px solid var(--hair2);border-radius:calc(var(--u)*14);overflow:hidden}
+.th{position:absolute;left:calc(var(--u)*48);top:calc(var(--u)*44);font-size:calc(var(--u)*55);line-height:1.06;font-weight:500;letter-spacing:-.035em}
+.tpara{position:absolute;left:calc(var(--u)*48);bottom:calc(var(--u)*44);width:calc(var(--u)*340);font-size:calc(var(--u)*14.5);line-height:1.6;color:#bdbdbd;direction:rtl;text-align:right}
+.tile{position:absolute;z-index:2;display:grid;place-items:center;width:calc(var(--u)*88);height:calc(var(--u)*88);border-radius:calc(var(--u)*12);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tile svg{width:calc(var(--u)*34);height:calc(var(--u)*34)}
+.tile1{left:calc(var(--u)*262);top:calc(var(--u)*30)}
+.tile2{left:calc(var(--u)*236);top:calc(var(--u)*196)}
+.cards{position:absolute;left:calc(var(--u)*483);top:calc(var(--u)*51);display:flex;gap:calc(var(--u)*14)}
+.tc{position:relative;height:calc(var(--u)*326);border-radius:calc(var(--u)*8);overflow:hidden;flex:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tc:hover,.tc.lift{transform:translateY(calc(var(--u)*-6))}
+.tc-av{width:calc(var(--u)*293);background:#d6d6d6;color:#111;padding:calc(var(--u)*22)}
+.avg{display:grid;grid-template-columns:repeat(4,calc(var(--u)*48));gap:calc(var(--u)*14);justify-content:space-between}
+.avg img{width:calc(var(--u)*48);height:calc(var(--u)*48);border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.tc-av .big{position:absolute;left:calc(var(--u)*22);bottom:calc(var(--u)*50);font-size:calc(var(--u)*43);font-weight:600;letter-spacing:-.04em;line-height:1}
+.tc-av .sm{position:absolute;left:calc(var(--u)*22);bottom:calc(var(--u)*22);font-size:calc(var(--u)*13);color:#444}
+.tc-aw{width:calc(var(--u)*298);background:#262626;padding:calc(var(--u)*22)}
+.tc-aw .big{font-size:calc(var(--u)*43);font-weight:600;letter-spacing:-.04em;line-height:1}
+.tc-aw .sm{font-size:calc(var(--u)*13);color:#bbb;margin-top:calc(var(--u)*4)}
+.tc-aw svg.lau{display:block;width:calc(var(--u)*128);height:calc(var(--u)*128);margin:calc(var(--u)*14) auto 0}
+.tc-aw .note{position:absolute;left:calc(var(--u)*22);right:calc(var(--u)*22);bottom:calc(var(--u)*20);font-size:calc(var(--u)*11.5);line-height:1.5;color:#aaa;direction:rtl;text-align:right}
+.tc-po{width:calc(var(--u)*260);background:#7d8a97 center/cover no-repeat}
+
+/* ---------- shop ---------- */
+.shop{padding:0 calc(var(--u)*57) calc(var(--u)*120)}
+.shop-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:calc(var(--u)*34);padding-top:calc(var(--u)*20);border-top:1px solid var(--hair)}
+.shop-h h2{font:640 calc(var(--u)*64)/.9 var(--disp);font-variation-settings:'wdth' 104;letter-spacing:-.05em;margin-top:calc(var(--u)*30)}
+.shop-h p{font-size:calc(var(--u)*14);color:#aaa;margin-top:calc(var(--u)*30)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*270),1fr));gap:calc(var(--u)*16)}
+.card{cursor:pointer;transition:transform .4s cubic-bezier(.2,.7,.2,1);text-align:inherit;background:none;border:0;display:block;width:100%}
+.card:hover{transform:translateY(calc(var(--u)*-6))}
+.card .im{position:relative;aspect-ratio:4/5;background:#d6d6d6;border-radius:calc(var(--u)*10);overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:contain;padding:calc(var(--u)*18)}
+.card .tag{position:absolute;top:calc(var(--u)*10);left:calc(var(--u)*10);padding:calc(var(--u)*4) calc(var(--u)*9);border-radius:999px;background:#111;color:#fff;font-size:calc(var(--u)*11);font-weight:600}
+.card .nm{margin-top:calc(var(--u)*12);font-size:calc(var(--u)*16);font-weight:600}
+.card .pr{margin-top:calc(var(--u)*3);font-size:calc(var(--u)*14);color:#bbb}
+.card .pr s{color:#777;margin-inline-start:6px}
+.empty{grid-column:1/-1;padding:calc(var(--u)*60) 20px;text-align:center;border:1px dashed var(--hair2);border-radius:calc(var(--u)*12);color:#aaa;font-size:calc(var(--u)*15);line-height:1.8}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:calc(var(--u)*28) calc(var(--u)*57);border-top:1px solid var(--hair);font-size:calc(var(--u)*13);color:#999}
+footer button{background:none;border:0;color:#999;cursor:pointer;font-size:inherit}
+footer button:hover{color:#fff}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#111;display:none;place-items:center;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.fab.show{display:grid}
+.fab svg{width:22px;height:22px}
+.fab b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#111;color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid #fff}
+
+/* ---------- overlays ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal.open{display:flex}
+.box{width:100%;max-width:430px;background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:22px;color:#f4f4f4;font-family:'Cairo',var(--ui);max-height:calc(100vh - 32px);overflow-y:auto;direction:rtl}
+.box h3{font-size:18px;font-weight:900;color:#fff}
+.xbtn{background:none;border:1px solid #3a3a3a;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+.wbtn{width:100%;margin-top:14px;background:#fff;color:#000;border:0;padding:11px;border-radius:10px;font:900 13px 'Cairo';cursor:pointer}
+.dark-input,.fi{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2e2e2e;background:#0e0e0e;color:#f4f4f4;font:500 13px 'Cairo',var(--ui)}
+.fi{border:1px solid rgba(17,17,17,.2);background:#fff;color:#111;border-radius:8px;padding:9px 12px;font-size:12.5px}
+table.sz{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+table.sz th,table.sz td{border:1px solid #333;padding:8px;text-align:center}
+table.sz th{background:#222}
+.rules{display:flex;flex-direction:column;gap:10px;margin-top:12px;font-size:13px;line-height:1.8;color:#ddd}
+
+.vbox{max-width:980px;padding:16px;direction:ltr}
+.vgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.vstage{position:relative;background:#d6d6d6;border-radius:14px;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px;overflow:hidden}
+.wear{position:relative;flex:1;width:100%;max-width:440px;display:flex;align-items:flex-end;justify-content:center;min-height:440px}
+.wear .model{max-height:460px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.2))}
+.wear .onmodel{position:absolute;left:50%;top:47%;width:48%;max-height:44%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;transform:translate(-50%,-50%)}
+.piece{flex:1;max-width:90%;max-height:440px;object-fit:contain;margin:auto}
+.vtool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px;padding:6px 10px;background:rgba(255,255,255,.85);border-radius:10px;color:#111;font:700 11.5px 'Cairo'}
+.vtool button{padding:3px 10px;border:1px solid rgba(0,0,0,.25);background:#fff;color:#111;border-radius:6px;cursor:pointer;font:700 11.5px 'Cairo'}
+.vtool button.on{background:#111;color:#fff}
+.vtool input{width:64px;accent-color:#111}
+.vinfo{display:flex;flex-direction:column;gap:12px;direction:rtl;font-family:'Cairo',var(--ui)}
+.vinfo .cat{font-size:12px;color:#999;font-weight:700}
+.vinfo h3{font-size:28px;line-height:1.2}
+.vinfo .pr{font-size:22px;font-weight:800}
+.vinfo .pr s{font-size:14px;color:#888;font-weight:500;margin-inline-start:8px}
+.stock{font-size:12px;font-weight:700}
+.vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vrow label{font-size:12px;color:#aaa;font-weight:700;min-width:48px}
+.chip{padding:5px 12px;border-radius:8px;border:1px solid #3a3a3a;background:#0e0e0e;color:#eee;cursor:pointer;font:700 12px 'Cairo'}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.vact{display:flex;gap:8px;margin-top:4px}
+.vact .main{flex:1;height:44px;border:0;border-radius:10px;background:#fff;color:#000;font:900 14px 'Cairo';cursor:pointer}
+.vact .main:disabled{opacity:.4;cursor:not-allowed}
+.vact .sec{padding:0 14px;border:1px solid #3a3a3a;border-radius:10px;background:none;color:#fff;font:700 12px 'Cairo';cursor:pointer}
+
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);display:none}
+.backdrop.open{display:block}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:100%;max-width:470px;z-index:70;background:#f5f7f8;color:#111;transform:translateX(100%);transition:transform .3s cubic-bezier(.22,.61,.36,1);overflow-y:auto;padding:20px;direction:rtl;font-family:'Cairo',var(--ui)}
+.drawer.open{transform:none}
+.dcard{background:#fff;border:1px solid rgba(17,17,17,.12);border-radius:10px;padding:12px}
+.dline{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:9px 12px;border-radius:8px;border:1px solid rgba(17,17,17,.1);gap:8px}
+.qb{width:24px;height:24px;border:1px solid #111;background:none;border-radius:4px;cursor:pointer}
+.policy-box{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;padding:10px 12px;border-radius:8px;font-size:11.5px;line-height:1.7}
+.stage{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(17,17,17,.08)}
+.dbtn{background:#111;color:#fff;border:0;padding:12px;border-radius:8px;font:700 13px 'Cairo';cursor:pointer}
+
+.admin{position:fixed;inset:0;z-index:75;background:#0b0b0b;color:#f4f4f4;display:none;overflow-y:auto;direction:rtl;font-family:'Cairo',var(--ui)}
+.admin.open{display:block}
+.acard{background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:18px}
+.aitem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#0b0b0b;padding:10px;border-radius:10px;border:1px solid #2a2a2a}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border:2px dashed #3a3a3a;border-radius:12px;background:#101010;cursor:pointer;text-align:center}
+.drop:hover{border-color:#fff}
+.abtn{background:#222;color:#f4f4f4;border:1px solid #3a3a3a;padding:8px 14px;border-radius:10px;font:700 12px 'Cairo';cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:200;background:#fff;color:#111;padding:10px 18px;border-radius:999px;font:700 13px 'Cairo';opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  :root{--u:calc(100vw / 390)}
+  .hero{height:auto;padding-bottom:calc(var(--u)*28)}
+  .art{position:relative;left:auto;transform:none;width:100%;height:auto;display:flex;flex-direction:column;gap:calc(var(--u)*20);padding:calc(var(--u)*16) calc(var(--u)*16) 0}
+  .p,.p.r{position:static}
+  .toprow{position:static;height:auto;order:1;display:flex;justify-content:space-between;align-items:center}
+  .datebox{display:none}
+  .cta{width:calc(var(--u)*40);height:calc(var(--u)*40);padding:0;position:relative}
+  .cta .lbl{display:none}
+  .cta .badge{display:grid;place-items:center;position:absolute;top:calc(var(--u)*-6);right:calc(var(--u)*-6);min-width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:999px;background:#fff;color:#111;border:1px solid #111;font-size:calc(var(--u)*10);font-weight:700}
+  .nav{height:calc(var(--u)*40)}
+  .nav a{padding:0 calc(var(--u)*12);line-height:calc(var(--u)*32);font-size:calc(var(--u)*12)}
+  .nav .sl{height:calc(var(--u)*32)}
+  .titlewrap.p{position:relative;order:2}
+  .title{font-size:calc(var(--u)*76)}
+  .yr{left:calc(var(--u)*230);top:calc(var(--u)*14)}
+  .about{order:3}
+  .pwrap{position:relative;left:auto;order:4;width:calc(100% + var(--u)*32);height:calc(var(--u)*470);margin:0 calc(var(--u)*-16)}
+  .photo{top:0;height:100%}
+  .plate{left:50%;margin-left:calc(var(--u)*-160);top:calc(var(--u)*200);width:calc(var(--u)*320);height:calc(var(--u)*64)}
+  .logos{top:auto;bottom:calc(var(--u)*18);gap:calc(var(--u)*14);font-size:calc(var(--u)*9)}
+  .pillw{order:5}
+  .avail{display:none}
+  .stats{order:6;width:100%}
+  .outnow{order:7}
+  .ocard{width:100%}
+  .o2{max-width:100%}
+  .bar{padding:0 calc(var(--u)*16);font-size:calc(var(--u)*10);grid-template-columns:1fr auto 1fr;height:calc(var(--u)*72)}
+  .bar a{gap:calc(var(--u)*8)}
+  .bar a b{width:calc(var(--u)*26);height:calc(var(--u)*26)}
+  .stmt{padding:calc(var(--u)*90) calc(var(--u)*20) calc(var(--u)*110)}
+  .stmt-t{font-size:calc(var(--u)*28)}
+  .stmt-s{font-size:calc(var(--u)*17);margin-top:calc(var(--u)*60)}
+  .trust{padding-bottom:calc(var(--u)*80)}
+  .tp{width:calc(100% - var(--u)*32);height:auto;padding:calc(var(--u)*22);display:flex;flex-direction:column;gap:calc(var(--u)*20)}
+  .th,.tpara,.tile,.cards{position:relative;left:auto;top:auto;bottom:auto}
+  .th{font-size:calc(var(--u)*40)}
+  .tile1{position:absolute;right:calc(var(--u)*18);top:calc(var(--u)*18);width:calc(var(--u)*64);height:calc(var(--u)*64);left:auto}
+  .tile2{display:none}
+  .tpara{width:100%;font-size:calc(var(--u)*13.5)}
+  .cards{flex-direction:column;gap:calc(var(--u)*12)}
+  .tc{width:100%!important}
+  .tc-av .big{bottom:calc(var(--u)*48)}
+  .tc-po{height:calc(var(--u)*326)}
+  .shop{padding:0 calc(var(--u)*16) calc(var(--u)*70)}
+  .shop-h{flex-direction:column;align-items:flex-start}
+  .shop-h h2{font-size:calc(var(--u)*46)}
+  .grid{grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}
+  footer{padding:calc(var(--u)*24) calc(var(--u)*16);font-size:calc(var(--u)*12)}
+  .vgrid{grid-template-columns:1fr}
+  .vstage{min-height:420px}
+  .wear{min-height:340px}.wear .model{max-height:360px}
+}
+</style>
 </head>
-<body class="hero-locked">
+<body>
 
-  <section id="hero" aria-label="متانة للأزياء الشبابية">
-    <header class="hero-nav">
-      <div class="nav-group">
-        <button type="button" class="nav-btn" onclick="openAdminGate()">
-          <span>لوحة الإدارة 🔒</span>
-        </button>
-        <button type="button" class="nav-btn" onclick="openPolicyModal()">
-          <span>الاستبدال والشحن</span>
-        </button>
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="art">
+    <div class="toprow">
+      <div class="p navwrap" style="--x:57;--y:61">
+        <nav class="nav" id="nav" aria-label="Main">
+          <span class="sl"></span>
+          <a href="#top" data-act="nav" data-to="top" class="on">Home</a>
+          <a href="#shop" data-act="nav" data-to="shop">Shop</a>
+          <a href="#" data-act="open-policy">Policy</a>
+          <a href="#" data-act="open-track">Track</a>
+        </nav>
       </div>
+      <div class="p datebox rise" style="--x:1038;--y:70"><span id="dWeek"></span><span id="dFull"></span></div>
+      <button type="button" class="p btn cta" data-act="open-cart" style="--x:1237;--y:63" aria-label="Cart">
+        <span class="lbl">Cart (<b class="cartN">0</b>) </span><span>↗</span><b class="badge cartN">0</b>
+      </button>
+    </div>
 
-      <div class="nav-wordmark">MATANA • متانة</div>
+    <div class="p titlewrap" style="--x:57;--y:246">
+      <h1 class="title"><span class="ln"><span>PURE</span></span><span class="ln"><span>STYLE</span></span></h1>
+      <span class="yr rise">(’26)</span>
+    </div>
 
-      <div class="nav-group">
-        <button type="button" class="icon-btn" aria-label="السلة وتتبع الشحن" onclick="openCartDrawer()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 8 h14 l-1 12.5 H6 z" />
-            <path d="M8.5 10 V6.8 a3.5 3.5 0 0 1 7 0 V10" />
-          </svg>
-          <span class="cart-badge" id="navBagBadge">0</span>
-        </button>
+    <div class="p about rise" style="--x:57;--y:458">
+      <div class="lab u"><i class="dot"></i>(ABOUT)</div>
+      <p>Premium streetwear that<br>every youth deserves to wear.</p>
+      <button type="button" class="btn" data-act="nav" data-to="shop">Shop Now ↗</button>
+    </div>
+
+    <div class="p pillw rise" style="--x:1216;--y:258">
+      <span class="pill"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.3l2.6 2.6L10 3.4"/></svg></i>True Quality</span>
+    </div>
+
+    <div class="p r avail rise" style="--x:57;--y:442">We’re available<br><span class="dot" style="margin:0 6px 0 0"></span>for you</div>
+
+    <div class="p outnow rise" style="--x:1100;--y:560">
+      <div class="o1">Out Now</div>
+      <div class="o2" id="outName">Matana Drop</div>
+      <div class="o3" id="outSub">[2026]</div>
+      <button type="button" class="ocard" id="outCard" data-act="out-open" aria-label="Open latest product">
+        <img id="outImg" alt="" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/9340eb08-877d-4d08-91fb-b70754541d98.webp">
+        <span class="oarrow">↗</span>
+        <span class="oprog"><i id="oprog"></i></span>
+      </button>
+    </div>
+
+    <div class="p stats rise" style="--x:57;--y:693">
+      <div class="sc dark">
+        <div class="n"><span class="cnt" data-to="400">0</span>+</div>
+        <div class="t">Happy Customers</div>
+        <div class="marks">
+          <span><i class="g g1"></i>Cotton</span><span><i class="g g2"></i>Fleece</span><span><i class="g g3"></i>Denim</span>
+          <span><i class="g g4"></i>Oversize</span><span><i class="g g5"></i>Unisex</span><span><i class="g g6"></i>Limited</span>
+        </div>
+        <button type="button" class="wbar" data-act="nav" data-to="shop">Shop the drop ↗</button>
       </div>
-    </header>
-
-    <!-- Empty Stage -->
-    <div id="emptyStage">
-      <div class="empty-card">
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">متجر متانة — MATANA</div>
-        <h1 style="font-size:23px; font-weight:900; margin-bottom:8px;">متجر متانة جاهز لإضافة منتجاتك</h1>
-        <p style="font-size:12.5px; color:var(--muted); line-height:1.65; margin-bottom:16px;">
-          أزياء شبابية بخامات تعيش، تجربة تركيب الهودي على الموديل، شحن حسب المحافظة، ومعاينة وقت وجود المندوب بدفع مصاريف الشحن فقط إذا لم يناسبك المنتج، مع إمكانية الاستبدال وليس الاسترجاع بعد انصراف المندوب.
-        </p>
-        <button type="button" onclick="openAdminGate()" style="background:var(--ink); color:var(--white); border:none; padding:11px 22px; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:700; font-size:13.5px; cursor:pointer;">
-          دخول لوحة الإدارة 🔒
-        </button>
+      <div class="sc ph" style="background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/a9d3641f-d629-46e5-8d2d-5f75386b803d.webp')">
+        <div class="feed"><span>Studio Feed</span><span>05/06</span></div>
+        <div class="n2"><span class="cnt" data-to="230">0</span>+<small>Orders delivered across Egypt</small></div>
       </div>
     </div>
 
-    <!-- Active Stage -->
-    <div id="activeStage" style="display:none;">
-      <div class="showcase-grid">
-        <div class="center-stage">
-          <div id="modelWearBox" class="model-wear-box">
-            <img
-              class="model-person-img"
-              src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png&w=1280&q=85"
-              alt="موديل متانة"
-            />
-            <img id="hoodieOnModelImg" class="hoodie-on-model" alt="هودي مركب على الموديل" />
-          </div>
-
-          <img id="standalonePieceImg" class="standalone-piece-img" style="display:none;" alt="صورة القطعة" />
-
-          <div class="stage-toolbar">
-            <button type="button" class="mode-btn active" id="btnWearMode" onclick="setViewMode('wear')">مركّب على الموديل</button>
-            <button type="button" class="mode-btn" id="btnPieceMode" onclick="setViewMode('piece')">صورة القطعة</button>
-            <label class="mini-slider">
-              <span>حجم:</span>
-              <input type="range" id="fitScaleRange" min="60" max="160" value="100" oninput="liveAdjustFit()" />
-            </label>
-            <label class="mini-slider">
-              <span>ارتفاع:</span>
-              <input type="range" id="fitTopRange" min="25" max="62" value="47" oninput="liveAdjustFit()" />
-            </label>
-            <button type="button" class="mode-btn" onclick="saveCurrentFitToProduct()">حفظ</button>
-          </div>
-        </div>
-
-        <div class="info-panel">
-          <div class="eyebrow" id="stageCategory">كولكشن متانة</div>
-          <div class="hero-title" id="titleSpan"></div>
-          <div class="price-row">
-            <span class="hero-price" id="priceSpan">0 ج.م</span>
-            <span class="was-price" id="wasPriceSpan" style="display:none;"></span>
-          </div>
-          <div class="stock-tag" id="stockSpan"></div>
-
-          <div class="variant-group" id="sizeChips"></div>
-          <div class="variant-group" id="colorChips"></div>
-
-          <div class="action-row">
-            <button type="button" class="shop-now-btn" onclick="addActiveProductToBag()">+ أضف للسلة ←</button>
-            <button type="button" class="guide-btn" onclick="openSizeGuideModal()">المقاسات</button>
-          </div>
-
-          <div class="pagination-row" id="paginationRow"></div>
-        </div>
+    <div class="pwrap">
+      <div class="photo" id="photo"><img id="photoImg" alt="Matana model" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/7dc8b8f3-4ccb-4599-8ce4-7f7c7881bad9.webp"></div>
+      <div class="plate rise">
+        <svg class="mk" viewBox="0 0 34 30" fill="#fff"><path d="M0 30L17 0l8 14-9 16z"/><path d="M34 30L20 6l-3 5 10 19z" opacity=".55"/></svg>
+        <b>MATANA</b>
+        <span class="mn"><i></i><i></i></span>
       </div>
-
-      <div class="cart-pill" id="cartPill">
-        <div class="pill-thumb-box">
-          <img id="pillThumbImg" alt="" />
-        </div>
-        <div class="pill-meta">
-          <div class="pill-name" id="pillName"></div>
-          <div class="pill-sub" id="pillSub"></div>
-        </div>
-        <div class="pill-price" id="pillPrice">0 ج.م</div>
-        <button type="button" class="pill-add-btn" onclick="openCartDrawer()">السلة والشحن</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SIZE GUIDE MODAL ==================== -->
-  <div class="auth-modal" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="دليل المقاسات">
-    <div class="auth-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="font-size:17px; font-weight:900; color:#d9f99d;">دليل المقاسات — متانة (سم)</h3>
-        <button type="button" onclick="closeSizeGuideModal()" style="background:none; border:1px solid #3f3f46; color:#f4f4f5; padding:4px 10px; border-radius:8px; cursor:pointer; font-size:12px;">✕</button>
-      </div>
-      <table class="size-table">
-        <thead>
-          <tr><th>المقاس</th><th>العرض</th><th>الطول</th><th>الوزن</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>S</td><td>52 سم</td><td>68 سم</td><td>55 - 65 كجم</td></tr>
-          <tr><td>M</td><td>55 سم</td><td>71 سم</td><td>65 - 75 كجم</td></tr>
-          <tr><td>L</td><td>58 سم</td><td>74 سم</td><td>75 - 85 كجم</td></tr>
-          <tr><td>XL</td><td>61 سم</td><td>77 سم</td><td>85 - 98 كجم</td></tr>
-          <tr><td>XXL</td><td>64 سم</td><td>80 سم</td><td>98 - 115 كجم</td></tr>
-        </tbody>
-      </table>
-      <button type="button" onclick="closeSizeGuideModal()" style="margin-top:14px; width:100%; background:#d9f99d; color:#09090b; border:none; padding:10px; border-radius:10px; font-weight:900; cursor:pointer;">إغلاق</button>
+      <div class="logos rise"><span>COD</span><span>FREE SHIP 1500+</span><span>EASY EXCHANGE</span></div>
     </div>
   </div>
+</header>
 
-  <!-- ==================== POLICY MODAL ==================== -->
-  <div class="auth-modal" id="policyModal" role="dialog" aria-modal="true" aria-label="سياسة الاستبدال والشحن">
-    <div class="auth-box" style="max-width:440px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="font-size:18px; font-weight:900; color:#d9f99d;">سياسة الشحن والاستبدال — متانة</h3>
-        <button type="button" onclick="closePolicyModal()" style="background:none; border:1px solid #3f3f46; color:#f4f4f5; padding:4px 10px; border-radius:8px; cursor:pointer; font-size:12px;">✕</button>
+<!-- ================= BAR + STATEMENT ================= -->
+<div class="bar">
+  <span>EST <i>2026</i></span>
+  <a href="#story" data-act="nav" data-to="story">Scroll down <b><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v10M2.5 7.5L7 12l4.5-4.5"/></svg></b></a>
+  <i class="rt">Live in details</i>
+</div>
+
+<section class="stmt" id="story">
+  <p class="stmt-t ar" id="stmtText">نؤمن أن أقوى العلامات تُبنى على الجودة والتفاصيل، وليس على الشكل فقط. كل قطعة من متانة مصممة لتلفت الأنظار، وتعيش طويلًا، وتصبح جزءًا من أسلوبك اليومي.</p>
+  <p class="stmt-s ar">أزياء شبابية بخامات تعيش، من التصميم حتى باب بيتك. <em>صُنعت لمن يعرف ما يريد.</em></p>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="trust">
+  <div class="tp" id="tp">
+    <h2 class="th">Worn by<br>Hundreds of<br>Bold<br>Egyptians</h2>
+    <div class="tile tile1"><svg viewBox="0 0 34 34" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M17 4v26M5.7 10.5l22.6 13M5.7 23.5l22.6-13" fill="none"/></svg></div>
+    <div class="tile tile2"><svg viewBox="0 0 34 34" fill="#fff"><circle cx="9" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="9" cy="25" r="4"/><circle cx="25" cy="25" r="4"/></svg></div>
+    <p class="tpara ar">نشحن لكل المحافظات، ونسمح لك بمعاينة القطعة وقت وصول المندوب. لو ما ناسبتكش تدفع مصاريف الشحن فقط.</p>
+    <div class="cards">
+      <div class="tc tc-av">
+        <div class="avg" id="avg"></div>
+        <div class="big"><span id="custN">0</span>+</div>
+        <div class="sm">Global Collaborations</div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:10px; font-size:12.5px; line-height:1.7; color:#e4e4e7;">
-        <div><strong>1. المعاينة وقت وجود المندوب:</strong> يحق لك معاينة المنتج أثناء وجود المندوب؛ إذا لم يعجبك أو لم يناسبك، تدفع <strong>مصاريف الشحن فقط</strong> ولا يُحتسب سعر القطعة.</div>
-        <div><strong>2. بعد انصراف المندوب:</strong> <strong>لا يمكن استرجاع المنتج</strong> بعد انصراف المندوب، ويكون متاحاً <strong>الاستبدال فقط</strong> حسب المقاس أو اللون أو قطعة بديلة.</div>
-        <div><strong>3. الشحن المجاني:</strong> شحن مجاني للطلبات بقيمة <strong>1500 ج.م أو أكثر</strong>، وتُحسب مصاريف الشحن تلقائياً للمحافظات للطلبات الأقل من ذلك.</div>
+      <div class="tc tc-aw" id="awards">
+        <div class="big"><span id="shipN">0</span>+</div>
+        <div class="sm">EGP for Free Shipping</div>
+        <svg class="lau" id="laurel" viewBox="0 0 120 120"><text x="60" y="54" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Archivo,sans-serif" letter-spacing=".6">INSPECT</text><text x="60" y="66" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Archivo,sans-serif" letter-spacing=".6">BEFORE</text><text x="60" y="78" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Archivo,sans-serif" letter-spacing=".6">YOU PAY</text></svg>
+        <div class="note ar">معاينة وقت المندوب، والاستبدال متاح بعد الاستلام.</div>
       </div>
-      <button type="button" onclick="closePolicyModal()" style="margin-top:16px; width:100%; background:#d9f99d; color:#09090b; border:none; padding:10px; border-radius:10px; font-weight:900; cursor:pointer;">فهمت ✓</button>
+      <div class="tc tc-po" style="background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/addecc7d-666f-4342-8290-ed7f7cbbffd6.webp')"></div>
     </div>
   </div>
+</section>
 
-  <!-- ==================== PASSWORD GATE MODAL (متانة 4444) ==================== -->
-  <div class="auth-modal" id="adminAuthModal" role="dialog" aria-modal="true" aria-label="تأكيد كلمة سر الإدارة">
-    <div class="auth-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <div>
-          <div style="font-size:11px; color:#d9f99d; font-weight:700;">صلاحية المالك فقط</div>
-          <h3 style="font-size:18px; font-weight:900;">دخول لوحة متانة</h3>
-        </div>
-        <button type="button" onclick="closeAdminGate()" style="background:none; border:1px solid #3f3f46; color:#f4f4f5; padding:4px 10px; border-radius:8px; cursor:pointer; font-size:12px;">✕</button>
-      </div>
-      <p style="font-size:12px; color:#a1a1aa; margin-bottom:12px;">أدخل كلمة السر الخاصة بالمالك للتحكم الكامل في المتجر:</p>
-      <form onsubmit="verifyAdminPassword(event)" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="password" id="adminPassInput" class="dark-input" required placeholder="أدخل كلمة السر" autocomplete="off" />
-        <div id="adminPassError" style="display:none; font-size:12px; color:#fca5a5;">كلمة السر غير صحيحة. حاول مرة أخرى.</div>
-        <button type="submit" style="background:#d9f99d; color:#09090b; border:none; padding:11px; border-radius:10px; font-weight:900; font-size:13px; cursor:pointer;">فتح لوحة التحكم ✓</button>
-      </form>
-    </div>
+<!-- ================= SHOP ================= -->
+<section class="shop" id="shop">
+  <div class="shop-h">
+    <h2>COLLECTION</h2>
+    <p class="ar">اختر القطعة، جرّبها على الموديل، وأضفها للسلة.</p>
   </div>
+  <div class="grid" id="grid"></div>
+</section>
 
-  <!-- ==================== CART, SHIPPING, WHATSAPP & TRACKING DRAWER ==================== -->
-  <div class="overlay-backdrop" id="drawerBackdrop" onclick="closeCartDrawer()"></div>
-  <aside class="side-drawer" id="cartDrawer" aria-label="سلة متانة وتتبع الشحن">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid rgba(24,34,45,0.12);">
-      <div>
-        <h2 style="font-size:18px; font-weight:800;">سلة متانة — MATANA</h2>
-        <p style="font-size:11.5px; color:var(--muted);">شحن حسب المحافظة • دفع مزدوج • تتبع شحنتك</p>
-      </div>
-      <button type="button" onclick="closeCartDrawer()" style="background:none; border:1px solid var(--ink); padding:4px 10px; cursor:pointer; font-size:13px;">✕</button>
+<footer>
+  <span>© <span id="yearN"></span> MATANA — متانة</span>
+  <span class="ar"><button type="button" data-act="open-policy">الاستبدال والشحن</button> · <button type="button" data-act="open-admin">لوحة الإدارة 🔒</button></span>
+</footer>
+
+<button type="button" class="fab" id="fab" data-act="open-cart" aria-label="السلة">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12.5H6z"/><path d="M8.5 10V6.8a3.5 3.5 0 0 1 7 0V10"/></svg>
+  <b class="cartN">0</b>
+</button>
+
+<!-- ================= PRODUCT VIEWER ================= -->
+<div class="modal" id="viewer" role="dialog" aria-modal="true">
+  <div class="box vbox">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="xbtn" data-act="close-modal" data-m="viewer">✕</button></div>
+    <div id="viewerBody"></div>
+  </div>
+</div>
+
+<!-- ================= SIZE GUIDE ================= -->
+<div class="modal" id="sizeModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>دليل المقاسات (سم)</h3><button type="button" class="xbtn" data-act="close-modal" data-m="sizeModal">✕</button></div>
+    <table class="sz"><thead><tr><th>المقاس</th><th>العرض</th><th>الطول</th><th>الوزن</th></tr></thead><tbody>
+      <tr><td>S</td><td>52</td><td>68</td><td>55 - 65 كجم</td></tr>
+      <tr><td>M</td><td>55</td><td>71</td><td>65 - 75 كجم</td></tr>
+      <tr><td>L</td><td>58</td><td>74</td><td>75 - 85 كجم</td></tr>
+      <tr><td>XL</td><td>61</td><td>77</td><td>85 - 98 كجم</td></tr>
+      <tr><td>XXL</td><td>64</td><td>80</td><td>98 - 115 كجم</td></tr>
+    </tbody></table>
+    <button type="button" class="wbtn" data-act="close-modal" data-m="sizeModal">إغلاق</button>
+  </div>
+</div>
+
+<!-- ================= POLICY ================= -->
+<div class="modal" id="policyModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>سياسة الشحن والاستبدال</h3><button type="button" class="xbtn" data-act="close-modal" data-m="policyModal">✕</button></div>
+    <div class="rules">
+      <div><strong>1. المعاينة وقت وجود المندوب:</strong> يحق لك معاينة المنتج أثناء وجود المندوب؛ إذا لم يناسبك تدفع <strong>مصاريف الشحن فقط</strong> ولا يُحتسب سعر القطعة.</div>
+      <div><strong>2. بعد انصراف المندوب:</strong> <strong>لا يوجد استرجاع</strong>، والمتاح <strong>الاستبدال فقط</strong> (مقاس / لون / قطعة بديلة).</div>
+      <div><strong>3. الشحن المجاني:</strong> للطلبات بقيمة <strong id="freeShipTxt">1500</strong> ج.م أو أكثر، وتُحسب مصاريف الشحن حسب المحافظة للطلبات الأقل.</div>
     </div>
+    <button type="button" class="wbtn" data-act="close-modal" data-m="policyModal">فهمت ✓</button>
+  </div>
+</div>
 
-    <div style="margin-top:12px; background:var(--white); padding:12px; border-radius:10px; border:1px solid rgba(24,34,45,0.12);">
-      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">🚚 تتبع حالة الشحن</div>
-      <div style="display:flex; gap:6px;">
-        <input type="text" id="trackQueryInput" class="field-input" placeholder="رقم الطلب (MTN-1234) أو رقم الموبايل" />
-        <button type="button" onclick="trackShipment()" style="background:var(--ink); color:var(--white); border:none; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; white-space:nowrap;">تتبع</button>
-      </div>
-      <div id="trackResultBox" style="margin-top:8px; font-size:11.5px; color:var(--muted);">أدخل رقم الطلب أو الموبايل لمعرفة حالة الشحن.</div>
-    </div>
-
-    <div style="margin-top:12px;">
-      <div style="font-size:12px; font-weight:700; margin-bottom:8px;">🛒 محتويات السلة</div>
-      <div id="drawerItems" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </div>
-
-    <div style="display:flex; gap:8px; margin:12px 0;">
-      <input type="text" id="couponCodeInput" class="field-input" placeholder="كود الخصم (جرب MATANA10)" />
-      <button type="button" onclick="applyCouponCode()" style="background:var(--ink); color:var(--white); border:none; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12px; white-space:nowrap;">تطبيق</button>
-    </div>
-
-    <form id="matanaCheckoutForm" onsubmit="handleOrderSubmit(event)" style="display:flex; flex-direction:column; gap:9px; border-top:1px solid rgba(24,34,45,0.12); padding-top:12px;">
-      <input type="text" id="buyerName" class="field-input" required placeholder="الاسم بالكامل" />
-      <input type="tel" id="buyerPhone" class="field-input" required placeholder="رقم الموبايل / واتساب" />
-
-      <select id="buyerGovernorate" class="field-input" onchange="renderDrawerItems()">
-        <option value="الإسكندرية" data-fee="50">الإسكندرية (شحن 50 ج.م)</option>
-        <option value="القاهرة والجيزة" data-fee="65">القاهرة والجيزة (شحن 65 ج.م)</option>
-        <option value="محافظات الدلتا" data-fee="75">محافظات الدلتا (شحن 75 ج.م)</option>
-        <option value="الصعيد والبحر الأحمر وسيناء" data-fee="95">الصعيد والبحر الأحمر وسيناء (شحن 95 ج.م)</option>
-      </select>
-
-      <input type="text" id="buyerAddress" class="field-input" required placeholder="العنوان بالتفصيل" />
-
-      <label style="font-size:12px; font-weight:700;">طريقة الدفع:</label>
-      <label style="display:flex; align-items:center; gap:8px; padding:9px; background:var(--white); border-radius:8px; border:1px solid rgba(24,34,45,0.14); font-size:12px; cursor:pointer;">
-        <input type="radio" name="payMode" value="الدفع عند الاستلام (COD)" checked onchange="togglePayDetails(false)" />
-        <span>🚚 الدفع عند الاستلام (كاش)</span>
-      </label>
-      <label style="display:flex; align-items:center; gap:8px; padding:9px; background:var(--white); border-radius:8px; border:1px solid rgba(24,34,45,0.14); font-size:12px; cursor:pointer;">
-        <input type="radio" name="payMode" value="دفع إلكتروني" onchange="togglePayDetails(true)" />
-        <span>💳 الدفع الإلكتروني (بطاقة بنكية / فودافون كاش / إنستاباي)</span>
-      </label>
-
-      <div id="payDetailsBox" style="display:none; background:var(--white); padding:10px; border-radius:8px; border:1px solid var(--ink); flex-direction:column; gap:8px;">
-        <select id="payChannel" class="field-input">
-          <option value="بطاقة بنكية (Visa / Mastercard / Meeza)">بطاقة بنكية (Visa / Mastercard / Meeza)</option>
-          <option value="محفظة إلكترونية (Vodafone Cash)">محفظة إلكترونية (Vodafone Cash)</option>
-          <option value="تحويل فوري (InstaPay)">تحويل فوري (InstaPay)</option>
-        </select>
-        <input type="text" id="payReference" class="field-input" placeholder="رقم البطاقة أو رقم المحفظة المحول منها" />
-      </div>
-
-      <div class="policy-box">
-        <strong>تنويه سياسة الاستبدال والاسترجاع:</strong> أثناء وجود المندوب يمكنك معاينة المنتج وإذا لم يناسبك تدفع <strong>مصاريف الشحن فقط</strong>. بعد انصراف المندوب <strong>لا يمكن الاسترجاع</strong>، ويكون متاحاً <strong>الاستبدال فقط</strong>.
-      </div>
-
-      <label style="display:flex; align-items:flex-start; gap:7px; font-size:11.5px; font-weight:600; cursor:pointer;">
-        <input type="checkbox" id="acceptPolicyCheck" required style="margin-top:3px;" />
-        <span>أوافق على سياسة الاستبدال والاسترجاع (دفع الشحن فقط عند الرفض أمام المندوب، وعدم الاسترجاع بعد انصراف المندوب واقتصاره على الاستبدال).</span>
-      </label>
-
-      <div style="background:var(--white); padding:11px; border-radius:8px; border:1px solid rgba(24,34,45,0.1); font-size:12px; display:flex; flex-direction:column; gap:5px;">
-        <div style="display:flex; justify-content:space-between;"><span>سعر المنتجات:</span><span id="sumSubtotal">0 ج.م</span></div>
-        <div style="display:flex; justify-content:space-between;"><span>الخصم:</span><span id="sumDiscount" style="color:#15803d;">-0 ج.م</span></div>
-        <div style="display:flex; justify-content:space-between;"><span>مصاريف الشحن:</span><span id="sumShipping">0 ج.م</span></div>
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px; border-top:1px solid rgba(24,34,45,0.08); padding-top:6px;">
-          <span>الإجمالي النهائي:</span><span id="sumTotal">0 ج.م</span>
-        </div>
-      </div>
-
-      <button type="submit" style="background:var(--ink); color:var(--white); border:none; padding:12px; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">تأكيد الطلب وتسجيله ✓</button>
-      <button type="button" onclick="sendOrderToWhatsApp()" style="background:#15803d; color:#ffffff; border:none; padding:10px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer;">📲 إرسال تفاصيل الطلب عبر واتساب</button>
+<!-- ================= ADMIN GATE ================= -->
+<div class="modal" id="gateModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>دخول لوحة الإدارة</h3><button type="button" class="xbtn" data-act="close-modal" data-m="gateModal">✕</button></div>
+    <form id="gateForm" style="display:flex;flex-direction:column;gap:10px">
+      <input type="password" id="gatePass" class="dark-input" required placeholder="كلمة السر" autocomplete="current-password">
+      <div id="gateErr" style="display:none;font-size:12px;color:#fca5a5"></div>
+      <button type="submit" class="wbtn" style="margin-top:0">فتح اللوحة</button>
     </form>
-  </aside>
+  </div>
+</div>
 
-  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
-  <div class="admin-modal" id="adminModal">
-    <div style="max-width:1200px; margin:0 auto; padding:24px;">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid #27272a; margin-bottom:24px;">
-        <div>
-          <h2 style="font-size:22px; font-weight:900;">لوحة تحكم متجر <span style="color:#d9f99d;">متانة (MATANA)</span></h2>
-          <p style="font-size:12px; color:#a1a1aa;">وضع المالك مفعّل — إضافة المنتجات، المخزون، الطلبات، وحالات الشحن</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" onclick="lockAdminSession()" style="background:#3f1d1d; color:#fca5a5; border:1px solid #7f1d1d; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">قفل اللوحة 🔒</button>
-          <button type="button" onclick="exportMatanaDB()" style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">📥 تصدير JSON</button>
-          <label style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">
-            📤 استيراد JSON
-            <input type="file" accept=".json" onchange="importMatanaDB(event)" style="display:none;" />
-          </label>
-          <button type="button" onclick="closeAdminModal()" style="background:#d9f99d; color:#09090b; border:none; padding:8px 16px; border-radius:10px; font-size:12px; font-weight:900; cursor:pointer;">العودة للمتجر ←</button>
+<!-- ================= CART DRAWER ================= -->
+<div class="backdrop" id="backdrop" data-act="close-cart"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(17,17,17,.12)">
+    <div><h2 style="font-size:18px;font-weight:800">سلة متانة — MATANA</h2><p style="font-size:11.5px;color:#56616a">شحن حسب المحافظة • تتبع شحنتك</p></div>
+    <button type="button" class="xbtn" style="color:#111;border-color:#111" data-act="close-cart">✕</button>
+  </div>
+
+  <div class="dcard" style="margin-top:12px" id="trackBlock">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px">🚚 تتبع حالة الشحن</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <input class="fi" id="trkId" placeholder="رقم الطلب (مثال: MTN-1234)" dir="ltr">
+      <div style="display:flex;gap:6px"><input class="fi" id="trkPhone" type="tel" placeholder="رقم الموبايل المستخدم في الطلب" dir="ltr"><button type="button" class="dbtn" style="padding:0 14px;font-size:12px" data-act="track">تتبع</button></div>
+    </div>
+    <div id="trkOut" style="margin-top:8px;font-size:11.5px;color:#56616a">أدخل رقم الطلب ورقم الموبايل معًا.</div>
+  </div>
+
+  <div style="margin-top:12px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px">🛒 محتويات السلة</div>
+    <div id="dItems" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin:12px 0">
+    <input class="fi" id="coupon" placeholder="كود الخصم" dir="ltr">
+    <button type="button" class="dbtn" style="padding:0 14px;font-size:12px" data-act="coupon">تطبيق</button>
+  </div>
+
+  <form id="orderForm" style="display:flex;flex-direction:column;gap:9px;border-top:1px solid rgba(17,17,17,.12);padding-top:12px" novalidate>
+    <input class="fi" id="bName" required placeholder="الاسم بالكامل" autocomplete="name">
+    <input class="fi" id="bPhone" type="tel" required placeholder="رقم الموبايل / واتساب (01xxxxxxxxx)" autocomplete="tel" dir="ltr">
+    <select class="fi" id="bGov">
+      <option value="الإسكندرية" data-fee="50">الإسكندرية (شحن 50 ج.م)</option>
+      <option value="القاهرة والجيزة" data-fee="65">القاهرة والجيزة (شحن 65 ج.م)</option>
+      <option value="محافظات الدلتا" data-fee="75">محافظات الدلتا (شحن 75 ج.م)</option>
+      <option value="الصعيد والبحر الأحمر وسيناء" data-fee="95">الصعيد والبحر الأحمر وسيناء (شحن 95 ج.م)</option>
+    </select>
+    <input class="fi" id="bAddr" required placeholder="العنوان بالتفصيل" autocomplete="street-address">
+
+    <div style="font-size:12px;font-weight:700">طريقة الدفع:</div>
+    <label class="dline" style="cursor:pointer;font-size:12px"><span>🚚 الدفع عند الاستلام (كاش)</span><input type="radio" name="pay" value="cod" checked></label>
+    <label class="dline" style="cursor:pointer;font-size:12px"><span>💳 دفع إلكتروني (يتم التأكيد معك بعد الطلب)</span><input type="radio" name="pay" value="online"></label>
+    <div id="onlineBox" class="dcard" style="display:none;flex-direction:column;gap:8px">
+      <select class="fi" id="payChannel">
+        <option>فودافون كاش</option>
+        <option>إنستاباي</option>
+        <option>بطاقة بنكية (رابط دفع آمن يُرسل لك)</option>
+      </select>
+      <div style="font-size:11px;color:#56616a;line-height:1.6">لا تكتب أرقام بطاقتك هنا أبدًا. سنتواصل معك على واتساب لإرسال بيانات الدفع الآمنة.</div>
+    </div>
+
+    <div class="policy-box"><strong>تنويه:</strong> أثناء وجود المندوب يمكنك معاينة المنتج وإذا لم يناسبك تدفع <strong>مصاريف الشحن فقط</strong>. بعد انصراف المندوب <strong>لا يوجد استرجاع</strong>، والمتاح <strong>الاستبدال فقط</strong>.</div>
+    <label style="display:flex;align-items:flex-start;gap:7px;font-size:11.5px;font-weight:600;cursor:pointer"><input type="checkbox" id="accept" style="margin-top:3px"><span>أوافق على سياسة الاستبدال والاسترجاع.</span></label>
+
+    <div class="dcard" style="font-size:12px;display:flex;flex-direction:column;gap:5px">
+      <div style="display:flex;justify-content:space-between"><span>سعر المنتجات:</span><span id="sSub">0 ج.م</span></div>
+      <div style="display:flex;justify-content:space-between"><span>الخصم:</span><span id="sDisc" style="color:#15803d">-0 ج.م</span></div>
+      <div style="display:flex;justify-content:space-between"><span>مصاريف الشحن:</span><span id="sShip">0 ج.م</span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;border-top:1px solid rgba(17,17,17,.08);padding-top:6px"><span>الإجمالي:</span><span id="sTotal">0 ج.م</span></div>
+    </div>
+    <button type="submit" class="dbtn">تأكيد الطلب وتسجيله ✓</button>
+    <button type="button" class="dbtn" style="background:#15803d;font-size:12.5px" data-act="wa-order">📲 إرسال تفاصيل الطلب عبر واتساب</button>
+  </form>
+</aside>
+
+<!-- ================= ADMIN ================= -->
+<div class="admin" id="admin">
+  <div style="max-width:1200px;margin:0 auto;padding:24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #2a2a2a;margin-bottom:22px">
+      <div><h2 style="font-size:22px;font-weight:900">لوحة تحكم <span style="color:#d9f99d">متانة (MATANA)</span></h2>
+      <p style="font-size:12px;color:#999">إضافة المنتجات، المخزون، الطلبات، وحالات الشحن</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="abtn" style="color:#fca5a5" data-act="lock">قفل 🔒</button>
+        <button type="button" class="abtn" data-act="export">📥 تصدير JSON</button>
+        <label class="abtn">📤 استيراد JSON<input type="file" accept=".json,application/json" id="importFile" style="display:none"></label>
+        <button type="button" class="abtn" style="background:#d9f99d;color:#000;border:0" data-act="close-admin">العودة للمتجر ←</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:22px">
+      <div class="acard"><div style="font-size:12px;color:#999">المنتجات</div><div id="aProd" style="font-size:24px;font-weight:900">0</div></div>
+      <div class="acard"><div style="font-size:12px;color:#999">الطلبات</div><div id="aOrd" style="font-size:24px;font-weight:900;color:#d9f99d">0</div></div>
+      <div class="acard"><div style="font-size:12px;color:#999">إجمالي المبيعات</div><div id="aSales" style="font-size:24px;font-weight:900">0 ج.م</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start">
+      <div class="acard">
+        <h3 style="font-size:16px;margin-bottom:12px">➕ إضافة منتج جديد</h3>
+        <form id="prodForm" style="display:flex;flex-direction:column;gap:10px">
+          <input class="dark-input" id="npName" required placeholder="اسم القطعة (مثال: هودي متانة)" maxlength="80">
+          <input class="dark-input" id="npCat" placeholder="القسم (هوديز، تيشيرتات…)" maxlength="40">
+          <input class="dark-input" id="npSizes" placeholder="المقاسات: S, M, L, XL">
+          <input class="dark-input" id="npColors" placeholder="الألوان: أسود، أبيض">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <input class="dark-input" type="number" min="1" step="1" id="npPrice" required placeholder="السعر">
+            <input class="dark-input" type="number" min="0" step="1" id="npWas" placeholder="قبل الخصم">
+            <input class="dark-input" type="number" min="0" step="1" id="npStock" placeholder="الكمية">
+          </div>
+          <label style="font-size:12px;display:flex;gap:6px;align-items:center;color:#ccc"><input type="checkbox" id="npBg" checked> إزالة الخلفية البيضاء تلقائيًا (من الحواف فقط)</label>
+          <label class="drop" for="npFile"><span style="font-size:22px">📁</span><span id="npFileTxt" style="font-size:13px;font-weight:700;color:#d9f99d">اضغط لاختيار صورة المنتج</span><input type="file" id="npFile" accept="image/*" style="display:none"></label>
+          <div id="npPrevWrap" style="display:none;text-align:center;background:#d6d6d6;padding:10px;border-radius:10px"><img id="npPrev" alt="" style="max-height:140px;max-width:100%;margin:auto;object-fit:contain"></div>
+          <button type="submit" class="wbtn" style="margin-top:0;background:#d9f99d">حفظ ونشر المنتج ✓</button>
+        </form>
+
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid #2a2a2a;display:flex;flex-direction:column;gap:8px">
+          <h4 style="font-size:13px;color:#d9f99d">📲 رقم واتساب المتجر</h4>
+          <div style="display:flex;gap:8px"><input class="dark-input" id="waInput" dir="ltr" placeholder="2010XXXXXXXX"><button type="button" class="abtn" data-act="save-wa">حفظ</button></div>
+          <h4 style="font-size:13px;color:#d9f99d;margin-top:10px">🔑 تغيير كلمة السر</h4>
+          <form id="pwForm" style="display:flex;gap:8px"><input class="dark-input" type="password" id="pwNew" minlength="6" placeholder="كلمة سر جديدة (6+ أحرف)" autocomplete="new-password"><button type="submit" class="abtn">تغيير</button></form>
+          <p style="font-size:11px;color:#888;line-height:1.7">تنبيه: هذه اللوحة تعمل داخل المتصفح فقط، فالبيانات محفوظة على هذا الجهاز. لعرض نفس المنتجات لكل العملاء واستقبال الطلبات عليك ربط المتجر بقاعدة بيانات وخادم.</p>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:24px;">
-        <div style="background:#18181b; border:1px solid #27272a; padding:16px; border-radius:14px;">
-          <div style="font-size:12px; color:#a1a1aa;">المنتجات المضافة</div>
-          <div id="adminProdCount" style="font-size:24px; font-weight:900; margin-top:4px;">0</div>
-        </div>
-        <div style="background:#18181b; border:1px solid #27272a; padding:16px; border-radius:14px;">
-          <div style="font-size:12px; color:#a1a1aa;">الطلبات الواردة</div>
-          <div id="adminOrderCount" style="font-size:24px; font-weight:900; color:#d9f99d; margin-top:4px;">0</div>
-        </div>
-        <div style="background:#18181b; border:1px solid #27272a; padding:16px; border-radius:14px;">
-          <div style="font-size:12px; color:#a1a1aa;">إجمالي المبيعات</div>
-          <div id="adminSalesTotal" style="font-size:24px; font-weight:900; margin-top:4px;">0 ج.م</div>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
-        <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
-          <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">➕ إضافة منتج جديد</h3>
-          <form onsubmit="addCustomProduct(event)" style="display:flex; flex-direction:column; gap:10px;">
-            <input type="text" id="newProdName" class="dark-input" required placeholder="اسم القطعة (مثال: هودي متانة)" />
-            <input type="text" id="newProdCat" class="dark-input" placeholder="القسم (مثال: هوديز، تيشيرتات)" />
-            <input type="text" id="newProdSizes" class="dark-input" placeholder="المقاسات (مثال: S, M, L, XL)" />
-            <input type="text" id="newProdColors" class="dark-input" placeholder="الألوان (مثال: أسود، أبيض)" />
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-              <input type="number" step="1" id="newProdPrice" class="dark-input" required placeholder="السعر (ج.م)" />
-              <input type="number" step="1" id="newProdWasPrice" class="dark-input" placeholder="قبل الخصم" />
-              <input type="number" step="1" id="newProdStock" class="dark-input" placeholder="الكمية (مثال: 20)" />
-            </div>
-
-            <label class="file-drop-label" for="newProdFile">
-              <span style="font-size:22px;">📁</span>
-              <span id="filePickText" style="font-size:13px; font-weight:700; color:#d9f99d;">اضغط لاختيار صورة المنتج من جهازك</span>
-              <span style="font-size:11px; color:#a1a1aa;">يتم تجهيز الخلفية تلقائياً</span>
-              <input type="file" id="newProdFile" accept="image/*" required onchange="handleProductImagePick(event)" style="display:none;" />
-            </label>
-
-            <div id="imagePreviewWrap" style="display:none; text-align:center; background:#09090b; padding:10px; border-radius:10px; border:1px solid #27272a;">
-              <img id="imagePreviewEl" alt="معاينة الصورة" style="max-height:130px; max-width:100%; border-radius:8px; object-fit:contain;" />
-            </div>
-
-            <button type="submit" style="background:#d9f99d; color:#09090b; border:none; padding:12px; border-radius:10px; font-weight:900; font-size:13px; cursor:pointer;">حفظ ونشر المنتج في المتجر ✓</button>
-          </form>
-
-          <div style="margin-top:20px; padding-top:16px; border-top:1px solid #27272a; display:flex; flex-direction:column; gap:10px;">
-            <h4 style="font-size:13px; font-weight:700; color:#d9f99d;">📲 رقم واتساب المتجر لاستقبال الطلبات</h4>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="whatsappPhoneInput" class="dark-input" placeholder="مثال: 2010XXXXXXXX" />
-              <button type="button" onclick="saveWhatsAppPhone()" style="background:#27272a; color:#f4f4f5; border:1px solid #3f3f46; padding:0 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">حفظ</button>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:20px;">
-          <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
-            <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">📦 الطلبات وإدارة حالة الشحن</h3>
-            <div id="adminOrdersBox" style="display:flex; flex-direction:column; gap:10px; font-size:12px;"></div>
-          </div>
-
-          <div style="background:#18181b; border:1px solid #27272a; padding:20px; border-radius:16px;">
-            <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">👕 منتجاتك المضافة</h3>
-            <div id="adminProductsBox" style="display:flex; flex-direction:column; gap:10px; font-size:12px;"></div>
-          </div>
-        </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="acard"><h3 style="font-size:16px;margin-bottom:12px">📦 الطلبات وحالة الشحن</h3><div id="aOrders" style="display:flex;flex-direction:column;gap:10px;font-size:12px"></div></div>
+        <div class="acard"><h3 style="font-size:16px;margin-bottom:12px">👕 المنتجات</h3><div id="aProds" style="display:flex;flex-direction:column;gap:10px;font-size:12px"></div></div>
       </div>
     </div>
   </div>
-
-  <script>
-    (function () {
-      const ADMIN_SECRET = 'متانة 4444';
-      const SHIPPING_STAGES = ['قيد التجهيز', 'تم الشحن', 'خرج للتوصيل', 'تم التسليم'];
-      const FREE_SHIPPING_THRESHOLD = 1500;
-
-      let isAdminUnlocked = sessionStorage.getItem('matana_admin_auth') === '1';
-
-      let matanaDB = {
-        products: JSON.parse(localStorage.getItem('matana_products_v6') || '[]'),
-        orders: JSON.parse(localStorage.getItem('matana_orders_v6') || '[]'),
-        bag: JSON.parse(localStorage.getItem('matana_bag_v6') || '[]'),
-        whatsapp: localStorage.getItem('matana_whatsapp_v6') || ''
-      };
-
-      let activeIndex = 0;
-      let selectedSize = '';
-      let selectedColor = '';
-      let couponDiscount = 0;
-      let pickedImageDataUrl = '';
-
-      function formatEGP(num) {
-        return `${Number(num || 0)} ج.م`;
-      }
-
-      function processUploadedImage(imgElement) {
-        const maxDim = 900;
-        let w = imgElement.width;
-        let h = imgElement.height;
-        if (w > maxDim || h > maxDim) {
-          if (w > h) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(imgElement, 0, 0, w, h);
-
-        const imageData = ctx.getImageData(0, 0, w, h);
-        const data = imageData.data;
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i] > 238 && data[i + 1] > 238 && data[i + 2] > 238) {
-            data[i + 3] = 0;
-          }
-        }
-        ctx.putImageData(imageData, 0, 0);
-        return canvas.toDataURL('image/png');
-      }
-
-      window.handleProductImagePick = function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        document.getElementById('filePickText').textContent = `تم اختيار: ${file.name}`;
-
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onload = function () {
-            pickedImageDataUrl = processUploadedImage(img);
-            document.getElementById('imagePreviewEl').src = pickedImageDataUrl;
-            document.getElementById('imagePreviewWrap').style.display = 'block';
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      };
-
-      window.setViewMode = function (mode) {
-        if (!matanaDB.products.length) return;
-        matanaDB.products[activeIndex].viewMode = mode;
-        saveMatanaState();
-      };
-
-      window.liveAdjustFit = function () {
-        const scaleVal = Number(document.getElementById('fitScaleRange').value || 100) / 100;
-        const topVal = Number(document.getElementById('fitTopRange').value || 47);
-        const img = document.getElementById('hoodieOnModelImg');
-        if (img) {
-          img.style.top = `${topVal}%`;
-          img.style.transform = `translate(-50%, -50%) scale(${scaleVal})`;
-        }
-      };
-
-      window.saveCurrentFitToProduct = function () {
-        if (!matanaDB.products.length) return;
-        const p = matanaDB.products[activeIndex];
-        p.fitScale = Number(document.getElementById('fitScaleRange').value || 100);
-        p.fitTop = Number(document.getElementById('fitTopRange').value || 47);
-        saveMatanaState();
-        alert('تم حفظ التنسيق بنجاح!');
-      };
-
-      window.openSizeGuideModal = () => document.getElementById('sizeGuideModal').classList.add('open');
-      window.closeSizeGuideModal = () => document.getElementById('sizeGuideModal').classList.remove('open');
-      window.openPolicyModal = () => document.getElementById('policyModal').classList.add('open');
-      window.closePolicyModal = () => document.getElementById('policyModal').classList.remove('open');
-
-      window.openAdminGate = function () {
-        if (isAdminUnlocked) {
-          document.getElementById('adminModal').classList.add('open');
-          renderAdminDashboard();
-          return;
-        }
-        document.getElementById('adminPassInput').value = '';
-        document.getElementById('adminPassError').style.display = 'none';
-        document.getElementById('adminAuthModal').classList.add('open');
-        setTimeout(() => document.getElementById('adminPassInput').focus(), 60);
-      };
-
-      window.closeAdminGate = () => document.getElementById('adminAuthModal').classList.remove('open');
-
-      window.verifyAdminPassword = function (e) {
-        e.preventDefault();
-        const entered = document.getElementById('adminPassInput').value.trim();
-        if (entered === ADMIN_SECRET) {
-          isAdminUnlocked = true;
-          sessionStorage.setItem('matana_admin_auth', '1');
-          closeAdminGate();
-          document.getElementById('adminModal').classList.add('open');
-          renderAdminDashboard();
-        } else {
-          document.getElementById('adminPassError').style.display = 'block';
-        }
-      };
-
-      window.lockAdminSession = function () {
-        isAdminUnlocked = false;
-        sessionStorage.removeItem('matana_admin_auth');
-        document.getElementById('adminModal').classList.remove('open');
-        alert('تم قفل لوحة الإدارة بنجاح.');
-      };
-
-      function ensureAdminAccess() {
-        if (!isAdminUnlocked) {
-          openAdminGate();
-          return false;
-        }
-        return true;
-      }
-
-      function saveMatanaState() {
-        try {
-          localStorage.setItem('matana_products_v6', JSON.stringify(matanaDB.products));
-          localStorage.setItem('matana_orders_v6', JSON.stringify(matanaDB.orders));
-          localStorage.setItem('matana_bag_v6', JSON.stringify(matanaDB.bag));
-          localStorage.setItem('matana_whatsapp_v6', matanaDB.whatsapp || '');
-        } catch (err) {
-          alert('مساحة التخزين المحلية ممتلئة. يُفضل تصدير قاعدة البيانات JSON.');
-        }
-        renderHeroStage();
-        refreshBagBadge();
-        renderDrawerItems();
-        if (isAdminUnlocked) renderAdminDashboard();
-      }
-
-      function syncVariantsForCurrent() {
-        const current = matanaDB.products[activeIndex];
-        if (!current) return;
-        const sizes = current.sizes && current.sizes.length ? current.sizes : ['M', 'L', 'XL'];
-        const colors = current.colors && current.colors.length ? current.colors : ['أسود'];
-        if (!sizes.includes(selectedSize)) selectedSize = sizes[0];
-        if (!colors.includes(selectedColor)) selectedColor = colors[0];
-      }
-
-      function renderHeroStage() {
-        const emptyStage = document.getElementById('emptyStage');
-        const activeStage = document.getElementById('activeStage');
-        const list = matanaDB.products;
-
-        if (!list.length) {
-          emptyStage.style.display = 'flex';
-          activeStage.style.display = 'none';
-          return;
-        }
-
-        emptyStage.style.display = 'none';
-        activeStage.style.display = 'block';
-
-        if (activeIndex >= list.length) activeIndex = 0;
-        syncVariantsForCurrent();
-        const current = list[activeIndex];
-
-        const viewMode = current.viewMode || 'wear';
-        const scalePct = current.fitScale || 100;
-        const topPct = current.fitTop || 47;
-
-        document.getElementById('btnWearMode').classList.toggle('active', viewMode === 'wear');
-        document.getElementById('btnPieceMode').classList.toggle('active', viewMode === 'piece');
-        document.getElementById('fitScaleRange').value = scalePct;
-        document.getElementById('fitTopRange').value = topPct;
-
-        const wearBox = document.getElementById('modelWearBox');
-        const standaloneImg = document.getElementById('standalonePieceImg');
-        const hoodieImg = document.getElementById('hoodieOnModelImg');
-
-        if (viewMode === 'wear') {
-          wearBox.style.display = 'flex';
-          standaloneImg.style.display = 'none';
-          hoodieImg.src = current.img;
-          hoodieImg.alt = current.name;
-          hoodieImg.style.top = `${topPct}%`;
-          hoodieImg.style.transform = `translate(-50%, -50%) scale(${scalePct / 100})`;
-        } else {
-          wearBox.style.display = 'none';
-          standaloneImg.style.display = 'block';
-          standaloneImg.src = current.img;
-          standaloneImg.alt = current.name;
-        }
-
-        document.getElementById('stageCategory').textContent = current.category || 'كولكشن متانة';
-        document.getElementById('titleSpan').textContent = current.name;
-        document.getElementById('priceSpan').textContent = formatEGP(current.price);
-
-        const stockEl = document.getElementById('stockSpan');
-        const stockNum = Number(current.stock ?? 20);
-        stockEl.textContent = stockNum > 0 ? `متوفر في المخزون (${stockNum} قطع)` : 'نفدت الكمية حالياً';
-        stockEl.style.color = stockNum > 0 ? '#15803d' : '#b91c1c';
-
-        const wasEl = document.getElementById('wasPriceSpan');
-        if (current.wasPrice && Number(current.wasPrice) > Number(current.price)) {
-          wasEl.textContent = formatEGP(current.wasPrice);
-          wasEl.style.display = 'inline';
-        } else {
-          wasEl.style.display = 'none';
-        }
-
-        const sizes = current.sizes && current.sizes.length ? current.sizes : ['M', 'L', 'XL'];
-        document.getElementById('sizeChips').innerHTML =
-          `<span class="variant-label">المقاس:</span>` +
-          sizes
-            .map(
-              (sz) =>
-                `<button type="button" class="chip-btn ${sz === selectedSize ? 'active' : ''}" onclick="pickVariantSize('${sz.replace(/'/g, "\\'")}')">${sz}</button>`
-            )
-            .join('');
-
-        const colors = current.colors && current.colors.length ? current.colors : ['أسود'];
-        document.getElementById('colorChips').innerHTML =
-          `<span class="variant-label">اللون:</span>` +
-          colors
-            .map(
-              (cl) =>
-                `<button type="button" class="chip-btn ${cl === selectedColor ? 'active' : ''}" onclick="pickVariantColor('${cl.replace(/'/g, "\\'")}')">${cl}</button>`
-            )
-            .join('');
-
-        document.getElementById('pillThumbImg').src = current.img;
-        document.getElementById('pillName').textContent = current.name;
-        document.getElementById('pillSub').textContent = `${selectedSize} • ${selectedColor}`;
-        document.getElementById('pillPrice').textContent = formatEGP(current.price);
-
-        document.getElementById('paginationRow').innerHTML = list
-          .map(
-            (_, idx) =>
-              `<button type="button" class="dash-btn ${idx === activeIndex ? 'active' : ''}" onclick="selectStageProduct(${idx})" aria-label="منتج ${idx + 1}"></button>`
-          )
-          .join('');
-      }
-
-      window.pickVariantSize = (sz) => {
-        selectedSize = sz;
-        renderHeroStage();
-      };
-
-      window.pickVariantColor = (cl) => {
-        selectedColor = cl;
-        renderHeroStage();
-      };
-
-      window.selectStageProduct = function (idx) {
-        if (!matanaDB.products.length) return;
-        activeIndex = ((idx % matanaDB.products.length) + matanaDB.products.length) % matanaDB.products.length;
-        renderHeroStage();
-      };
-
-      function refreshBagBadge() {
-        const totalQty = matanaDB.bag.reduce((sum, item) => sum + item.qty, 0);
-        document.getElementById('navBagBadge').textContent = String(totalQty);
-      }
-
-      window.addActiveProductToBag = function () {
-        if (!matanaDB.products.length) return;
-        syncVariantsForCurrent();
-        const current = matanaDB.products[activeIndex];
-        addItemToBag({
-          name: current.name,
-          sub: `مقاس ${selectedSize} • لون ${selectedColor}`,
-          price: current.price
-        });
-        openCartDrawer();
-      };
-
-      function addItemToBag({ name, sub, price }) {
-        const existing = matanaDB.bag.find((i) => i.name === name && i.sub === sub);
-        if (existing) existing.qty += 1;
-        else matanaDB.bag.push({ name, sub, price: Number(price || 0), qty: 1 });
-        saveMatanaState();
-      }
-
-      window.openCartDrawer = function () {
-        renderDrawerItems();
-        document.getElementById('drawerBackdrop').classList.add('open');
-        document.getElementById('cartDrawer').classList.add('open');
-      };
-
-      window.closeCartDrawer = function () {
-        document.getElementById('drawerBackdrop').classList.remove('open');
-        document.getElementById('cartDrawer').classList.remove('open');
-      };
-
-      function computeTotals() {
-        const sub = matanaDB.bag.reduce((s, i) => s + i.price * i.qty, 0);
-        const disc = Math.round(sub * couponDiscount);
-        const afterDisc = Math.max(0, sub - disc);
-        const govSelect = document.getElementById('buyerGovernorate');
-        const baseFee = Number(govSelect.options[govSelect.selectedIndex]?.dataset.fee || 60);
-        const shipping = sub === 0 ? 0 : afterDisc >= FREE_SHIPPING_THRESHOLD ? 0 : baseFee;
-        const total = afterDisc + shipping;
-        return { sub, disc, shipping, total };
-      }
-
-      function renderDrawerItems() {
-        const box = document.getElementById('drawerItems');
-        if (!matanaDB.bag.length) {
-          box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center; padding:12px; background:var(--white); border-radius:8px;">السلة فارغة حالياً</div>`;
-        } else {
-          box.innerHTML = matanaDB.bag
-            .map(
-              (item, idx) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--white); padding:9px 12px; border-radius:8px; border:1px solid rgba(24,34,45,0.1);">
-              <div>
-                <div style="font-size:12px; font-weight:700;">${item.name}</div>
-                <div style="font-size:11px; color:var(--muted);">${item.sub} — ${formatEGP(item.price)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <button type="button" onclick="changeBagQty(${idx}, -1)" style="width:22px; height:22px; border:1px solid var(--ink); background:none; cursor:pointer;">-</button>
-                <span style="font-size:12px; font-weight:700;">${item.qty}</span>
-                <button type="button" onclick="changeBagQty(${idx}, 1)" style="width:22px; height:22px; border:1px solid var(--ink); background:none; cursor:pointer;">+</button>
-              </div>
-            </div>
-          `
-            )
-            .join('');
-        }
-
-        const { sub, disc, shipping, total } = computeTotals();
-        document.getElementById('sumSubtotal').textContent = formatEGP(sub);
-        document.getElementById('sumDiscount').textContent = `-${formatEGP(disc)}`;
-        document.getElementById('sumShipping').textContent = shipping === 0 && sub > 0 ? 'مجاني (فوق 1500 ج.م)' : formatEGP(shipping);
-        document.getElementById('sumTotal').textContent = formatEGP(total);
-      }
-
-      window.changeBagQty = function (idx, delta) {
-        matanaDB.bag[idx].qty += delta;
-        if (matanaDB.bag[idx].qty <= 0) matanaDB.bag.splice(idx, 1);
-        saveMatanaState();
-      };
-
-      window.applyCouponCode = function () {
-        const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
-        if (code === 'MATANA10') {
-          couponDiscount = 0.1;
-          alert('تم تطبيق خصم 10% على سعر المنتجات!');
-        } else {
-          couponDiscount = 0;
-          alert('كود الخصم غير صحيح. استخدم MATANA10');
-        }
-        renderDrawerItems();
-      };
-
-      window.togglePayDetails = (show) => {
-        document.getElementById('payDetailsBox').style.display = show ? 'flex' : 'none';
-      };
-
-      window.handleOrderSubmit = function (e) {
-        e.preventDefault();
-        if (!matanaDB.bag.length) return alert('السلة فارغة!');
-        if (!document.getElementById('acceptPolicyCheck').checked) {
-          return alert('يرجى الموافقة على سياسة الاستبدال والشحن أولاً.');
-        }
-
-        const mode = document.querySelector('input[name="payMode"]:checked').value;
-        const channel = document.getElementById('payChannel').value;
-        const govName = document.getElementById('buyerGovernorate').value;
-        const { total, shipping } = computeTotals();
-
-        const order = {
-          id: 'MTN-' + Math.floor(1000 + Math.random() * 9000),
-          customer: document.getElementById('buyerName').value.trim(),
-          phone: document.getElementById('buyerPhone').value.trim(),
-          address: `${govName} — ${document.getElementById('buyerAddress').value.trim()}`,
-          shippingFee: shipping,
-          payment: mode === 'دفع إلكتروني' ? `${mode} (${channel})` : mode,
-          shippingStatus: SHIPPING_STAGES[0],
-          updatedAt: new Date().toLocaleString('ar-EG'),
-          total,
-          itemsSummary: matanaDB.bag.map((i) => `${i.name} (${i.sub}) ×${i.qty}`).join('، ')
-        };
-
-        matanaDB.orders.unshift(order);
-        matanaDB.bag = [];
-        couponDiscount = 0;
-        document.getElementById('trackQueryInput').value = order.id;
-        e.target.reset();
-        togglePayDetails(false);
-        saveMatanaState();
-        renderShipmentCard(order);
-        alert(`تم تسجيل طلبك في متانة بنجاح! رقم التتبع: ${order.id}`);
-      };
-
-      window.sendOrderToWhatsApp = function () {
-        if (!matanaDB.bag.length) return alert('أضف منتجات للسلة أولاً.');
-        const name = document.getElementById('buyerName').value.trim() || 'عميل متانة';
-        const phone = document.getElementById('buyerPhone').value.trim() || 'غير محدد';
-        const govName = document.getElementById('buyerGovernorate').value;
-        const address = document.getElementById('buyerAddress').value.trim() || 'غير محدد';
-        const mode = document.querySelector('input[name="payMode"]:checked').value;
-        const { total, shipping } = computeTotals();
-        const itemsText = matanaDB.bag.map((i) => `• ${i.name} (${i.sub}) ×${i.qty} = ${formatEGP(i.price * i.qty)}`).join('\n');
-
-        const msg =
-          `طلب جديد من متجر متانة (MATANA):\n` +
-          `الاسم: ${name}\n` +
-          `الموبايل: ${phone}\n` +
-          `المحافظة والعنوان: ${govName} - ${address}\n` +
-          `المنتجات:\n${itemsText}\n` +
-          `الشحن: ${formatEGP(shipping)}\n` +
-          `الإجمالي: ${formatEGP(total)}\n` +
-          `الدفع: ${mode}\n` +
-          `سياسة الاستبدال: معاينة وقت المندوب (دفع الشحن فقط عند الرفض)، ولا يوجد استرجاع بعد انصراف المندوب بل استبدال فقط.`;
-
-        const cleanPhone = (matanaDB.whatsapp || '').replace(/[^0-9]/g, '');
-        const url = cleanPhone
-          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
-          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-        window.open(url, '_blank');
-      };
-
-      function renderShipmentCard(order) {
-        const box = document.getElementById('trackResultBox');
-        const stageIdx = Math.max(0, SHIPPING_STAGES.indexOf(order.shippingStatus || SHIPPING_STAGES[0]));
-        const progressPct = Math.round(((stageIdx + 1) / SHIPPING_STAGES.length) * 100);
-
-        box.innerHTML = `
-          <div style="background:var(--nav); padding:10px; border-radius:8px; border:1px solid rgba(24,34,45,0.12); color:var(--ink);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-              <strong>رقم الطلب: ${order.id}</strong>
-              <span class="stage-pill">${order.shippingStatus}</span>
-            </div>
-            <div style="font-size:11px; color:var(--muted); margin-bottom:7px;">${order.customer} • ${order.phone} • ${formatEGP(order.total)}</div>
-            <div style="height:6px; width:100%; background:rgba(24,34,45,0.12); border-radius:999px; overflow:hidden; margin-bottom:6px;">
-              <div style="height:100%; width:${progressPct}%; background:var(--ink); transition:width 0.3s ease;"></div>
-            </div>
-            <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--muted);">
-              ${SHIPPING_STAGES.map((st, idx) => `<span style="${idx <= stageIdx ? 'color:var(--ink); font-weight:700;' : ''}">${st}</span>`).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      window.trackShipment = function () {
-        const q = document.getElementById('trackQueryInput').value.trim().toLowerCase();
-        const box = document.getElementById('trackResultBox');
-        if (!q) {
-          box.innerHTML = 'أدخل رقم الطلب أو الموبايل لمعرفة حالة الشحن.';
-          return;
-        }
-        const match = matanaDB.orders.find(
-          (o) => o.id.toLowerCase() === q || o.phone.toLowerCase().includes(q)
-        );
-        if (!match) {
-          box.innerHTML = `<span style="color:#b91c1c;">لم يتم العثور على شحنة مطابقة لـ "${q}".</span>`;
-          return;
-        }
-        renderShipmentCard(match);
-      };
-
-      window.updateOrderShippingStatus = function (idx, newStatus) {
-        if (!ensureAdminAccess()) return;
-        if (!matanaDB.orders[idx]) return;
-        matanaDB.orders[idx].shippingStatus = newStatus;
-        matanaDB.orders[idx].updatedAt = new Date().toLocaleString('ar-EG');
-        saveMatanaState();
-      };
-
-      window.closeAdminModal = () => document.getElementById('adminModal').classList.remove('open');
-
-      window.addCustomProduct = function (e) {
-        e.preventDefault();
-        if (!ensureAdminAccess()) return;
-        if (!pickedImageDataUrl) {
-          return alert('من فضلك اختر صورة المنتج من ملفاتك أولاً.');
-        }
-
-        const sizesRaw = (document.getElementById('newProdSizes').value || 'S, M, L, XL')
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const colorsRaw = (document.getElementById('newProdColors').value || 'أسود')
-          .split(',')
-          .map((c) => c.trim())
-          .filter(Boolean);
-        const wasVal = document.getElementById('newProdWasPrice').value;
-        const stockVal = document.getElementById('newProdStock').value;
-
-        matanaDB.products.unshift({
-          id: Date.now(),
-          name: document.getElementById('newProdName').value.trim(),
-          category: document.getElementById('newProdCat').value.trim() || 'كولكشن متانة',
-          sizes: sizesRaw.length ? sizesRaw : ['M', 'L', 'XL'],
-          colors: colorsRaw.length ? colorsRaw : ['أسود'],
-          price: Number(document.getElementById('newProdPrice').value),
-          wasPrice: wasVal ? Number(wasVal) : null,
-          stock: stockVal ? Number(stockVal) : 20,
-          viewMode: 'wear',
-          fitScale: 100,
-          fitTop: 47,
-          img: pickedImageDataUrl
-        });
-
-        pickedImageDataUrl = '';
-        e.target.reset();
-        document.getElementById('filePickText').textContent = 'اضغط لاختيار صورة المنتج من جهازك';
-        document.getElementById('imagePreviewWrap').style.display = 'none';
-        activeIndex = 0;
-
-        saveMatanaState();
-        alert('تم إضافة المنتج بنجاح!');
-      };
-
-      window.deleteCustomProduct = function (id) {
-        if (!ensureAdminAccess()) return;
-        matanaDB.products = matanaDB.products.filter((p) => p.id !== id);
-        if (activeIndex >= matanaDB.products.length) activeIndex = 0;
-        saveMatanaState();
-      };
-
-      window.saveWhatsAppPhone = function () {
-        if (!ensureAdminAccess()) return;
-        matanaDB.whatsapp = document.getElementById('whatsappPhoneInput').value.trim();
-        saveMatanaState();
-        alert('تم حفظ رقم واتساب المتجر بنجاح!');
-      };
-
-      window.exportMatanaDB = function () {
-        if (!ensureAdminAccess()) return;
-        const blob = new Blob([JSON.stringify(matanaDB, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'matana-db.json';
-        a.click();
-      };
-
-      window.importMatanaDB = function (e) {
-        if (!ensureAdminAccess()) return;
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const parsed = JSON.parse(ev.target.result);
-          matanaDB.products = parsed.products || [];
-          matanaDB.orders = parsed.orders || [];
-          matanaDB.bag = parsed.bag || [];
-          matanaDB.whatsapp = parsed.whatsapp || '';
-          activeIndex = 0;
-          saveMatanaState();
-          alert('تم استيراد قاعدة البيانات بنجاح!');
-        };
-        reader.readAsText(file);
-      };
-
-      function renderAdminDashboard() {
-        if (!isAdminUnlocked) return;
-        document.getElementById('whatsappPhoneInput').value = matanaDB.whatsapp || '';
-        document.getElementById('adminProdCount').textContent = String(matanaDB.products.length);
-        document.getElementById('adminOrderCount').textContent = String(matanaDB.orders.length);
-        const sales = matanaDB.orders.reduce((s, o) => s + (o.total || 0), 0);
-        document.getElementById('adminSalesTotal').textContent = formatEGP(sales);
-
-        document.getElementById('adminProductsBox').innerHTML = matanaDB.products.length
-          ? matanaDB.products
-              .map(
-                (p) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#09090b; padding:10px; border-radius:10px; border:1px solid #27272a;">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <img src="${p.img}" alt="" style="width:42px; height:42px; border-radius:8px; object-fit:contain; background:#18181b;" />
-                <div>
-                  <strong>${p.name}</strong> — <span style="color:#d9f99d;">${formatEGP(p.price)}</span>
-                  <div style="color:#a1a1aa; font-size:11px;">مخزون: ${p.stock ?? 20} • مقاسات: ${(p.sizes || []).join(', ')} • ألوان: ${(p.colors || []).join(', ')}</div>
-                </div>
-              </div>
-              <button type="button" onclick="deleteCustomProduct(${p.id})" style="background:#450a0a; color:#fca5a5; border:none; padding:5px 10px; border-radius:6px; cursor:pointer;">حذف</button>
-            </div>
-          `
-              )
-              .join('')
-          : `<div style="color:#a1a1aa;">لا توجد منتجات حالياً — أضف منتجاتك من النموذج المجاور.</div>`;
-
-        document.getElementById('adminOrdersBox').innerHTML = matanaDB.orders.length
-          ? matanaDB.orders
-              .map(
-                (o, idx) => `
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:#09090b; padding:10px; border-radius:10px; border:1px solid #27272a;">
-              <div>
-                <div style="font-weight:700; color:#d9f99d;">${o.id} — ${o.customer} (${o.phone})</div>
-                <div style="color:#a1a1aa; margin-top:2px;">${o.address} | ${o.itemsSummary || ''} | الدفع: ${o.payment} | الإجمالي: ${formatEGP(o.total)}</div>
-              </div>
-              <select onchange="updateOrderShippingStatus(${idx}, this.value)" style="background:#18181b; color:#f4f4f5; border:1px solid #3f3f46; border-radius:8px; padding:6px 10px; font-size:12px;">
-                ${SHIPPING_STAGES.map((st) => `<option value="${st}" ${(o.shippingStatus || SHIPPING_STAGES[0]) === st ? 'selected' : ''}>${st}</option>`).join('')}
-              </select>
-            </div>
-          `
-              )
-              .join('')
-          : `<div style="color:#a1a1aa;">لا توجد طلبات واردة بعد.</div>`;
-      }
-
-      renderHeroStage();
-      refreshBagBadge();
-      renderDrawerItems();
-      if (isAdminUnlocked) {
-        document.getElementById('adminModal').classList.add('open');
-        renderAdminDashboard();
-      }
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============ CONFIG — عدّل الأرقام الظاهرة هنا ============ */
+const CONFIG = {
+  freeShip: 1500,
+  heroStats: { partners: 400, orders: 230 },   // أرقام الهيرو — استبدلها بأرقامك الحقيقية
+  customers: 5000,                              // عدد العملاء المعروض في لوحة الثقة
+  coupon: { code: 'MATANA10', rate: 0.10 },
+  salt: 'matana-v7|',
+  defaultPassHash: 'abc720eb06ce6c367422c25f87d0478f298572d19bbe1909aa1b0ae0722e6e42',
+  modelImg: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png&w=1280&q=85',
+  avatars: [
+    '300f41b1-3de5-4153-afde-06e15e753ad0','bfff4cdf-4fda-4491-ada6-62f3b6236492','943b121e-fe72-479f-93ae-aa8cd1650f69','c673306f-2b81-4c3d-a7d2-3df61d481abb',
+    '2e4fcf11-d0fc-4f31-8f7a-dfe751777141','ab458fcd-4c2c-426f-8213-21cc3c7274be','c1fcd833-5ac9-41e9-9352-fead7e64fa24','4c2b3307-e555-4633-949c-efd3b7e09d82'
+  ].map(id => `https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/${id}.webp`)
+};
+const STAGES = ['قيد التجهيز','تم الشحن','خرج للتوصيل','تم التسليم'];
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const egp = n => `${Number(n||0).toLocaleString('en-US')} ج.م`;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REC = /[?&]rec=1/.test(location.search);
+const K = k => `matana_${k}_v7`;
+const load = (k,d) => { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch { return d; } };
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
+const digits = s => String(s||'').replace(/\D/g,'');
+async function sha(str){
+  if(!(window.crypto && crypto.subtle)) throw new Error('nocrypto');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ============ state ============ */
+const DB = {
+  products: load('products', []),
+  orders: load('orders', []),
+  bag: load('bag', []),
+  whatsapp: load('wa', '')
+};
+let isAdmin = sessionStorage.getItem(K('admin')) === '1';
+let coupon = '';
+let V = { id:null, size:'', color:'', mode:'wear' };
+let pickedImg = '';
+
+function persist(){
+  try{
+    localStorage.setItem(K('products'), JSON.stringify(DB.products));
+    localStorage.setItem(K('orders'), JSON.stringify(DB.orders));
+    localStorage.setItem(K('bag'), JSON.stringify(DB.bag));
+    localStorage.setItem(K('wa'), JSON.stringify(DB.whatsapp||''));
+    return true;
+  }catch{
+    toast('مساحة التخزين ممتلئة — احذف منتجات أو صدّر قاعدة البيانات');
+    return false;
+  }
+}
+function refresh(){
+  persist();
+  renderShop(); renderOut(); renderCart(); badge();
+  if(isAdmin) renderAdmin();
+}
+const prodById = id => DB.products.find(p => p.id === id);
+const inBag = pid => DB.bag.filter(i=>i.pid===pid).reduce((s,i)=>s+i.qty,0);
+
+/* ============ shop ============ */
+function renderShop(){
+  const g = $('#grid');
+  if(!DB.products.length){
+    g.innerHTML = `<div class="empty ar">المتجر جاهز لاستقبال منتجاتك.<br>ادخل لوحة الإدارة من أسفل الصفحة وأضف أول قطعة.</div>`;
+    return;
+  }
+  g.innerHTML = DB.products.map(p => {
+    const out = Number(p.stock) <= 0;
+    const sale = p.wasPrice && p.wasPrice > p.price;
+    return `<button type="button" class="card" data-act="view" data-id="${p.id}">
+      <div class="im"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${out?'<span class="tag">نفدت</span>':sale?'<span class="tag">خصم</span>':''}</div>
+      <div class="nm ar">${esc(p.name)}</div>
+      <div class="pr ar">${egp(p.price)}${sale?`<s>${egp(p.wasPrice)}</s>`:''}</div></button>`;
+  }).join('');
+}
+function renderOut(){
+  const p = DB.products[0], card = $('#outCard');
+  if(p){
+    $('#outName').textContent = p.name; $('#outSub').textContent = `[${egp(p.price)}]`;
+    $('#outImg').src = p.img; card.classList.add('prod');
+  }else{
+    $('#outName').textContent = 'Matana Drop'; $('#outSub').textContent = '[2026]';
+    card.classList.remove('prod');
+  }
+}
+
+/* ============ product viewer ============ */
+function openViewer(id){
+  const p = prodById(id); if(!p) return;
+  V = { id, size:(p.sizes||[])[0]||'', color:(p.colors||[])[0]||'', mode:p.viewMode||'wear' };
+  renderViewer(); openModal('viewer');
+}
+function renderViewer(){
+  const p = prodById(V.id); if(!p){ closeModal('viewer'); return; }
+  const left = Number(p.stock) - inBag(p.id);
+  const sale = p.wasPrice && p.wasPrice > p.price;
+  const sc = p.fitScale||100, tp = p.fitTop||47;
+  $('#viewerBody').innerHTML = `
+  <div class="vgrid">
+    <div class="vstage">
+      ${V.mode==='wear'
+        ? `<div class="wear"><img class="model" src="${esc(CONFIG.modelImg)}" alt="" onerror="this.style.display='none'"><img class="onmodel" id="onModel" src="${esc(p.img)}" alt="${esc(p.name)}" style="top:${tp}%;transform:translate(-50%,-50%) scale(${sc/100})"></div>`
+        : `<img class="piece" src="${esc(p.img)}" alt="${esc(p.name)}">`}
+      <div class="vtool">
+        <button type="button" class="${V.mode==='wear'?'on':''}" data-act="mode" data-v="wear">على الموديل</button>
+        <button type="button" class="${V.mode==='piece'?'on':''}" data-act="mode" data-v="piece">القطعة</button>
+        ${V.mode==='wear'?`<label>حجم <input type="range" id="fScale" min="60" max="160" value="${sc}"></label>
+        <label>ارتفاع <input type="range" id="fTop" min="25" max="62" value="${tp}"></label>
+        ${isAdmin?'<button type="button" data-act="fit-save">حفظ</button>':''}`:''}
+      </div>
+    </div>
+    <div class="vinfo">
+      <div class="cat">${esc(p.category||'كولكشن متانة')}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="pr">${egp(p.price)}${sale?`<s>${egp(p.wasPrice)}</s>`:''}</div>
+      <div class="stock" style="color:${left>0?'#86efac':'#fca5a5'}">${left>0?`متوفر (${left} قطع)`:(Number(p.stock)>0?'وصلت للحد الأقصى المتاح في سلتك':'نفدت الكمية')}</div>
+      <div class="vrow"><label>المقاس</label>${(p.sizes||[]).map(s=>`<button type="button" class="chip ${s===V.size?'on':''}" data-act="size" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+      <div class="vrow"><label>اللون</label>${(p.colors||[]).map(c=>`<button type="button" class="chip ${c===V.color?'on':''}" data-act="color" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="vact"><button type="button" class="main" data-act="add" ${left<=0?'disabled':''}>+ أضف للسلة</button><button type="button" class="sec" data-act="size-guide">المقاسات</button></div>
+    </div>
+  </div>`;
+}
+
+/* ============ cart ============ */
+function badge(){
+  const n = DB.bag.reduce((s,i)=>s+i.qty,0);
+  $$('.cartN').forEach(e=>e.textContent=n);
+}
+function addToBag(){
+  const p = prodById(V.id); if(!p) return;
+  if(inBag(p.id) >= Number(p.stock)) return toast('لا توجد كمية أكثر متاحة');
+  const sub = `مقاس ${V.size} • لون ${V.color}`;
+  const ex = DB.bag.find(i=>i.pid===p.id && i.sub===sub);
+  if(ex) ex.qty++; else DB.bag.push({ pid:p.id, name:p.name, sub, price:p.price, qty:1 });
+  refresh(); renderViewer(); closeModal('viewer'); openCart();
+}
+function totals(){
+  const sub = DB.bag.reduce((s,i)=>s+i.price*i.qty,0);
+  const disc = coupon===CONFIG.coupon.code ? Math.round(sub*CONFIG.coupon.rate) : 0;
+  const after = Math.max(0, sub-disc);
+  const opt = $('#bGov').selectedOptions[0];
+  const fee = Number(opt?.dataset.fee||65);
+  const ship = sub===0 ? 0 : after>=CONFIG.freeShip ? 0 : fee;
+  return { sub, disc, ship, total: after+ship };
+}
+function renderCart(){
+  const box = $('#dItems');
+  box.innerHTML = DB.bag.length ? DB.bag.map((i,idx)=>`
+    <div class="dline"><div><div style="font-size:12px;font-weight:700">${esc(i.name)}</div><div style="font-size:11px;color:#56616a">${esc(i.sub)} — ${egp(i.price)}</div></div>
+    <div style="display:flex;align-items:center;gap:6px"><button type="button" class="qb" data-act="qty" data-i="${idx}" data-d="-1">-</button><b style="font-size:12px">${i.qty}</b><button type="button" class="qb" data-act="qty" data-i="${idx}" data-d="1">+</button></div></div>`).join('')
+    : `<div class="dline" style="justify-content:center;color:#56616a;font-size:12px">السلة فارغة حالياً</div>`;
+  const t = totals();
+  $('#sSub').textContent = egp(t.sub);
+  $('#sDisc').textContent = `-${egp(t.disc)}`;
+  $('#sShip').textContent = (t.sub>0 && t.ship===0) ? `مجاني (فوق ${CONFIG.freeShip} ج.م)` : egp(t.ship);
+  $('#sTotal').textContent = egp(t.total);
+}
+function changeQty(i,d){
+  const it = DB.bag[i]; if(!it) return;
+  if(d>0){ const p=prodById(it.pid); if(!p || inBag(it.pid)>=Number(p.stock)) return toast('لا توجد كمية أكثر متاحة'); }
+  it.qty += d; if(it.qty<=0) DB.bag.splice(i,1);
+  refresh();
+}
+function openCart(focusTrack){
+  renderCart(); $('#backdrop').classList.add('open'); $('#drawer').classList.add('open');
+  if(focusTrack) setTimeout(()=>$('#trkId').focus(),320);
+}
+function closeCart(){ $('#backdrop').classList.remove('open'); $('#drawer').classList.remove('open'); }
+
+function waLink(text){
+  const ph = digits(DB.whatsapp);
+  return (ph ? `https://wa.me/${ph}` : 'https://wa.me/') + `?text=${encodeURIComponent(text)}`;
+}
+function orderText(o){
+  return `طلب جديد من متجر متانة (MATANA)\nرقم الطلب: ${o.id}\nالاسم: ${o.customer}\nالموبايل: ${o.phone}\nالعنوان: ${o.address}\nالمنتجات:\n${o.items.map(i=>`• ${i.name} (${i.sub}) ×${i.qty}`).join('\n')}\nالشحن: ${egp(o.shippingFee)}\nالإجمالي: ${egp(o.total)}\nالدفع: ${o.payment}\nسياسة الاستبدال: معاينة وقت المندوب (دفع الشحن فقط عند الرفض)، ولا استرجاع بعد انصراف المندوب بل استبدال فقط.`;
+}
+const phoneOK = p => /^(?:\+?20|0)?1[0125]\d{8}$/.test(digits(p).replace(/^0020/,'20'));
+
+function submitOrder(e){
+  e.preventDefault();
+  if(!DB.bag.length) return toast('السلة فارغة');
+  const name=$('#bName').value.trim(), phone=$('#bPhone').value.trim(), addr=$('#bAddr').value.trim();
+  if(!name||!addr) return toast('أكمل الاسم والعنوان');
+  if(!phoneOK(phone)) return toast('رقم الموبايل غير صحيح');
+  if(!$('#accept').checked) return toast('يرجى الموافقة على سياسة الاستبدال أولاً');
+  for(const it of DB.bag){ const p=prodById(it.pid); if(!p || inBag(it.pid)>Number(p.stock)) return toast(`الكمية المتاحة من "${it.name}" لا تكفي`); }
+  const online = document.querySelector('input[name="pay"]:checked').value==='online';
+  const t = totals();
+  let id; do { id='MTN-'+Math.floor(1000+Math.random()*9000); } while(DB.orders.some(o=>o.id===id));
+  const order = {
+    id, customer:name, phone, address:`${$('#bGov').value} — ${addr}`, shippingFee:t.ship, total:t.total,
+    payment: online ? `دفع إلكتروني (${$('#payChannel').value}) — بانتظار التأكيد` : 'الدفع عند الاستلام (COD)',
+    shippingStatus: STAGES[0], updatedAt: new Date().toLocaleString('ar-EG'),
+    items: DB.bag.map(i=>({name:i.name,sub:i.sub,qty:i.qty,price:i.price}))
+  };
+  DB.bag.forEach(it=>{ const p=prodById(it.pid); if(p) p.stock = Math.max(0, Number(p.stock)-it.qty); });
+  DB.orders.unshift(order); DB.bag=[]; coupon=''; $('#coupon').value='';
+  e.target.reset(); $('#onlineBox').style.display='none';
+  refresh();
+  $('#trkId').value=id; $('#trkPhone').value=phone; showShipment(order);
+  toast(`تم تسجيل طلبك — رقم التتبع ${id}`);
+  if(online) window.open(waLink(orderText(order)),'_blank','noopener');
+}
+function waFromCart(){
+  if(!DB.bag.length) return toast('أضف منتجات للسلة أولاً');
+  const t=totals(), gov=$('#bGov').value;
+  const o = { id:'(غير مسجل بعد)', customer:$('#bName').value.trim()||'عميل متانة', phone:$('#bPhone').value.trim()||'غير محدد',
+    address:`${gov} — ${$('#bAddr').value.trim()||'غير محدد'}`, shippingFee:t.ship, total:t.total,
+    payment: document.querySelector('input[name="pay"]:checked').value==='online'?'دفع إلكتروني':'الدفع عند الاستلام',
+    items: DB.bag };
+  window.open(waLink(orderText(o)),'_blank','noopener');
+}
+
+/* tracking: لازم رقم الطلب + رقم الموبايل معًا */
+function showShipment(o){
+  const idx = Math.max(0, STAGES.indexOf(o.shippingStatus));
+  $('#trkOut').innerHTML = `<div style="background:#f5f7f8;padding:10px;border-radius:8px;border:1px solid rgba(17,17,17,.12);color:#111">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong>${esc(o.id)}</strong><span class="stage">${esc(o.shippingStatus)}</span></div>
+    <div style="font-size:11px;color:#56616a;margin-bottom:8px">${esc(o.customer)} • ${egp(o.total)} • ${esc(o.updatedAt||'')}</div>
+    <div style="height:6px;background:rgba(17,17,17,.12);border-radius:999px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:${Math.round((idx+1)/STAGES.length*100)}%;background:#111"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:#56616a">${STAGES.map((s,i)=>`<span style="${i<=idx?'color:#111;font-weight:700':''}">${s}</span>`).join('')}</div></div>`;
+}
+function track(){
+  const id=$('#trkId').value.trim().toUpperCase(), ph=digits($('#trkPhone').value);
+  if(!id||ph.length<8){ $('#trkOut').textContent='أدخل رقم الطلب ورقم الموبايل كاملًا.'; return; }
+  const o = DB.orders.find(o=>o.id.toUpperCase()===id && digits(o.phone).slice(-10)===ph.slice(-10));
+  if(!o){ $('#trkOut').innerHTML='<span style="color:#b91c1c">لا توجد شحنة مطابقة للبيانات المدخلة.</span>'; return; }
+  showShipment(o);
+}
+
+/* ============ modals ============ */
+const openModal = id => $('#'+id).classList.add('open');
+const closeModal = id => $('#'+id).classList.remove('open');
+function closeTop(){
+  const open = $$('.modal.open'); if(open.length){ open[open.length-1].classList.remove('open'); return; }
+  if($('#drawer').classList.contains('open')) closeCart();
+}
+
+/* ============ admin ============ */
+async function expectedHash(){ try{ return localStorage.getItem(K('pw')) || CONFIG.defaultPassHash; }catch{ return CONFIG.defaultPassHash; } }
+function openAdmin(){
+  if(isAdmin){ $('#admin').classList.add('open'); renderAdmin(); return; }
+  $('#gatePass').value=''; $('#gateErr').style.display='none'; openModal('gateModal'); setTimeout(()=>$('#gatePass').focus(),60);
+}
+async function gateSubmit(e){
+  e.preventDefault();
+  const err=$('#gateErr');
+  try{
+    const h = await sha(CONFIG.salt + $('#gatePass').value.trim());
+    if(h === await expectedHash()){
+      isAdmin=true; sessionStorage.setItem(K('admin'),'1'); closeModal('gateModal'); $('#admin').classList.add('open'); renderAdmin();
+    }else{ err.textContent='كلمة السر غير صحيحة.'; err.style.display='block'; }
+  }catch{ err.textContent='افتح الموقع عبر HTTPS (أو localhost) ليعمل التحقق.'; err.style.display='block'; }
+}
+function needAdmin(){ if(!isAdmin){ openAdmin(); return false; } return true; }
+
+function renderAdmin(){
+  if(!isAdmin) return;
+  $('#waInput').value = DB.whatsapp||'';
+  $('#aProd').textContent = DB.products.length;
+  $('#aOrd').textContent = DB.orders.length;
+  $('#aSales').textContent = egp(DB.orders.reduce((s,o)=>s+(o.total||0),0));
+  $('#aProds').innerHTML = DB.products.length ? DB.products.map(p=>`
+    <div class="aitem"><div style="display:flex;align-items:center;gap:10px"><img src="${esc(p.img)}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:contain;background:#d6d6d6">
+      <div><strong>${esc(p.name)}</strong> — <span style="color:#d9f99d">${egp(p.price)}</span><div style="color:#999;font-size:11px">${esc((p.sizes||[]).join(', '))} • ${esc((p.colors||[]).join(', '))}</div></div></div>
+      <div style="display:flex;align-items:center;gap:8px"><label style="font-size:11px;color:#aaa">مخزون <input type="number" min="0" value="${Number(p.stock)||0}" data-change="stock" data-id="${p.id}" style="width:64px;background:#161616;color:#fff;border:1px solid #3a3a3a;border-radius:6px;padding:4px"></label>
+      <button type="button" class="abtn" style="color:#fca5a5" data-act="del-prod" data-id="${p.id}">حذف</button></div></div>`).join('')
+    : '<div style="color:#999">لا توجد منتجات — أضف منتجك الأول من النموذج.</div>';
+  $('#aOrders').innerHTML = DB.orders.length ? DB.orders.map(o=>`
+    <div class="aitem"><div style="min-width:0;flex:1"><div style="font-weight:700;color:#d9f99d">${esc(o.id)} — ${esc(o.customer)} <span dir="ltr">(${esc(o.phone)})</span></div>
+      <div style="color:#aaa;margin-top:3px;line-height:1.7">${esc(o.address)}<br>${esc((o.items||[]).map(i=>`${i.name} (${i.sub}) ×${i.qty}`).join('، '))}<br>${esc(o.payment)} | الإجمالي: ${egp(o.total)}</div></div>
+      <select data-change="status" data-oid="${esc(o.id)}" style="background:#161616;color:#f4f4f4;border:1px solid #3a3a3a;border-radius:8px;padding:6px 10px;font-size:12px">${STAGES.map(s=>`<option ${o.shippingStatus===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')
+    : '<div style="color:#999">لا توجد طلبات بعد.</div>';
+}
+
+/* flood-fill من الحواف: يشيل الخلفية البيضاء بدون ما يخرّب الأجزاء البيضاء داخل القطعة */
+function processImage(img, removeBg){
+  const max=720; let w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+  const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,w,h);
+  if(removeBg){
+    const im=x.getImageData(0,0,w,h), d=im.data, seen=new Uint8Array(w*h), st=[];
+    const bg=i=>d[i*4+3]<8 || (d[i*4]>232&&d[i*4+1]>232&&d[i*4+2]>232);
+    const push=i=>{ if(!seen[i]&&bg(i)){ seen[i]=1; st.push(i); } };
+    for(let i=0;i<w;i++){ push(i); push((h-1)*w+i); }
+    for(let j=0;j<h;j++){ push(j*w); push(j*w+w-1); }
+    while(st.length){
+      const i=st.pop(); d[i*4+3]=0; const cx=i%w, cy=(i/w)|0;
+      if(cx>0)push(i-1); if(cx<w-1)push(i+1); if(cy>0)push(i-w); if(cy<h-1)push(i+w);
+    }
+    x.putImageData(im,0,0);
+  }
+  let out=c.toDataURL('image/webp',.86);
+  if(!out.startsWith('data:image/webp')) out=c.toDataURL('image/png');
+  return out;
+}
+function pickImage(e){
+  const f=e.target.files[0]; if(!f) return;
+  if(!/^image\//.test(f.type)) return toast('اختر ملف صورة');
+  $('#npFileTxt').textContent=`تم اختيار: ${f.name}`;
+  const r=new FileReader();
+  r.onload=ev=>{ const im=new Image(); im.onload=()=>{ pickedImg=processImage(im,$('#npBg').checked); $('#npPrev').src=pickedImg; $('#npPrevWrap').style.display='block'; }; im.onerror=()=>toast('تعذر قراءة الصورة'); im.src=ev.target.result; };
+  r.readAsDataURL(f);
+}
+const splitList = (v,def) => { const a=String(v||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean); return a.length?a:def; };
+function addProduct(e){
+  e.preventDefault(); if(!needAdmin()) return;
+  if(!pickedImg) return toast('اختر صورة المنتج أولاً');
+  const price=Number($('#npPrice').value), was=$('#npWas').value, stock=$('#npStock').value;
+  if(!(price>0)) return toast('اكتب سعرًا صحيحًا');
+  DB.products.unshift({
+    id:Date.now(), name:$('#npName').value.trim(), category:$('#npCat').value.trim()||'كولكشن متانة',
+    sizes:splitList($('#npSizes').value,['S','M','L','XL']), colors:splitList($('#npColors').value,['أسود']),
+    price, wasPrice:was?Number(was):null, stock:stock===''?20:Math.max(0,Math.floor(Number(stock))),
+    viewMode:'wear', fitScale:100, fitTop:47, img:pickedImg
+  });
+  pickedImg=''; e.target.reset(); $('#npFileTxt').textContent='اضغط لاختيار صورة المنتج'; $('#npPrevWrap').style.display='none';
+  refresh(); toast('تمت إضافة المنتج');
+}
+function exportDB(){
+  if(!needAdmin()) return;
+  const blob=new Blob([JSON.stringify({products:DB.products,orders:DB.orders,whatsapp:DB.whatsapp},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='matana-db.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importDB(e){
+  if(!needAdmin()) return;
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const j=JSON.parse(ev.target.result);
+      if(typeof j!=='object'||!j) throw 0;
+      const num=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
+      const prods=(Array.isArray(j.products)?j.products:[]).filter(p=>p&&typeof p.name==='string'&&typeof p.img==='string'&&p.img.startsWith('data:image/')).map((p,i)=>({
+        id:num(p.id,Date.now()+i), name:String(p.name).slice(0,80), category:String(p.category||'كولكشن متانة').slice(0,40),
+        sizes:(Array.isArray(p.sizes)?p.sizes:['M']).map(String), colors:(Array.isArray(p.colors)?p.colors:['أسود']).map(String),
+        price:num(p.price), wasPrice:p.wasPrice?num(p.wasPrice):null, stock:Math.max(0,num(p.stock,20)),
+        viewMode:p.viewMode==='piece'?'piece':'wear', fitScale:clamp(num(p.fitScale,100),60,160), fitTop:clamp(num(p.fitTop,47),25,62), img:p.img }));
+      const ords=(Array.isArray(j.orders)?j.orders:[]).filter(o=>o&&typeof o.id==='string').map(o=>({
+        id:String(o.id), customer:String(o.customer||''), phone:String(o.phone||''), address:String(o.address||''), shippingFee:num(o.shippingFee), total:num(o.total),
+        payment:String(o.payment||''), shippingStatus:STAGES.includes(o.shippingStatus)?o.shippingStatus:STAGES[0], updatedAt:String(o.updatedAt||''),
+        items:(Array.isArray(o.items)?o.items:[]).map(i=>({name:String(i.name||''),sub:String(i.sub||''),qty:num(i.qty,1),price:num(i.price)})) }));
+      if(!confirm(`سيتم استبدال البيانات الحالية بـ ${prods.length} منتج و${ords.length} طلب. متابعة؟`)) return;
+      DB.products=prods; DB.orders=ords; DB.bag=[]; DB.whatsapp=digits(j.whatsapp);
+      refresh(); toast('تم الاستيراد بنجاح');
+    }catch{ toast('ملف JSON غير صالح — لم يتغير شيء'); }
+    e.target.value='';
+  };
+  r.readAsText(f);
+}
+
+/* ============ events ============ */
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const a=t.dataset.act;
+  if(t.tagName==='A') e.preventDefault();
+  switch(a){
+    case 'nav': { const el=document.getElementById(t.dataset.to); if(el) el.scrollIntoView({behavior:RM?'auto':'smooth'}); break; }
+    case 'open-cart': openCart(); break;
+    case 'close-cart': closeCart(); break;
+    case 'open-track': openCart(true); break;
+    case 'open-policy': openModal('policyModal'); break;
+    case 'close-modal': closeModal(t.dataset.m); break;
+    case 'open-admin': openAdmin(); break;
+    case 'close-admin': $('#admin').classList.remove('open'); break;
+    case 'lock': isAdmin=false; sessionStorage.removeItem(K('admin')); $('#admin').classList.remove('open'); toast('تم قفل اللوحة'); break;
+    case 'out-open': DB.products[0] ? openViewer(DB.products[0].id) : document.getElementById('shop').scrollIntoView({behavior:'smooth'}); break;
+    case 'view': openViewer(Number(t.dataset.id)); break;
+    case 'mode': V.mode=t.dataset.v; renderViewer(); break;
+    case 'size': V.size=t.dataset.v; renderViewer(); break;
+    case 'color': V.color=t.dataset.v; renderViewer(); break;
+    case 'size-guide': openModal('sizeModal'); break;
+    case 'add': addToBag(); break;
+    case 'fit-save': { if(!needAdmin()) break; const p=prodById(V.id); if(p){ p.fitScale=Number($('#fScale').value); p.fitTop=Number($('#fTop').value); p.viewMode=V.mode; persist(); toast('تم حفظ التنسيق'); } break; }
+    case 'qty': changeQty(Number(t.dataset.i), Number(t.dataset.d)); break;
+    case 'coupon': {
+      const c=$('#coupon').value.trim().toUpperCase();
+      if(c===CONFIG.coupon.code){ coupon=c; toast('تم تطبيق الخصم'); } else { coupon=''; toast('كود الخصم غير صحيح'); }
+      renderCart(); break; }
+    case 'track': track(); break;
+    case 'wa-order': waFromCart(); break;
+    case 'del-prod': {
+      if(!needAdmin()) break;
+      const id=Number(t.dataset.id);
+      if(!confirm('حذف هذا المنتج نهائيًا؟')) break;
+      DB.products=DB.products.filter(p=>p.id!==id); DB.bag=DB.bag.filter(i=>i.pid!==id); refresh(); break; }
+    case 'export': exportDB(); break;
+    case 'save-wa': if(needAdmin()){ DB.whatsapp=digits($('#waInput').value); refresh(); toast('تم حفظ رقم واتساب'); } break;
+  }
+});
+document.addEventListener('input', e=>{
+  if(e.target.id==='fScale'||e.target.id==='fTop'){
+    const img=$('#onModel'); if(!img) return;
+    img.style.top=$('#fTop').value+'%';
+    img.style.transform=`translate(-50%,-50%) scale(${$('#fScale').value/100})`;
+  }
+});
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if(t.dataset.change==='stock' && needAdmin()){ const p=prodById(Number(t.dataset.id)); if(p){ p.stock=Math.max(0,Math.floor(Number(t.value)||0)); refresh(); toast('تم تحديث المخزون'); } }
+  if(t.dataset.change==='status' && needAdmin()){ const o=DB.orders.find(o=>o.id===t.dataset.oid); if(o){ o.shippingStatus=t.value; o.updatedAt=new Date().toLocaleString('ar-EG'); refresh(); } }
+  if(t.name==='pay') $('#onlineBox').style.display = t.value==='online' ? 'flex' : 'none';
+  if(t.id==='bGov') renderCart();
+});
+$('#orderForm').addEventListener('submit', submitOrder);
+$('#gateForm').addEventListener('submit', gateSubmit);
+$('#prodForm').addEventListener('submit', addProduct);
+$('#npFile').addEventListener('change', pickImage);
+$('#importFile').addEventListener('change', importDB);
+$('#pwForm').addEventListener('submit', async e=>{
+  e.preventDefault(); if(!needAdmin()) return;
+  const v=$('#pwNew').value.trim(); if(v.length<6) return toast('كلمة السر قصيرة');
+  try{ localStorage.setItem(K('pw'), await sha(CONFIG.salt+v)); $('#pwNew').value=''; toast('تم تغيير كلمة السر'); }catch{ toast('تعذر التغيير — استخدم HTTPS'); }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeTop(); });
+$('#backdrop').addEventListener('click', closeCart);
+$$('.modal').forEach(m=>m.addEventListener('mousedown',e=>{ if(e.target===m) m.classList.remove('open'); }));
+
+/* ============ nav pill ============ */
+const nav=$('#nav'), sl=nav.querySelector('.sl'), links=[...nav.querySelectorAll('a')];
+let activeLink=links[0];
+function moveTo(a){ sl.style.left=a.offsetLeft+'px'; sl.style.width=a.offsetWidth+'px'; links.forEach(l=>l.classList.toggle('under',l===a)); }
+links.forEach(a=>a.addEventListener('mouseenter',()=>moveTo(a)));
+nav.addEventListener('mouseleave',()=>moveTo(activeLink));
+addEventListener('resize',()=>moveTo(activeLink));
+function setActive(a){ if(a!==activeLink){ activeLink=a; moveTo(a); } }
+
+/* ============ build bits ============ */
+$('#dWeek').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long'});
+$('#dFull').textContent = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'}).replace('/','.') + ' – ' + new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+$('#yearN').textContent = new Date().getFullYear();
+$('#freeShipTxt').textContent = CONFIG.freeShip;
+$('#avg').innerHTML = CONFIG.avatars.map(u=>`<img class="av" src="${u}" alt="" width="240" height="240" loading="lazy">`).join('');
+// laurel
+(() => {
+  const svg=$('#laurel'); let s='';
+  for(const side of [-1,1]){
+    for(let i=0;i<8;i++){
+      const ang=(205+i*17)*Math.PI/180, r=48;
+      const cx=60+side*Math.cos(ang)*-r*-1*-1, cy=60-Math.sin(ang)*r*-1;
+      const px=60+side*r*Math.cos((20+i*16)*Math.PI/180)*-1*-1, py=60+r*Math.sin((20+i*16)*Math.PI/180)*-1*-1;
+      const x=60+side*r*Math.sin((i*17+10)*Math.PI/180), y=96-r*Math.cos((i*17+10)*Math.PI/180)*1.05;
+      const rot=side*(i*17+10)+ (side>0?-30:30);
+      s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.2" ry="7" fill="#fff" opacity="${(.95-i*.05).toFixed(2)}" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+  }
+  svg.insertAdjacentHTML('afterbegin', s);
+})();
+
+/* ============ animation ============ */
+const fmt = n => n.toLocaleString('en-US');
+function countUp(el,to,dur=1400){
+  if(RM){ el.textContent=fmt(to); return; }
+  const t0=performance.now();
+  (function f(t){ const k=clamp((t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(to*e)); if(k<1) requestAnimationFrame(f); })(t0);
+}
+const photo=$('#photo');
+const drift = y => { photo.style.transform=`translateY(${y}px)`; };
+const words = (() => {
+  const el=$('#stmtText'), txt=el.textContent.trim().split(/\s+/);
+  el.innerHTML = txt.map(w=>`<span>${esc(w)}</span>`).join(' ');
+  return [...el.children];
+})();
+function setStmt(p){
+  const n=words.length;
+  words.forEach((w,i)=>{
+    const t=clamp((p*(n+3)-i)/3), c=Math.round(111+(244-111)*t);
+    w.style.color=`rgb(${c},${c},${c})`;
+  });
+}
+let trustRan=false;
+function runTrust(dur=1400){
+  if(trustRan) return; trustRan=true;
+  countUp($('#custN'),CONFIG.customers,dur); countUp($('#shipN'),CONFIG.freeShip,dur);
+  $$('.av').forEach((a,i)=>{ if(!RM) a.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:600,delay:i*70,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'backwards'}); });
+}
+function intro(){
+  $$('.cnt').forEach(el=>{ if(RM) el.textContent=fmt(Number(el.dataset.to)); });
+  if(RM){ setStmt(1); runTrust(0); return; }
+  const ease='cubic-bezier(.2,.7,.2,1)';
+  $$('.ln>span').forEach((s,i)=>s.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:1000,delay:i*110,easing:ease,fill:'backwards'}));
+  $('#photoImg').animate([{opacity:0,transform:'translateY(40px)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1300,easing:ease,fill:'backwards'});
+  nav.animate([{transform:'translateY(-30px)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:ease,fill:'backwards'});
+  $$('.rise').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:800,delay:300+i*55,easing:ease,fill:'backwards'}));
+  $('#oprog').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1600,delay:900,easing:ease,fill:'backwards'});
+  $$('.cnt').forEach(el=>countUp(el,Number(el.dataset.to),1400));
+}
+
+function onScroll(){
+  const y=scrollY, vh=innerHeight;
+  drift(y*.12);
+  const r=$('#stmtText').getBoundingClientRect();
+  setStmt(clamp((vh*.85-r.top)/(r.height+vh*.35)));
+  $('#fab').classList.toggle('show', y>vh*.7);
+  const sh=$('#shop').getBoundingClientRect().top;
+  setActive(sh<vh*.5 ? links[1] : links[0]);
+}
+
+(function boot(){
+  refresh();
+  intro();
+  document.fonts && document.fonts.ready.then(()=>moveTo(activeLink));
+  moveTo(activeLink);
+  if(REC){
+    const t0=performance.now(); let lifted=false;
+    (function loop(){
+      const t=(performance.now()-t0)/1000;
+      setStmt(clamp((t-1.3)/2.9));
+      if(t>=3.5) runTrust(1700);
+      if(t>=5.3 && !lifted){ lifted=true; $('#awards').classList.add('lift'); }
+      drift(t*6);
+      requestAnimationFrame(loop);
     })();
-  </script>
+  }else{
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    new IntersectionObserver((en,ob)=>{ if(en.some(x=>x.isIntersecting)){ runTrust(); ob.disconnect(); } },{threshold:.35}).observe($('#tp'));
+  }
+  if(isAdmin){ /* الجلسة مفتوحة، لكن لا نفتح اللوحة تلقائيًا */ }
+})();
+})();
+</script>
 </body>
-</html>
+  </html>
